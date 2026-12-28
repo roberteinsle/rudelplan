@@ -33,3 +33,14 @@ test('a missing or wrong language setting never shows raw translation keys', fun
 test('the health check answers', function () {
     $this->get('/up')->assertOk();
 });
+
+test('the app icons linked in the page exist', function () {
+    $html = $this->get('/')->assertOk()->getContent();
+
+    foreach (['favicon.svg', 'apple-touch-icon.png'] as $file) {
+        expect($html)->toContain('href="/'.$file)
+            ->and(filesize(public_path($file)))->toBeGreaterThan(0);
+    }
+
+    expect(filesize(public_path('favicon.ico')))->toBeGreaterThan(0);
+});

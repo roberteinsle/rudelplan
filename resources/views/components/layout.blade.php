@@ -18,7 +18,8 @@
     <meta name="theme-color" content="#0f5c5c">
     <meta name="robots" content="noindex">
     <title>{{ $title ? $title.' · ' : '' }}{{ config('app.name') }}</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-dvh bg-background font-sans text-ink antialiased">
@@ -26,7 +27,7 @@
 
     <header class="mx-auto flex max-w-2xl items-center justify-between gap-3 px-4 pt-[max(0.75rem,env(safe-area-inset-top))]">
         <a href="{{ route('start') }}" class="flex min-h-11 items-center gap-2 font-heading font-extrabold">
-            <span class="grid size-8 place-items-center rounded-xl bg-petrol text-white"><x-symbol name="paw" class="size-5"/></span>
+            <img src="/favicon.svg?v=2" alt="" width="36" height="36" class="size-9">
             {{ config('app.name') }}
         </a>
         @auth

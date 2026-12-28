@@ -20,6 +20,10 @@
 - Überschriften: Plus Jakarta Sans 800. Text und Beträge: Inter. Beide lokal ausliefern.
 - Abgerundete weiße Karten, pillenförmige Buttons, ein Hauptbutton pro Bildschirm.
 
+## App-Icon
+
+Drei Wölfe als Rudel, der vordere in Sonnengelb auf Petrol. Vorlage ist `public/favicon.svg`; daraus entstehen `public/favicon.ico`, `public/apple-touch-icon.png` (180 × 180, ohne runde Ecken) und das Zeichen in `.github/social-preview.png`. Wer das Icon ändert, erneuert alle vier und erhöht `?v=` in `resources/views/components/layout.blade.php`, damit Browser das neue Bild laden.
+
 ## Entwurfsbilder
 
 Bilder, keine lauffähige App. Alle Namen und Beträge sind erfunden.
