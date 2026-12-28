@@ -94,11 +94,14 @@ return [
     | by Laravel's translation / localization methods. This option can be
     | set to any locale for which you plan to have translation strings.
     |
+    | German is the only complete language, so the fallback is fixed. With any
+    | other value a wrong setting would show raw keys like "start.tagline".
+    |
     */
 
-    'locale' => env('APP_LOCALE', 'en'),
+    'locale' => env('APP_LOCALE') ?: 'de',
 
-    'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
+    'fallback_locale' => 'de',
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 
