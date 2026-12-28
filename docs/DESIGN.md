@@ -22,7 +22,7 @@
 
 ## App-Icon
 
-Drei Wölfe als Rudel, der vordere in Sonnengelb auf Petrol. Vorlage ist `public/favicon.svg`; daraus entstehen `public/favicon.ico`, `public/apple-touch-icon.png` (180 × 180, ohne runde Ecken) und das Zeichen in `.github/social-preview.png`. Wer das Icon ändert, erneuert alle vier und erhöht `?v=` in `resources/views/components/layout.blade.php`, damit Browser das neue Bild laden.
+Drei Wölfe als Rudel, der vordere in Sonnengelb auf Petrol. Vorlage ist `public/favicon.svg`; daraus entstehen `public/favicon.ico`, `public/apple-touch-icon.png` (180 × 180, ohne runde Ecken) und das Zeichen in `.github/social-preview.png`. Wer das Icon ändert, erneuert alle vier und erhöht `?v=` in `resources/views/components/layout.blade.php`, damit Browser und Cloudflare das neue Bild laden. Die neue Adresse erst aufrufen, wenn die neue Version läuft, sonst bleibt dort das alte Bild im Cache.
 
 ## Entwurfsbilder
 
