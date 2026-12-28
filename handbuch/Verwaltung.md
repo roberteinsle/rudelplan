@@ -2,6 +2,8 @@
 
 Unter `/verwaltung` gibt es einen Bereich für die Person, die Rudelplan betreibt. Er hat ein eigenes Konto: Wer sich für Reisen anmeldet, kommt damit nicht hinein, auch nicht mit derselben E-Mail-Adresse.
 
+Bist du als Reisender mit der Adresse aus `ADMIN_EMAIL` angemeldet, findest du unter **Konto** den Knopf **Verwaltung öffnen**. Andere sehen ihn nicht.
+
 ## Zum ersten Mal anmelden
 
 1. In den Umgebungsvariablen `ADMIN_EMAIL` auf deine Adresse setzen und neu deployen.
