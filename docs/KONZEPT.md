@@ -5,11 +5,25 @@ Rudelplan (Arbeitstitel) hilft Gruppen, gemeinsame Reisen und Treffen zu organis
 ## Funktionen im MVP
 
 1. **Essensplan:** Wer macht wann Frühstück oder Abendessen, und was wird gekocht? Paare können sich gemeinsam eintragen. Das Gericht lässt sich nachträglich eintragen und ist für alle sichtbar.
-2. **Ernährung:** Unverträglichkeiten und Gewohnheiten pro Person (z. B. vegan, kein Fleisch, kein Schweinefleisch, kein Gluten, keine Kuhmilch), sichtbar für alle, die kochen.
+2. **Ernährung:** Unverträglichkeiten und Gewohnheiten pro Person, Mehrfachauswahl, vor der Reise abgefragt und sichtbar für alle, die kochen. Auswahl siehe unten.
 3. **Einkaufsliste:** Was wird gebraucht, wer besorgt es?
 4. **Mitbringliste:** Wer bringt was mit?
 5. **Ausgaben:** Wer hat was bezahlt, wer schuldet wem wie viel? Mit automatischem Ausgleich.
 6. **Aufgaben:** Zuständigkeiten verteilen, für alle sichtbar.
+7. **Anreise:** Wer reist wann an? Wer fährt mit wem, wer hat wie viel Platz im Auto und kann wie viele Leute mitnehmen?
+
+### Auswahl bei der Ernährung
+
+- kein Weizen/Gluten
+- keine Kuhmilch
+- keine Kuhmilchprodukte (Käse, Quark, Joghurt)
+- vegetarisch
+- vegan
+- kein Schweinefleisch
+- generell kein Fleisch
+- kein Fisch/Meeresfrüchte
+
+Die Liste ist eventuell noch nicht vollständig.
 
 ## Vorgaben
 

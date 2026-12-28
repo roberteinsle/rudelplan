@@ -1,8 +1,6 @@
 # Design
 
-**Vorläufig:** Farben, Schriften und Entwurfsbilder sind noch nicht freigegeben.
-
-## Farben (vorläufig)
+## Farben
 
 | Farbe | Verwendung |
 |---|---|

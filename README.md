@@ -1,6 +1,6 @@
 # Rudelplan
 
-Orga-App für Reisen und Treffen mit Freunden: Essen, Einkauf, Mitbringliste, Ausgaben und Aufgaben an einem Ort.
+Orga-App für Reisen und Treffen mit Freunden: Essen, Einkauf, Mitbringliste, Ausgaben, Aufgaben und Anreise an einem Ort.
 
 **Stand:** Konzept und Entwurf. Die Laravel-App ist noch nicht installiert. „Rudelplan“ ist ein Arbeitstitel.
 

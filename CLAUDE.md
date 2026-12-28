@@ -2,7 +2,7 @@
 
 # Rudelplan
 
-Orga-App für Reisen und Treffen mit Freunden (Familien, Paare, Singles): Essen, Einkauf, Mitbringliste, Ausgaben und Aufgaben. Umfang des MVP: `docs/KONZEPT.md`, Design: `docs/DESIGN.md`.
+Orga-App für Reisen und Treffen mit Freunden (Familien, Paare, Singles): Essen, Einkauf, Mitbringliste, Ausgaben, Aufgaben und Anreise. Umfang des MVP: `docs/KONZEPT.md`, Design: `docs/DESIGN.md`.
 
 Die gemeinsamen Standards oben gelten vollständig. Hier steht nur, was für dieses Projekt dazukommt oder bewusst abweicht.
 
