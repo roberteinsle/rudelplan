@@ -11,7 +11,18 @@ Alle Einstellungen laufen über Umgebungsvariablen, in Coolify unter **Environme
 | `APP_URL` | Öffentliche Adresse mit `https://` |
 | `APP_LOCALE` | Sprache der Oberfläche, Standard `de`. Andere Sprachen gibt es noch nicht. |
 | `APP_SOURCE_URL` | Adresse des Quelltexts, auf die die Startseite verweist. Nur ändern, wenn du eine eigene, veränderte Version betreibst (siehe [Lizenz](Über-Rudelplan.md#lizenz)). |
-| `ADMIN_EMAIL` | E-Mail-Adresse des Kontos, das den Admin-Bereich `/admin` öffnen darf. Eine Anmeldung gibt es noch nicht. |
+| `ADMIN_EMAIL` | E-Mail-Adresse des Kontos, das den Admin-Bereich `/admin` öffnen darf. Es meldet sich wie alle anderen mit einem Code an. |
 | `DB_HOST`, `DB_PORT` | Adresse der PostgreSQL-Datenbank, Port standardmäßig `5432` |
 | `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | Name und Zugang der Datenbank |
-| `MAIL_MAILER`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS` | SMTP-Zugang. Rudelplan verschickt bisher keine E-Mails. |
+| `MAIL_MAILER`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS` | SMTP-Zugang für die Anmelde-Codes. Der Port ist standardmäßig `587`. |
+| `TRUSTED_PROXY` | Woher Rudelplan die Adresse der Besucher nimmt, Standard `local`. Siehe [Besucher-IP](#besucher-ip). |
+
+## Besucher-IP
+
+Rudelplan begrenzt Anmeldeversuche pro IP-Adresse. Damit nicht alle Besucher als einer gelten, muss `TRUSTED_PROXY` zum Aufbau passen:
+
+| Wert | Wann |
+|---|---|
+| `local` | Nur der eigene Proxy steht davor, zum Beispiel der von Coolify. |
+| `cloudflare` | Die Domain läuft über Cloudflare. Der Server darf dann nur über Cloudflare erreichbar sein, sonst lässt sich die Adresse fälschen. |
+| `off` | Kein Proxy davor. |
