@@ -35,6 +35,7 @@ Aufbau: Controller prüfen Eingaben und Rechte, geändert wird nur über `app/Se
 
 - **`User` und `Member`:** `User` ist, wer sich anmeldet (E-Mail freiwillig, nie ein Passwort). `Member` ist eine Person in einer Reise, auch ohne `User` (Kinder, noch nicht Beigetretene). Rechte hängen am `Member`: in Controllern `$this->authorizeMember()`, nicht `$this->authorize()`.
 - **`EnsureTripMember`** schützt alles unter `/reisen/{trip}` und stellt `$trip` und `$me` in den Views bereit. Jede Controller-Methode dort braucht den Parameter `Trip $trip`, sonst wird die Reise nicht geladen (404). Unterobjekte sind mit `scopeBindings()` an die Reise gebunden.
+- **Adressen** enthalten nie den Primärschlüssel, weil er die Anzahl verrät. Models, die in einer Route stehen, nutzen `App\Models\Concerns\HasPublicId` (Spalte `public_id`), Links entstehen über `route()` mit dem Model.
 - **Module:** Kochplan, Einkauf und Kosten hängen über `App\Modules\TripModule` an der Navigation und der Startseite. Neue Bereiche dort anlegen und in `AppServiceProvider` registrieren.
 - **Kosten** rechnet nur `CostCalculator`, in Cent. Die Regeln stehen in `docs/KONZEPT.md`.
 - **Aktivitätsprotokoll:** Jede Änderung über `ActivityLog::add()`, neue Typen in `lang/de/activity.php`.

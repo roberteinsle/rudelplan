@@ -22,6 +22,16 @@
         <x-submit variant="secondary">{{ __('app.save') }}</x-submit>
     </form>
 
+    @if ($isAdmin)
+        <section class="card flex flex-col gap-4">
+            <div>
+                <h2 class="text-xl">{{ __('account.admin') }}</h2>
+                <p class="mt-2">{{ __('account.admin_text') }}</p>
+            </div>
+            <a href="{{ route('filament.admin.pages.dashboard') }}" class="button button-secondary">{{ __('account.admin_open') }}</a>
+        </section>
+    @endif
+
     <section class="card divided">
         <div class="pb-2">
             @if ($user->email)
