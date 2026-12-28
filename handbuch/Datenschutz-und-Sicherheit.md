@@ -21,6 +21,10 @@ Schriften und Skripte liefert der eigene Server aus. Es gibt keine Telemetrie.
 - Anmelde-Codes gelten 15 Minuten, nur einmal und nur für wenige Versuche. Gespeichert wird nur eine Prüfsumme.
 - Der Einladungslink ist nicht zu erraten und lässt sich sperren oder erneuern. Wer ihn hat, kann beitreten.
 
+## Was der Betreiber sieht
+
+In der [Verwaltung](Verwaltung.md) stehen Reisen und Konten, aber weder Pläne noch Kosten noch Angaben zur Ernährung.
+
 ## Daten löschen
 
 - **Reise löschen:** entfernt alles, was zu ihr gehört. Das kann, wer sie verwaltet.
@@ -29,9 +33,9 @@ Schriften und Skripte liefert der eigene Server aus. Es gibt keine Telemetrie.
 
 Wer Rudelplan für andere betreibt, ist selbst für den Datenschutz verantwortlich, zum Beispiel für die Datenschutzerklärung. Rudelplan erzeugt sie aus deinen Angaben, siehe [Impressum und Datenschutz](Impressum-und-Datenschutz.md).
 
-## Admin-Bereich schützen
+## Verwaltung schützen
 
-Ist die App öffentlich erreichbar, lohnt sich für `/admin` eine zusätzliche Schutzschicht, zum Beispiel Cloudflare Access. Rudelplan prüft die Rechte trotzdem immer selbst.
+Die [Verwaltung](Verwaltung.md) hat ein eigenes Konto mit Passkey, Link per E-Mail oder Passwort und Authenticator-App. Ist die App öffentlich erreichbar, lohnt sich für `/verwaltung` eine zusätzliche Schutzschicht, zum Beispiel Cloudflare Access.
 
 ## Sicherheitslücken melden
 

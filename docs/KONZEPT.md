@@ -79,5 +79,5 @@ Niemand braucht ein Passwort.
 - Kosten: gemeinsamer Ausgleich für Paare und Familien
 - Kosten: halbe Anteile für Kinder
 - Mehrere Personen verwalten eine Reise
-- Anmeldung mit Passkey
+- Anmeldung mit Passkey für Reisende (die Verwaltung hat sie schon)
 - Ernährung aus einer früheren Reise übernehmen
