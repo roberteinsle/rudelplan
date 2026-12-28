@@ -63,6 +63,25 @@ In Coolify im Projekt eine neue Ressource **PostgreSQL** mit dem Image `postgres
 
 Änderungen an der Datenbank laufen beim Start automatisch. Für einen festen Stand in `APP_TAG` einen Tag der Form `sha-…` eintragen.
 
+### Automatisch aktualisieren
+
+Wer Rudelplan aus einem eigenen GitHub-Repository (Fork) betreibt, kann Updates automatisch einspielen lassen. Dann stößt GitHub Coolify nach jeder Änderung auf `main` an, sobald alle Prüfungen grün sind und das neue Image fertig ist. Dafür muss `APP_IMAGE` auf das Image des eigenen Repositorys zeigen und `APP_TAG` auf `latest` stehen.
+
+1. In Coolify unter **Settings → Advanced** den **API access** einschalten.
+2. In Coolify unter **Keys & Tokens → API tokens** ein Token erzeugen, das nur die Berechtigung `deploy` hat.
+3. In Coolify beim Dienst Rudelplan unter **Webhooks** die **Deploy webhook URL** kopieren.
+4. In GitHub unter **Settings → Secrets and variables → Actions** eintragen:
+
+   | Art | Name | Wert |
+   |---|---|---|
+   | Secret | `COOLIFY_WEBHOOK` | die Deploy webhook URL |
+   | Secret | `COOLIFY_TOKEN` | das Token |
+   | Variable | `AUTO_DEPLOY` | `true` |
+
+GitHub muss Coolify über das Internet erreichen. Steht eine Anmeldung wie Cloudflare Access davor, braucht der Pfad `/api/v1/deploy` eine Ausnahme. Er bleibt durch das Token geschützt. Zum Abschalten `AUTO_DEPLOY` löschen.
+
+Die Datenbank wird vor einem automatischen Update nicht eigens gesichert. Richte deshalb vorher die tägliche Sicherung aus Schritt 2 ein.
+
 ## 5. Sicherungen
 
 Wichtig sind drei Dinge: die Datenbank, das Volume `app-storage` und der `APP_KEY`. Ohne denselben `APP_KEY` lassen sich verschlüsselte Daten nicht mehr lesen. Bewahre ihn deshalb zusätzlich außerhalb des Servers auf.
