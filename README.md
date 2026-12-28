@@ -5,7 +5,7 @@ Orga-App für Reisen und Treffen mit Freunden: Essen, Einkauf, Mitbringliste, Au
 **Stand:** Konzept und Entwurf. Die Laravel-App ist noch nicht installiert. „Rudelplan“ ist ein Arbeitstitel.
 
 - [Konzept und Umfang des MVP](docs/KONZEPT.md)
-- [Design und Entwurfsbilder](docs/DESIGN.md)
+- [Design](docs/DESIGN.md)
 
 ## Schnellstart
 
