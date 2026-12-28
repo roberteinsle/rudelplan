@@ -17,4 +17,100 @@
     --color-card: #ffffff;
     --color-credit: #166534;
     --color-debt: #b42318;
+    --color-line: #dce7e5;
+    --color-soft: #ddebe9;
+}
+
+@layer base {
+    html {
+        scroll-padding-top: 1rem;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    h1,
+    h2,
+    h3 {
+        font-family: var(--font-heading);
+        font-weight: 800;
+        text-wrap: balance;
+    }
+
+    button,
+    summary,
+    label:has(input[type='checkbox'], input[type='radio']) {
+        cursor: pointer;
+        touch-action: manipulation;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--color-petrol);
+        outline-offset: 2px;
+    }
+
+    dialog::backdrop {
+        background: rgb(18 48 47 / 0.5);
+    }
+}
+
+@layer components {
+    .card {
+        @apply rounded-3xl bg-card p-5;
+    }
+
+    .button {
+        @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-2 text-center font-semibold aria-busy:opacity-60;
+    }
+
+    .button-primary {
+        @apply bg-sun text-ink hover:brightness-95;
+    }
+
+    .button-secondary {
+        @apply border-2 border-petrol text-petrol hover:bg-soft;
+    }
+
+    .button-danger {
+        @apply bg-debt text-white hover:brightness-90;
+    }
+
+    .button-plain {
+        @apply text-petrol hover:bg-soft;
+    }
+
+    .button-small {
+        @apply min-h-11 px-4 text-sm;
+    }
+
+    /* 16px keep Safari on the iPhone from zooming into the field */
+    .input {
+        @apply block min-h-12 w-full rounded-2xl border-2 border-line bg-card px-4 py-2 text-base text-ink placeholder:text-muted focus:border-petrol aria-invalid:border-debt;
+    }
+
+    .choice {
+        @apply flex min-h-12 items-center gap-3 py-1.5;
+    }
+
+    .choice input {
+        @apply size-6 shrink-0 accent-petrol;
+    }
+
+    .row-link {
+        @apply flex min-h-14 items-center gap-3 py-2 font-semibold hover:text-petrol;
+    }
+
+    .icon-tile {
+        @apply grid size-11 shrink-0 place-items-center rounded-2xl bg-soft text-petrol;
+    }
+
+    .initials {
+        @apply grid size-10 shrink-0 place-items-center rounded-full border-2 border-petrol bg-soft text-xs font-bold text-petrol;
+    }
+
+    .pill {
+        @apply inline-flex flex-wrap items-center gap-x-1.5 rounded-2xl bg-soft px-3 py-1.5 text-sm;
+    }
+
+    .divided > * + * {
+        @apply border-t border-line;
+    }
 }

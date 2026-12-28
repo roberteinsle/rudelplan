@@ -1,0 +1,32 @@
+<?php
+
+return [
+    'step' => 'Schritt :step von :of',
+    'register_title' => 'Reise anlegen',
+    'login_title' => 'Anmelden',
+    'login_text' => 'Du bekommst einen Code per E-Mail, ein Passwort gibt es nicht.',
+    'name' => 'Dein Name',
+    'name_hint' => 'So sehen dich die anderen. Der Vorname reicht.',
+    'email' => 'E-Mail-Adresse',
+    'email_hint' => 'Dorthin schicken wir einen Code. Ein Passwort brauchst du nicht.',
+    'send_code' => 'Code senden',
+    'have_account' => 'Schon dabei?',
+    'no_account' => 'Noch nicht dabei?',
+    'no_email' => 'Ohne E-Mail-Adresse beigetreten? Dann brauchst du einen neuen Zugang von der Person, die die Reise verwaltet.',
+    'code_title' => 'Code eingeben',
+    'code_text' => 'Falls es ein Konto mit :email gibt, ist ein 6-stelliger Code unterwegs. Er gilt :minutes Minuten.',
+    'code_text_new' => 'Wir schicken einen 6-stelligen Code an :email. Er gilt :minutes Minuten.',
+    'code' => 'Code',
+    'code_sent' => 'Schau in dein Postfach, notfalls auch im Spam-Ordner.',
+    'code_wrong' => 'Der Code stimmt nicht oder ist abgelaufen. Prüfe die sechs Ziffern oder fordere einen neuen Code an.',
+    'confirm' => 'Bestätigen',
+    'checking' => 'Wird geprüft …',
+    'resend' => 'Neuen Code senden',
+    'other_email' => 'Andere E-Mail-Adresse',
+    'mail' => [
+        'subject' => ':code ist dein Code für :app',
+        'intro' => 'Dein Code für :app:',
+        'valid' => 'Gib ihn auf der Seite ein, auf der du ihn angefordert hast. Er gilt :minutes Minuten und nur einmal.',
+        'ignore' => 'Du hast keinen Code angefordert? Dann ignoriere diese E-Mail und gib den Code nicht weiter.',
+    ],
+];
