@@ -17,16 +17,12 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Source Code and First Admin
+    | First Admin
     |--------------------------------------------------------------------------
     |
-    | The AGPL requires a link to the source code the instance really runs, so
-    | operators of a modified version set their own address. The admin e-mail
-    | decides who may open the admin area.
+    | The admin e-mail decides who may open the admin area.
     |
     */
-
-    'source_url' => env('APP_SOURCE_URL', 'https://github.com/roberteinsle/rudelplan'),
 
     'admin_email' => env('ADMIN_EMAIL'),
 

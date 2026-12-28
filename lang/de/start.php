@@ -12,5 +12,4 @@ return [
         'costs' => ['title' => 'Kosten', 'text' => 'Wer hat was bezahlt, und wer schuldet wem wie viel?'],
     ],
     'invited' => 'Du wurdest eingeladen? Dann öffne einfach den Link aus der Nachricht.',
-    'source' => 'Quelltext ansehen',
 ];

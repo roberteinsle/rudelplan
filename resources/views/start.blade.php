@@ -26,6 +26,5 @@
         </section>
 
         <p class="px-1 text-sm text-muted">{{ __('start.invited') }}</p>
-        <p class="px-1 text-sm"><a class="inline-flex min-h-11 items-center font-semibold text-petrol underline" href="{{ config('app.source_url') }}">{{ __('start.source') }}</a></p>
     </div>
 </x-layout>

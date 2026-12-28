@@ -13,7 +13,7 @@
 
 ## Lizenz
 
-Rudelplan ist freie Software unter der [GNU Affero General Public License v3.0](../LICENSE). Jeder darf Rudelplan kostenlos nutzen, anpassen und weitergeben. Wer eine veränderte Version anderen über das Netz anbietet, muss deren Quelltext ebenfalls unter der AGPL-3.0 offenlegen. Dafür gibt es die Einstellung `APP_SOURCE_URL` in der [Konfiguration](Konfiguration.md).
+Rudelplan ist freie Software unter der [GNU Affero General Public License v3.0](../LICENSE). Jeder darf Rudelplan kostenlos nutzen, anpassen und weitergeben. Wer eine veränderte Version anderen über das Netz anbietet, muss deren Quelltext ebenfalls unter der AGPL-3.0 offenlegen. Rudelplan selbst zeigt keinen Link zum Quelltext an. Betreibst du eine veränderte Version, baue deshalb für deine Nutzer gut sichtbar einen Link zu deinem Quelltext ein.
 
 ## Mitmachen
 
