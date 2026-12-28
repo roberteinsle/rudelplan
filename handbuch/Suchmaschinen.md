@@ -1,13 +1,13 @@
 # Suchmaschinen
 
-Suchmaschinen dürfen nur die öffentliche Startseite aufnehmen. Reisen, Einladungen, Anmeldung, Konto und Admin-Bereich sind immer mit `noindex` gekennzeichnet und stehen in keiner der Dateien unten.
+Suchmaschinen dürfen nur die öffentliche Startseite, das Impressum und die Datenschutzerklärung aufnehmen. Reisen, Einladungen, Anmeldung, Konto und Admin-Bereich sind immer mit `noindex` gekennzeichnet und stehen in keiner der Dateien unten.
 
 ## Was Rudelplan bereitstellt
 
 | Adresse | Inhalt |
 |---|---|
 | `/robots.txt` | erlaubt das Lesen und nennt die Sitemap |
-| `/sitemap.xml` | die Startseite |
+| `/sitemap.xml` | die Startseite, dazu Impressum und Datenschutzerklärung, sobald es sie gibt |
 | `/llms.txt` | kurze Beschreibung und häufige Fragen für KI-Dienste |
 
 Die Startseite erklärt Rudelplan mit Bildern aus der App, drei Schritten und häufigen Fragen. Sie enthält außerdem eine Beschreibung, Angaben für die Vorschau geteilter Links (Open Graph) und strukturierte Daten nach Schema.org, auch zu den häufigen Fragen.
@@ -25,4 +25,4 @@ Bis die Seite erscheint, können Tage bis Wochen vergehen.
 
 ## Nicht gefunden werden
 
-Mit `SEARCH_INDEXING=false` trägt auch die Startseite `noindex`, und `/sitemap.xml` und `/llms.txt` gibt es nicht mehr. Das passt, wenn du Rudelplan nur für die eigene Gruppe betreibst. Danach neu deployen. Fehlt die Variable in deiner Compose-Datei, ergänze sie dort nach der [aktuellen Vorlage](../deploy/docker-compose.coolify.yml).
+Mit `SEARCH_INDEXING=false` tragen auch diese Seiten `noindex`, und `/sitemap.xml` und `/llms.txt` gibt es nicht mehr. Das passt, wenn du Rudelplan nur für die eigene Gruppe betreibst. Danach neu deployen. Fehlt die Variable in deiner Compose-Datei, ergänze sie dort nach der [aktuellen Vorlage](../deploy/docker-compose.coolify.yml).

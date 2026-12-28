@@ -70,7 +70,7 @@ test('every text and picture on the start page exists', function () {
 
 test('the legal pages are linked only when their addresses are set', function () {
     config(['app.legal_notice_url' => null, 'app.privacy_url' => '']);
-    $this->get('/')->assertOk()->assertDontSee(__('start.footer.legal_notice'))->assertDontSee(__('start.footer.privacy'));
+    $this->get('/')->assertOk()->assertDontSee(__('legal.impressum.label'))->assertDontSee('>'.__('legal.datenschutz.label').'<', false);
 
     config(['app.legal_notice_url' => 'https://example.com/impressum', 'app.privacy_url' => 'https://example.com/datenschutz']);
     $this->get('/')->assertOk()
@@ -80,5 +80,5 @@ test('the legal pages are linked only when their addresses are set', function ()
 
 test('a legal address that is no web address is ignored', function (string $url) {
     config(['app.legal_notice_url' => $url]);
-    $this->get('/')->assertOk()->assertDontSee(__('start.footer.legal_notice'));
+    $this->get('/')->assertOk()->assertDontSee(__('legal.impressum.label'));
 })->with(['javascript:alert(1)', 'example.com/impressum', 'https://']);

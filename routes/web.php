@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\LegalKind;
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AdminLinkController;
 use App\Http\Controllers\AdminPasskeyController;
@@ -8,6 +9,7 @@ use App\Http\Controllers\CostController;
 use App\Http\Controllers\DietController;
 use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\InviteController;
+use App\Http\Controllers\LegalController;
 use App\Http\Controllers\MealController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\SearchEngineController;
@@ -25,6 +27,9 @@ Route::controller(SearchEngineController::class)->withoutMiddleware('web')->midd
     Route::get('/sitemap.xml', 'sitemap')->name('sitemap');
     Route::get('/llms.txt', 'llms')->name('llms');
 });
+
+// Only /impressum and /datenschutz, see LegalKind
+Route::get('/{kind}', LegalController::class)->whereIn('kind', LegalKind::cases())->middleware('throttle:app')->name('legal');
 
 Route::middleware(['guest', 'throttle:app'])->controller(AuthController::class)->group(function () {
     Route::get('/starten', 'register')->name('register');

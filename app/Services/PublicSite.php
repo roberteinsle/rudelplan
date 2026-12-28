@@ -2,25 +2,35 @@
 
 namespace App\Services;
 
+use App\Enums\LegalKind;
+
 /**
- * What search engines and link previews may know: only the start page.
+ * What search engines and link previews may know: the start page and the legal pages.
  * Addresses come from APP_URL, never from the request, so a forged host name cannot get into them.
  */
 class PublicSite
 {
     private const FEATURES = ['meals', 'shopping', 'costs'];
 
+    public function __construct(private readonly LegalPages $legal) {}
+
     /**
-     * Links to the operator's legal pages, only those that are set and are web addresses
+     * Legal notice and privacy policy: the generated page, or the operator's own address
      *
-     * @return array<string, string> translation key => address
+     * @return array<string, string> label => address
      */
     public function legalLinks(): array
     {
-        return array_filter([
-            'start.footer.legal_notice' => (string) config('app.legal_notice_url'),
-            'start.footer.privacy' => (string) config('app.privacy_url'),
-        ], fn (string $url) => preg_match('~^https?://[^\s]+$~i', $url) === 1);
+        $links = [
+            LegalKind::Imprint->label() => (string) config('app.legal_notice_url'),
+            LegalKind::Privacy->label() => (string) config('app.privacy_url'),
+        ];
+
+        foreach ($this->legal->published() as $page) {
+            $links[$page->kind->label()] = $this->url('/'.$page->kind->value);
+        }
+
+        return array_filter($links, fn (string $url) => preg_match('~^https?://[^\s]+$~i', $url) === 1);
     }
 
     /** @return list<array{question: string, answer: string}> */
@@ -102,15 +112,19 @@ class PublicSite
 
     public function sitemap(): string
     {
-        $url = htmlspecialchars($this->url(), ENT_XML1 | ENT_QUOTES);
+        $entries = ['<url><loc>'.$this->xml($this->url()).'</loc></url>'];
 
-        return <<<XML
-            <?xml version="1.0" encoding="UTF-8"?>
-            <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-                <url><loc>{$url}</loc></url>
-            </urlset>
+        foreach ($this->legal->published() as $page) {
+            $entries[] = '<url><loc>'.$this->xml($this->url('/'.$page->kind->value)).'</loc><lastmod>'.$page->updated_at->toAtomString().'</lastmod></url>';
+        }
 
-            XML;
+        return implode("\n", [
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+            ...array_map(fn (string $entry) => '    '.$entry, $entries),
+            '</urlset>',
+            '',
+        ]);
     }
 
     public function llms(): string
@@ -137,6 +151,11 @@ class PublicSite
             __('seo.llms.private'),
             '',
         ]);
+    }
+
+    private function xml(string $value): string
+    {
+        return htmlspecialchars($value, ENT_XML1 | ENT_QUOTES);
     }
 
     private function feature(string $feature): string
