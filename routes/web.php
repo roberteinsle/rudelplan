@@ -142,4 +142,7 @@ Route::middleware(['auth', 'throttle:app'])->group(function () {
             Route::post('/kosten/zahlungen', [SettlementController::class, 'store'])->name('settlements.store');
             Route::delete('/kosten/zahlungen/{settlement}', [SettlementController::class, 'destroy'])->name('settlements.destroy');
         });
+
+    // Outdated trip links: only inside a route does the 404 page know who is signed in and lead back to their trips
+    Route::get('/reisen/{path}', fn () => abort(404))->where('path', '.*');
 });

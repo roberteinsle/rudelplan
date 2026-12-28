@@ -151,6 +151,133 @@
         opacity: 1;
     }
 
+    /* 404 page: a forest at night. resources/js/not-found.js moves the light and sets is-found and is-day. */
+    .lost-night {
+        --light: radial-gradient(circle at var(--x, 50%) var(--y, 70%), transparent 4rem, black 12rem);
+        @apply absolute inset-0 bg-ink/95 transition-opacity duration-1000;
+        mask-image: var(--light);
+    }
+
+    .lost-digits {
+        font-size: min(38vw, 27svh, 17rem);
+    }
+
+    .lost-moon-face {
+        @apply transition-opacity duration-1000;
+    }
+
+    .lost-rays {
+        @apply origin-center scale-50 -rotate-45 opacity-0 transition duration-1000;
+        transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lost-message {
+        @apply col-start-1 row-start-1 transition duration-700;
+    }
+
+    .lost-message-found {
+        @apply invisible translate-y-4 opacity-0;
+    }
+
+    .lost-wolf {
+        translate: var(--dx, 0) var(--dy, 0);
+        scale: var(--grow, 1);
+        transition: translate 1200ms cubic-bezier(0.22, 1, 0.36, 1), scale 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lost-wolf .head {
+        @apply opacity-0 transition-opacity duration-500;
+    }
+
+    .lost-wolf .eyes {
+        @apply fill-sun transition-colors duration-500;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: blink 4s 15;
+    }
+
+    .lost-wolf:nth-of-type(odd) .eyes {
+        animation-delay: 1.3s;
+    }
+
+    .lost-wolf:last-of-type .eyes {
+        animation-delay: 2.6s;
+    }
+
+    .lost-wolf.is-found .head {
+        @apply opacity-100;
+    }
+
+    .lost-wolf.is-found .eyes {
+        @apply fill-ink;
+    }
+
+    .lost-bubble {
+        @apply pointer-events-none absolute bottom-full mb-2 w-max max-w-41 translate-y-2 rounded-2xl bg-card px-4 py-2 text-left text-sm text-ink opacity-0 transition duration-500 sm:max-w-none sm:text-base;
+    }
+
+    .lost-wolf.is-found .lost-bubble {
+        @apply translate-y-0 opacity-100;
+    }
+
+    .is-day {
+        & .lost-night,
+        & .lost-stars,
+        & .lost-moon-face,
+        & .lost-hint,
+        & .lost-wolf .lost-bubble {
+            @apply opacity-0;
+        }
+
+        & .lost-rays {
+            @apply scale-100 rotate-0 opacity-100;
+        }
+
+        & .lost-message-lost {
+            @apply invisible -translate-y-4 opacity-0;
+        }
+
+        & .lost-message-found {
+            @apply visible translate-y-0 opacity-100;
+        }
+    }
+
+    /* Without JavaScript nobody can search, so the three sit there in plain sight */
+    @media (scripting: none) {
+        .lost-night,
+        .lost-hint {
+            @apply hidden;
+        }
+
+        .lost-wolf .head,
+        .lost-wolf .lost-bubble {
+            @apply translate-y-0 opacity-100;
+        }
+
+        .lost-wolf .eyes {
+            @apply fill-ink;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        [data-lost] * {
+            animation: none !important;
+            transition-duration: 0s !important;
+        }
+    }
+
+    @keyframes blink {
+        0%,
+        92%,
+        100% {
+            transform: scaleY(1);
+        }
+
+        96% {
+            transform: scaleY(0.1);
+        }
+    }
+
     /* Generated text: legal pages */
     .prose {
         @apply leading-relaxed wrap-break-word sm:p-8;
