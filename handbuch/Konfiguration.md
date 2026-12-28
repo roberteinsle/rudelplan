@@ -1,0 +1,17 @@
+# Konfiguration
+
+Alle Einstellungen laufen über Umgebungsvariablen, in Coolify unter **Environment Variables**.
+
+| Variable | Beschreibung |
+|---|---|
+| `APP_IMAGE` | Docker-Image: `ghcr.io/roberteinsle/rudelplan` |
+| `APP_TAG` | Version des Images, Standard `latest` |
+| `APP_NAME` | Name, der in der App erscheint |
+| `APP_KEY` | Schlüssel für Sitzungen und verschlüsselte Daten. Einmal erzeugen, nie ändern, sicher aufbewahren. |
+| `APP_URL` | Öffentliche Adresse mit `https://` |
+| `APP_LOCALE` | Sprache der Oberfläche, Standard `de`. Andere Sprachen gibt es noch nicht. |
+| `APP_SOURCE_URL` | Adresse des Quelltexts, auf die die Startseite verweist. Nur ändern, wenn du eine eigene, veränderte Version betreibst (siehe [Lizenz](Über-Rudelplan.md#lizenz)). |
+| `ADMIN_EMAIL` | E-Mail-Adresse des Kontos, das den Admin-Bereich `/admin` öffnen darf. Eine Anmeldung gibt es noch nicht. |
+| `DB_HOST`, `DB_PORT` | Adresse der PostgreSQL-Datenbank, Port standardmäßig `5432` |
+| `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | Name und Zugang der Datenbank |
+| `MAIL_MAILER`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS` | SMTP-Zugang. Rudelplan verschickt bisher keine E-Mails. |
