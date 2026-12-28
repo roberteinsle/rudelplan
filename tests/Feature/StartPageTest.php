@@ -30,12 +30,6 @@ test('a missing or wrong language setting never shows raw translation keys', fun
         ->assertDontSee('start.tagline');
 })->with(['empty' => '', 'English' => 'en', 'unknown' => 'xx']);
 
-test('the start page links to the source code', function () {
-    config(['app.source_url' => 'https://example.com/source']);
-
-    $this->get('/')->assertSee('https://example.com/source');
-});
-
 test('the health check answers', function () {
     $this->get('/up')->assertOk();
 });

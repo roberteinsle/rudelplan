@@ -17,7 +17,6 @@ services:
       - APP_URL=${APP_URL}
       - APP_LOCALE=${APP_LOCALE:-de}
       - ADMIN_EMAIL=${ADMIN_EMAIL}
-      - APP_SOURCE_URL=${APP_SOURCE_URL:-https://github.com/roberteinsle/rudelplan}
       - LOG_CHANNEL=stderr
       # Woher die Besucher-IP kommt (für die Rate-Limits): cloudflare, local (nur eigener Proxy) oder off
       - TRUSTED_PROXY=${TRUSTED_PROXY:-local}
