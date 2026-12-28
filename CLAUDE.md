@@ -9,7 +9,7 @@ Die gemeinsamen Standards oben gelten vollständig. Hier steht nur, was für die
 ## Projekt
 
 - Sichtbarkeit: öffentlich, Open Source unter AGPL-3.0. Jeder soll Rudelplan selbst hosten können.
-- Stand: Grundgerüst (Laravel, Filament, Startseite). Anmeldung und Funktionen fehlen noch.
+- Stand: erste Version zum Testen (Anmeldung, Reise und Einladung, Kochplan mit Ernährung, Einkaufsliste, Kosten). Mitbringliste, Anreise und Aufgaben fehlen noch.
 - Sprache der Oberfläche: Deutsch, alle Texte in Sprachdateien
 - Erreichbarkeit: öffentlich, Gruppen treten per Einladungslink bei
 - Deploy: noch nicht eingerichtet; vorgesehen automatisch per Webhook (`AUTO_DEPLOY=true`)
@@ -20,6 +20,7 @@ Die gemeinsamen Standards oben gelten vollständig. Hier steht nur, was für die
 ```bash
 php artisan serve          # App (plus: npm run dev)
 vendor/bin/pest            # Tests (PostgreSQL, Datenbank app_test)
+php artisan migrate:fresh --seed # Beispielreise, Anmeldung als erika@example.com, Code steht im Log
 vendor/bin/pint            # Code-Stil
 vendor/bin/phpstan analyse # statische Analyse
 python3 scripts/build-wiki.py # Wiki nach build/wiki bauen, prüft alle Links
@@ -29,14 +30,25 @@ Slash-Commands: `/login-audit` prüft und härtet den Login-Flow.
 
 ## Architektur
 
+Aufbau: Controller prüfen Eingaben und Rechte, geändert wird nur über `app/Services`. Die Oberfläche besteht aus Blade-Seiten mit normalen Formularen, `resources/js/app.js` macht sie nur schneller.
+
+- **`User` und `Member`:** `User` ist, wer sich anmeldet (E-Mail freiwillig, nie ein Passwort). `Member` ist eine Person in einer Reise, auch ohne `User` (Kinder, noch nicht Beigetretene). Rechte hängen am `Member`: in Controllern `$this->authorizeMember()`, nicht `$this->authorize()`.
+- **`EnsureTripMember`** schützt alles unter `/reisen/{trip}` und stellt `$trip` und `$me` in den Views bereit. Jede Controller-Methode dort braucht den Parameter `Trip $trip`, sonst wird die Reise nicht geladen (404). Unterobjekte sind mit `scopeBindings()` an die Reise gebunden.
+- **Module:** Kochplan, Einkauf und Kosten hängen über `App\Modules\TripModule` an der Navigation und der Startseite. Neue Bereiche dort anlegen und in `AppServiceProvider` registrieren.
+- **Kosten** rechnet nur `CostCalculator`, in Cent. Die Regeln stehen in `docs/KONZEPT.md`.
+- **Aktivitätsprotokoll:** Jede Änderung über `ActivityLog::add()`, neue Typen in `lang/de/activity.php`.
+
 Feste Regeln:
 
+- Content-Security-Policy ohne `unsafe-inline`: keine Inline-Skripte, kein `style="…"` in Blade (außer in E-Mails).
+- `User::getAuthPassword()` muss einen leeren String liefern. Mit `null` ignoriert Laravel das Remember-Cookie, und Eingeladene ohne E-Mail wären nach der Sitzung ausgesperrt.
+- Symbole kommen aus `<x-symbol>` (Lucide). `<x-icon>` gehört zu Filament.
 - Jede Abfrage ist auf die eigene Gruppe begrenzt; Rechte serverseitig prüfen und testen.
 - Angaben zur Ernährung können Gesundheitsdaten sein: sparsam speichern, `encrypted`-Cast, nur für die eigene Gruppe sichtbar, nie in Logs.
 - Was nicht in `docs/KONZEPT.md` unter „Erste Version“ oder „Danach“ steht, kommt auf die Ideenliste dort.
 - Farben und Schriften stehen als Tokens in `resources/css/app.css` (Quelle: `docs/DESIGN.md`), keine Farbwerte in Blade-Dateien. Schriften kommen aus npm-Paketen (`@fontsource-variable`), nie von einem fremden Server.
 - UI-Texte liegen in `lang/de/<bereich>.php` und werden mit `__()` geladen.
-- Den Admin-Bereich `/admin` darf nur das Konto mit `ADMIN_EMAIL` öffnen (`User::canAccessPanel`). Das Panel hat bewusst kein `->login()`: Filaments Passwort-Login widerspricht den Standards. Kommt die Anmeldung dazu, `redirectGuestsTo` in `bootstrap/app.php` auf die Anmeldeseite umstellen.
+- Den Admin-Bereich `/admin` darf nur das Konto mit `ADMIN_EMAIL` öffnen (`User::canAccessPanel`). Das Panel hat bewusst kein `->login()`: Filaments Passwort-Login widerspricht den Standards. Gäste landen auf `/anmelden`.
 - Bei Arbeiten an der Oberfläche zuerst den Skill `app-design-regeln` laden.
 
 ## README und Wiki
@@ -51,4 +63,6 @@ Beides wird bei jeder Änderung, die Benutzer oder Betreiber betrifft, im selben
 
 ## Abweichungen von den Standards
 
+- **Anmeldung:** 6-stelliger Code per E-Mail statt Magic Link, Eingeladene kommen auch ohne E-Mail über den Einladungslink hinein (Ablauf und Grund in `docs/KONZEPT.md`). Ein Code ist kürzer als ein Link-Token, deshalb zusätzlich zu den Standards: wenige Versuche je Code, danach ungültig. Sonst gelten die Regeln für Magic Links sinngemäß (nur gehasht speichern, höchstens 15 Minuten, einmalig, gleiche Antwort für unbekannte Adressen, Rate-Limits).
+- **Passkeys** werden nach der Anmeldung noch nicht angeboten, sie stehen auf der Ideenliste.
 - **Cloudflare Access** ist nicht vorausgesetzt, weil andere Rudelplan selbst betreiben. Das Handbuch empfiehlt es für `/admin`.

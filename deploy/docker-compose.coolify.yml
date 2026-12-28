@@ -19,6 +19,8 @@ services:
       - ADMIN_EMAIL=${ADMIN_EMAIL}
       - APP_SOURCE_URL=${APP_SOURCE_URL:-https://github.com/roberteinsle/rudelplan}
       - LOG_CHANNEL=stderr
+      # Woher die Besucher-IP kommt (für die Rate-Limits): cloudflare, local (nur eigener Proxy) oder off
+      - TRUSTED_PROXY=${TRUSTED_PROXY:-local}
       - DB_CONNECTION=pgsql
       - DB_HOST=${DB_HOST}
       - DB_PORT=${DB_PORT:-5432}

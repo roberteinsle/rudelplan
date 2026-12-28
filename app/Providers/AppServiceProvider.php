@@ -2,23 +2,52 @@
 
 namespace App\Providers;
 
+use App\Modules\CostsModule;
+use App\Modules\MealsModule;
+use App\Modules\ShoppingModule;
+use App\Modules\TripModuleRegistry;
+use App\Services\LoginCodeService;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
-        //
+        $this->app->singleton(TripModuleRegistry::class, function ($app) {
+            $registry = new TripModuleRegistry;
+
+            foreach ([MealsModule::class, ShoppingModule::class, CostsModule::class] as $module) {
+                $registry->register($app->make($module));
+            }
+
+            return $registry;
+        });
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        //
+        Model::preventSilentlyDiscardingAttributes(! $this->app->isProduction());
+
+        // Signed-in people count on their own: a whole group often shares one Wi-Fi
+        RateLimiter::for('app', fn (Request $request) => Limit::perMinute(240)->by($request->user()->id ?? $request->ip()));
+
+        RateLimiter::for('login-request', fn (Request $request) => [
+            Limit::perHour(30)->by('ip:'.$request->ip()),
+            Limit::perHour(6)->by('email:'.hash('sha256', $this->emailOf($request))),
+        ]);
+        RateLimiter::for('login-redeem', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
+
+        RateLimiter::for('invite', fn (Request $request) => Limit::perMinute(60)->by($request->ip()));
+        RateLimiter::for('invite-join', fn (Request $request) => Limit::perMinute(20)->by($request->ip()));
+    }
+
+    /** Resending uses the address from the session, so the form must not be able to name another one */
+    private function emailOf(Request $request): string
+    {
+        return LoginCodeService::normalizeEmail($request->routeIs('login.resend') ? $request->session()->get('login.email') : $request->input('email'));
     }
 }
