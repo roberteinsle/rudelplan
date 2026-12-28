@@ -1,6 +1,11 @@
-# <App-Name>
+# Rudelplan
 
-<Kurzbeschreibung in einem Satz.>
+Orga-App für Reisen und Treffen mit Freunden: Essen, Einkauf, Mitbringliste, Ausgaben und Aufgaben an einem Ort.
+
+**Stand:** Konzept und Entwurf. Die Laravel-App ist noch nicht installiert. „Rudelplan“ ist ein Arbeitstitel.
+
+- [Konzept und Umfang des MVP](docs/KONZEPT.md)
+- [Design und Entwurfsbilder](docs/DESIGN.md)
 
 ## Schnellstart
 

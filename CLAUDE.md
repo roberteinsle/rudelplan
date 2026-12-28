@@ -1,18 +1,19 @@
 @docs/STANDARDS.md
 
-# <App-Name>
+# Rudelplan
 
-<Ein bis zwei Sätze: was die App macht und für wen.>
+Orga-App für Reisen und Treffen mit Freunden (Familien, Paare, Singles): Essen, Einkauf, Mitbringliste, Ausgaben und Aufgaben. Umfang des MVP: `docs/KONZEPT.md`, Design: `docs/DESIGN.md`.
 
 Die gemeinsamen Standards oben gelten vollständig. Hier steht nur, was für dieses Projekt dazukommt oder bewusst abweicht.
 
 ## Projekt
 
-- Sichtbarkeit: <öffentlich/privat>
-- Sprache der Oberfläche: Deutsch
-- Erreichbarkeit: <öffentlich → Admin-Bereich `/admin` hinter Cloudflare Access / nur im Tailnet>
-- Deploy: automatisch per Webhook (`AUTO_DEPLOY=true`)<, oder Begründung für manuell>
-- Queue und Scheduler: <keine (QUEUE_CONNECTION=sync) / Worker und Scheduler in deploy/docker-compose.coolify.yml>
+- Sichtbarkeit: privat
+- Stand: Konzept. `bin/init-laravel.sh` ist noch nicht gelaufen, Web-App noch nicht bestätigt.
+- Sprache der Oberfläche: Deutsch, alle Texte in Sprachdateien
+- Erreichbarkeit: noch offen; geplant öffentlich, damit Gruppen per Link beitreten können → Admin-Bereich `/admin` hinter Cloudflare Access
+- Deploy: noch nicht eingerichtet; vorgesehen automatisch per Webhook (`AUTO_DEPLOY=true`)
+- Queue und Scheduler: keine (`QUEUE_CONNECTION=sync`)
 
 ## Befehle
 
@@ -28,7 +29,11 @@ Slash-Commands: `/login-audit` prüft und härtet den Login-Flow.
 
 ## Architektur
 
-<Module, Registries, wichtige Services und Regeln, die man leicht bricht.>
+Noch kein Code. Feste Regeln:
+
+- Jede Abfrage ist auf die eigene Gruppe begrenzt; Rechte serverseitig prüfen und testen.
+- Angaben zur Ernährung können Gesundheitsdaten sein: sparsam speichern, `encrypted`-Cast, nur für die eigene Gruppe sichtbar, nie in Logs.
+- Was nicht in `docs/KONZEPT.md` unter „Funktionen im MVP“ steht, kommt auf die Ideenliste dort.
 
 ## Abweichungen von den Standards
 
