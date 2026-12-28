@@ -61,6 +61,12 @@ Beides wird bei jeder Änderung, die Benutzer oder Betreiber betrifft, im selben
 - Nichts als fertig beschreiben, was es noch nicht gibt. Wird eine Funktion fertig: Spalte „Stand“ in der README, `Funktionen.md` und den Hinweis „im Aufbau“ anpassen.
 - Bilder zeigen nur erfundene Personen. Das Social-Preview-Bild liegt in `.github/social-preview.png`.
 
+## Pull Requests und Releases
+
+- **Pull Requests** führt Claude selbst zusammen, auch die von Dependabot, sobald alle Prüfungen grün sind. Bei Rot zuerst die Ursache beheben, nie eine Prüfung überspringen.
+- **Releases** (Git-Tags `vX.Y.Z`) macht nur der Maintainer.
+- Die Node-Version steht an drei Stellen und wird gemeinsam geändert: `Dockerfile`, `.github/workflows/build.yml`, `.devcontainer/devcontainer.json`. Dependabot ändert nur das `Dockerfile`, der Rest gehört in denselben Pull Request.
+
 ## Abweichungen von den Standards
 
 - **Anmeldung:** 6-stelliger Code per E-Mail statt Magic Link, Eingeladene kommen auch ohne E-Mail über den Einladungslink hinein (Ablauf und Grund in `docs/KONZEPT.md`). Ein Code ist kürzer als ein Link-Token, deshalb zusätzlich zu den Standards: wenige Versuche je Code, danach ungültig. Sonst gelten die Regeln für Magic Links sinngemäß (nur gehasht speichern, höchstens 15 Minuten, einmalig, gleiche Antwort für unbekannte Adressen, Rate-Limits).
