@@ -51,6 +51,7 @@ Die **[Anleitung im Wiki](https://github.com/roberteinsle/rudelplan/wiki/Install
 | [Ernährung](https://github.com/roberteinsle/rudelplan/wiki/Kochplan#ernährung) | Unverträglichkeiten und Gewohnheiten pro Person, sichtbar für die Gruppe | ✅ |
 | [Einkaufsliste](https://github.com/roberteinsle/rudelplan/wiki/Einkaufsliste) | Was wird gebraucht, wer besorgt es? | ✅ |
 | [Kosten](https://github.com/roberteinsle/rudelplan/wiki/Kosten) | Wer hat was bezahlt, wer schuldet wem wie viel? | ✅ |
+| [Verwaltung](https://github.com/roberteinsle/rudelplan/wiki/Verwaltung) | Für Betreiber: Reisen und Konten, geschützt mit Passkey, Link per E-Mail oder Passwort und Authenticator-App | ✅ |
 | Mitbringliste | Wer bringt was mit? | geplant |
 | Anreise | Wer kommt wann, wer fährt mit wem, wo ist noch Platz im Auto? | geplant |
 | Aufgaben | Zuständigkeiten verteilen | geplant |

@@ -6,7 +6,7 @@ Wer Rudelplan öffentlich betreibt, braucht in der Regel ein Impressum und eine 
 
 ## Seiten erzeugen
 
-1. Im Admin-Bereich **Rechtliches** öffnen. Wer den Admin-Bereich öffnen darf, steht in der [Konfiguration](Konfiguration.md).
+1. In der [Verwaltung](Verwaltung.md) **Rechtliches** öffnen.
 2. Die Angaben zum Betreiber eintragen: Name, Anschrift und E-Mail-Adresse sind Pflicht.
 3. Unter **Datenschutz** den Hosting-Anbieter und den E-Mail-Versanddienst eintragen. Ob die Domain über Cloudflare läuft, erkennt Rudelplan selbst.
 4. Auf **Impressum erzeugen** und **Datenschutzerklärung erzeugen** klicken.

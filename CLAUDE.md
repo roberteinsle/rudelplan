@@ -21,6 +21,7 @@ Die gemeinsamen Standards oben gelten vollständig. Hier steht nur, was für die
 php artisan serve          # App (plus: npm run dev)
 vendor/bin/pest            # Tests (PostgreSQL, Datenbank app_test)
 php artisan migrate:fresh --seed # Beispielreise, Anmeldung als erika@example.com, Code steht im Log
+php artisan admin:link     # Anmeldelink für /verwaltung ausgeben, auch ohne E-Mail-Versand
 vendor/bin/pint            # Code-Stil
 vendor/bin/phpstan analyse # statische Analyse
 python3 scripts/build-wiki.py # Wiki nach build/wiki bauen, prüft alle Links
@@ -51,7 +52,9 @@ Feste Regeln:
 - Was nicht in `docs/KONZEPT.md` unter „Erste Version“ oder „Danach“ steht, kommt auf die Ideenliste dort.
 - Farben und Schriften stehen als Tokens in `resources/css/app.css` (Quelle: `docs/DESIGN.md`), keine Farbwerte in Blade-Dateien. Schriften kommen aus npm-Paketen (`@fontsource-variable`), nie von einem fremden Server.
 - UI-Texte liegen in `lang/de/<bereich>.php` und werden mit `__()` geladen.
-- Den Admin-Bereich `/admin` darf nur das Konto mit `ADMIN_EMAIL` öffnen (`User::canAccessPanel`). Das Panel hat bewusst kein `->login()`: Filaments Passwort-Login widerspricht den Standards. Gäste landen auf `/anmelden`.
+- Die Verwaltung (Filament-Panel `admin`) liegt unter `/verwaltung` und hat ein eigenes Model `Admin` mit eigenem Guard `admin`. `User` kommt dort nie hinein. Wer Admin ist, entscheidet allein `ADMIN_EMAIL`, das Konto entsteht mit dem ersten Anmeldelink. Alles zur Anmeldung läuft über `AdminAccountService`.
+- Drei Wege: Passkey (`laravel/passkeys`, nur dessen Actions, die Routen sind abgeschaltet), Link per E-Mail, Passwort nur mit Authenticator-App (`Admin::canUsePassword()`). Ohne App scheitert das richtige Passwort wie ein falsches.
+- Die Verwaltung zeigt weder Kochplan, Einkauf und Kosten noch Ernährung. Neue Resources und Seiten brauchen eine Policy oder `canAccess()` für `Admin`, Tests melden sich mit `actingAs(Admin::factory()->create(), 'admin')` an.
 - Bei Arbeiten an der Oberfläche zuerst den Skill `app-design-regeln` laden.
 
 ## README und Wiki
@@ -73,5 +76,5 @@ Beides wird bei jeder Änderung, die Benutzer oder Betreiber betrifft, im selben
 ## Abweichungen von den Standards
 
 - **Anmeldung:** 6-stelliger Code per E-Mail statt Magic Link, Eingeladene kommen auch ohne E-Mail über den Einladungslink hinein (Ablauf und Grund in `docs/KONZEPT.md`). Ein Code ist kürzer als ein Link-Token, deshalb zusätzlich zu den Standards: wenige Versuche je Code, danach ungültig. Sonst gelten die Regeln für Magic Links sinngemäß (nur gehasht speichern, höchstens 15 Minuten, einmalig, gleiche Antwort für unbekannte Adressen, Rate-Limits).
-- **Passkeys** werden nach der Anmeldung noch nicht angeboten, sie stehen auf der Ideenliste.
-- **Cloudflare Access** ist nicht vorausgesetzt, weil andere Rudelplan selbst betreiben. Das Handbuch empfiehlt es für `/admin`.
+- **Passkeys** gibt es bisher nur für die Verwaltung, für Reisende stehen sie auf der Ideenliste.
+- **Cloudflare Access** ist nicht vorausgesetzt, weil andere Rudelplan selbst betreiben. Das Handbuch empfiehlt es für `/verwaltung`.

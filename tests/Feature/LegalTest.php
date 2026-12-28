@@ -2,6 +2,7 @@
 
 use App\Enums\LegalKind;
 use App\Filament\Pages\ManageLegal;
+use App\Models\Admin;
 use App\Models\User;
 use App\Services\LegalPages;
 use Filament\Facades\Filament;
@@ -27,7 +28,7 @@ function generateLegal(array $details = []): void
 
 function signInAsAdmin(): void
 {
-    test()->actingAs(User::factory()->create(['email' => 'admin@example.com']));
+    test()->actingAs(Admin::factory()->create(), 'admin');
     Filament::setCurrentPanel('admin');
 }
 
@@ -148,5 +149,5 @@ test('only the admin can open the form', function () {
     $this->get(ManageLegal::getUrl(panel: 'admin'))->assertRedirect();
 
     $this->actingAs(User::factory()->create(['email' => 'erika@example.com']))
-        ->get(ManageLegal::getUrl(panel: 'admin'))->assertForbidden();
+        ->get(ManageLegal::getUrl(panel: 'admin'))->assertRedirect('/verwaltung/anmelden');
 });

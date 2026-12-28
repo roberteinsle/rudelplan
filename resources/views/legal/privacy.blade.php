@@ -64,7 +64,7 @@ Wer eine Reise anlegt, gibt Name und E-Mail-Adresse an. Eingeladene brauchen nur
 
 Zur Anmeldung schicken wir einen Code an deine E-Mail-Adresse. Er gilt {{ $codeMinutes }} Minuten und nur einmal. Wir speichern davon nur eine Prüfsumme, die E-Mail-Adresse, die Zeitpunkte und die Zahl der Versuche. Abgelaufene Einträge löscht die App bei späteren Anmeldungen.
 
-Deine E-Mail-Adresse sehen andere in der Gruppe nicht. Rechtsgrundlage ist die Bereitstellung der App (Art. 6 Abs. 1 lit. b DSGVO).
+Deine E-Mail-Adresse sehen andere in der Gruppe nicht. Wer diese App betreibt, sieht in einem geschützten Bereich Namen und Zeiträume der Reisen sowie Name, E-Mail-Adresse und Anlagedatum der Konten und kann beides löschen. Rechtsgrundlage ist die Bereitstellung der App (Art. 6 Abs. 1 lit. b DSGVO).
 
 ## 7. E-Mails
 

@@ -54,7 +54,7 @@ In Coolify im Projekt eine neue Ressource **PostgreSQL** mit dem Image `postgres
 3. Beim Dienst `app` die Domain mit dem Port der App eintragen: `https://rudelplan.example.com:8080`. Von außen bleibt die Adresse ohne Port erreichbar.
 4. **Deploy** klicken. Beim Start legt Rudelplan die Tabellen an. Ob die App läuft, zeigt `https://rudelplan.example.com/up`.
 
-5. Zum Test auf **Reise anlegen** tippen und dich mit deiner E-Mail-Adresse anmelden. Kommt kein Code an, steht der Fehler im Log des Containers.
+5. Zum Test auf **Reise anlegen** tippen und dich mit deiner E-Mail-Adresse anmelden. Kommt kein Code an, hilft **Test-E-Mail senden** in der [Verwaltung](Verwaltung.md).
 
 6. Ist deine Installation öffentlich, unter **Rechtliches** Impressum und Datenschutzerklärung erzeugen, siehe [Impressum und Datenschutz](Impressum-und-Datenschutz.md).
 

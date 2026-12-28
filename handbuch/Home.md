@@ -11,6 +11,7 @@ Dieses Handbuch liegt im Repository im Ordner `handbuch/`, das [Wiki](https://gi
 - [Funktionen](Funktionen.md) – was es gibt und was danach kommt
 - [Installation](Installation.md) – Datenbank, App, Updates und Sicherungen
 - [Konfiguration](Konfiguration.md) – Umgebungsvariablen
+- [Verwaltung](Verwaltung.md) – der Bereich für dich als Betreiber
 - [Impressum und Datenschutz](Impressum-und-Datenschutz.md) – beide Seiten aus deinen Angaben erzeugen
 - [Suchmaschinen](Suchmaschinen.md) – was gefunden werden darf und wie du die Seite anmeldest
 

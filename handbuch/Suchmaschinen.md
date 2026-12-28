@@ -1,6 +1,6 @@
 # Suchmaschinen
 
-Suchmaschinen dürfen nur die öffentliche Startseite, das Impressum und die Datenschutzerklärung aufnehmen. Reisen, Einladungen, Anmeldung, Konto und Admin-Bereich sind immer mit `noindex` gekennzeichnet und stehen in keiner der Dateien unten.
+Suchmaschinen dürfen nur die öffentliche Startseite, das Impressum und die Datenschutzerklärung aufnehmen. Reisen, Einladungen, Anmeldung, Konto und Verwaltung sind immer mit `noindex` gekennzeichnet und stehen in keiner der Dateien unten.
 
 ## Was Rudelplan bereitstellt
 
