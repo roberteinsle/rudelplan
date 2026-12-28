@@ -42,9 +42,19 @@
         touch-action: manipulation;
     }
 
+    html:has([data-landing]) {
+        @media (prefers-reduced-motion: no-preference) {
+            scroll-behavior: smooth;
+        }
+    }
+
     :focus-visible {
         outline: 3px solid var(--color-petrol);
         outline-offset: 2px;
+    }
+
+    .on-petrol :focus-visible {
+        outline-color: var(--color-sun);
     }
 
     dialog::backdrop {
@@ -108,6 +118,37 @@
 
     .pill {
         @apply inline-flex flex-wrap items-center gap-x-1.5 rounded-2xl bg-soft px-3 py-1.5 text-sm;
+    }
+
+    /* A phone around a screenshot, only on the start page */
+    .phone {
+        @apply overflow-hidden rounded-[2.75rem] border-8 border-ink bg-background;
+    }
+
+    .phone img {
+        @apply block h-auto w-full;
+    }
+
+    .question summary {
+        @apply flex min-h-14 list-none items-center justify-between gap-4 py-4 hover:text-petrol;
+    }
+
+    .question summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .question[open] summary svg {
+        transform: rotate(45deg);
+    }
+
+    /* Words of the big sentence light up while scrolling. Without JavaScript they are simply readable. */
+    [data-reveal-ready] [data-word] {
+        opacity: 0.3;
+        transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-reveal-ready] [data-word].is-read {
+        opacity: 1;
     }
 
     .divided > * + * {

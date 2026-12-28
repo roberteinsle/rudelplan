@@ -68,6 +68,10 @@ return [
     // Whether search engines may list the start page. All other pages are never listed.
     'search_indexing' => filter_var(env('SEARCH_INDEXING', true), FILTER_VALIDATE_BOOLEAN),
 
+    // Addresses of the operator's own legal pages, linked at the bottom of the start page when set
+    'legal_notice_url' => env('LEGAL_NOTICE_URL'),
+    'privacy_url' => env('PRIVACY_URL'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

@@ -44,3 +44,41 @@ test('the app icons linked in the page exist', function () {
 
     expect(filesize(public_path('favicon.ico')))->toBeGreaterThan(0);
 });
+
+test('the start page leads to a new trip and to signing in', function () {
+    $this->get('/')->assertOk()
+        ->assertSee('href="'.route('register').'"', false)
+        ->assertSee('href="'.route('login').'"', false);
+});
+
+test('signed in people skip the start page', function () {
+    $this->actingAs(organizer(trip())->user)->get('/')->assertRedirect('/reisen');
+});
+
+test('every text and picture on the start page exists', function () {
+    $html = $this->get('/')->assertOk()->getContent();
+    expect($html)->not->toMatch('~start\.[a-z_]+~');
+
+    preg_match_all('~<x-phone [^>]*?image="(\w+)"|=> \'(einkauf|kosten)\'~', file_get_contents(resource_path('views/start.blade.php')), $matches);
+    $images = array_unique(array_filter([...$matches[1], ...$matches[2]]));
+
+    expect($images)->toHaveCount(4);
+    foreach ($images as $image) {
+        expect(resource_path("images/start/$image.webp"))->toBeFile();
+    }
+});
+
+test('the legal pages are linked only when their addresses are set', function () {
+    config(['app.legal_notice_url' => null, 'app.privacy_url' => '']);
+    $this->get('/')->assertOk()->assertDontSee(__('start.footer.legal_notice'))->assertDontSee(__('start.footer.privacy'));
+
+    config(['app.legal_notice_url' => 'https://example.com/impressum', 'app.privacy_url' => 'https://example.com/datenschutz']);
+    $this->get('/')->assertOk()
+        ->assertSee('href="https://example.com/impressum"', false)
+        ->assertSee('href="https://example.com/datenschutz"', false);
+});
+
+test('a legal address that is no web address is ignored', function (string $url) {
+    config(['app.legal_notice_url' => $url]);
+    $this->get('/')->assertOk()->assertDontSee(__('start.footer.legal_notice'));
+})->with(['javascript:alert(1)', 'example.com/impressum', 'https://']);

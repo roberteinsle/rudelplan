@@ -18,6 +18,9 @@ services:
       - APP_LOCALE=${APP_LOCALE:-de}
       # false: Die Startseite erscheint nicht in Suchmaschinen
       - SEARCH_INDEXING=${SEARCH_INDEXING:-true}
+      # Links zu Impressum und Datenschutzerklärung auf der Startseite, leer: kein Link
+      - LEGAL_NOTICE_URL=${LEGAL_NOTICE_URL:-}
+      - PRIVACY_URL=${PRIVACY_URL:-}
       - ADMIN_EMAIL=${ADMIN_EMAIL}
       - LOG_CHANNEL=stderr
       # Woher die Besucher-IP kommt (für die Rate-Limits): cloudflare, local (nur eigener Proxy) oder off

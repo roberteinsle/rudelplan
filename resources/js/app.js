@@ -115,3 +115,24 @@ document.addEventListener('visibilitychange', async () => {
         // Offline: keep showing the last state
     }
 });
+
+// Start page: the words of the big sentence light up one after another while scrolling
+const reveal = document.querySelector('[data-reveal]');
+if (reveal && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const words = [...reveal.querySelectorAll('[data-word]')];
+    let queued = false;
+    const update = () => {
+        queued = false;
+        const { top, height } = reveal.getBoundingClientRect();
+        // Starts when the sentence enters the lower part of the window, done well before it leaves
+        const progress = (innerHeight * 0.85 - top) / (height + innerHeight * 0.2);
+        words.forEach((word, index) => word.classList.toggle('is-read', word.classList.contains('is-read') || index < progress * words.length));
+    };
+    reveal.setAttribute('data-reveal-ready', '');
+    update();
+    addEventListener('scroll', () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(update);
+    }, { passive: true });
+}

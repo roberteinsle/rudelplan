@@ -3,7 +3,7 @@
 // Texts for search engines, link previews and llms.txt
 return [
     'title' => 'Reisen mit Freunden gemeinsam planen',
-    'description' => 'Plant Reisen und Treffen mit Freunden an einem Ort: Kochplan mit Unverträglichkeiten, gemeinsame Einkaufsliste und gleichmäßig aufgeteilte Kosten.',
+    'description' => 'Gruppenreise mit Freunden oder Familien planen: Kochplan mit Unverträglichkeiten, Einkaufsliste und Kosten pro Person. Kostenlos und ohne App-Installation.',
     'image_alt' => 'Drei Wölfe, daneben: Reisen und Treffen mit Freunden gemeinsam planen',
     'operating_system' => 'Alle, läuft im Browser',
     'browser_requirements' => 'Aktueller Browser mit JavaScript',
