@@ -7,7 +7,7 @@ return [
     'mine' => 'Meine Ernährung',
     'mine_short' => 'Ändern',
     'mine_change' => 'Meine Ernährung ändern',
-    'text' => 'Mehrere Angaben sind möglich, alles ist freiwillig. Alle in dieser Reise können es sehen, damit beim Kochen nichts schiefgeht.',
+    'text' => 'Mehrere Angaben sind möglich, alles ist freiwillig. Alle in dieser Reise können es sehen, damit beim Kochen nichts schiefgeht. Mit dem Speichern willigst du ein, dass die Angaben dafür gespeichert und der Gruppe gezeigt werden. Du kannst sie jederzeit wieder löschen.',
     'options' => [
         'gluten' => 'Kein Weizen/Gluten',
         'milk' => 'Keine Kuhmilch',

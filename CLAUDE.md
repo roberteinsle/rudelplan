@@ -42,8 +42,9 @@ Feste Regeln:
 
 - Content-Security-Policy ohne `unsafe-inline`: keine Inline-Skripte, kein `style="…"` in Blade (außer in E-Mails).
 - `User::getAuthPassword()` muss einen leeren String liefern. Mit `null` ignoriert Laravel das Remember-Cookie, und Eingeladene ohne E-Mail wären nach der Sitzung ausgesperrt.
-- Suchmaschinen sehen nur die Startseite. Jede Seite trägt `noindex`, außer sie füllt den Slot `head` des Layouts. Sitemap, `robots.txt`, `llms.txt` und Schema.org kommen aus `App\Services\PublicSite`, Adressen dort nur aus `APP_URL`. Private Pfade nie in diese Dateien schreiben. JSON-LD ist die einzige Ausnahme von „keine Inline-Skripte“, weil der Browser es nicht ausführt.
+- Suchmaschinen sehen nur die Startseite, Impressum und Datenschutzerklärung. Jede Seite trägt `noindex`, außer sie füllt den Slot `head` des Layouts. Sitemap, `robots.txt`, `llms.txt` und Schema.org kommen aus `App\Services\PublicSite`, Adressen dort nur aus `APP_URL`. Private Pfade nie in diese Dateien schreiben. JSON-LD ist die einzige Ausnahme von „keine Inline-Skripte“, weil der Browser es nicht ausführt.
 - Die Startseite (`start.blade.php`) nutzt `<x-layout landing>`. Die häufigen Fragen stehen nur in `lang/de/start.php` und gehen von dort auch in Schema.org und `llms.txt`. Ändert sich eine Funktion, Texte und Bilder dort mitziehen, siehe `docs/DESIGN.md`.
+- Impressum und Datenschutzerklärung erzeugt `App\Services\LegalPages` aus den Vorlagen in `resources/views/legal`, die Angaben kommen aus dem Admin-Bereich (`ManageLegal`), nie aus dem Repo. Die Vorlage `privacy.blade.php` beschreibt, was die App wirklich tut: Wer Daten, Cookies, Fristen oder Dienste ändert, passt sie im selben Commit an.
 - Symbole kommen aus `<x-symbol>` (Lucide). `<x-icon>` gehört zu Filament.
 - Jede Abfrage ist auf die eigene Gruppe begrenzt; Rechte serverseitig prüfen und testen.
 - Angaben zur Ernährung können Gesundheitsdaten sein: sparsam speichern, `encrypted`-Cast, nur für die eigene Gruppe sichtbar, nie in Logs.
