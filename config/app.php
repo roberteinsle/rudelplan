@@ -82,6 +82,9 @@ return [
 
     'timezone' => 'UTC',
 
+    // Times are stored in UTC and shown in this time zone
+    'display_timezone' => 'Europe/Berlin',
+
     /*
     |--------------------------------------------------------------------------
     | Application Locale Configuration
