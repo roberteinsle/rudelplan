@@ -12,6 +12,8 @@
 | `#4F6664` | Nebentext |
 | `#166534` | „du bekommst“ |
 | `#B42318` | „du schuldest“ und Fehler |
+| `#DCE7E5` | Linien und Rahmen |
+| `#DDEBE9` | Flächen hinter Symbolen und dem aktiven Menüpunkt |
 
 ## Schrift und Form
 
