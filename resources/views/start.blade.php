@@ -1,19 +1,31 @@
-@extends('layouts.app')
-
-@section('content')
-    <main class="mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-8 px-5 py-10">
-        <header>
-            <h1 class="font-heading text-4xl font-extrabold sm:text-5xl">{{ config('app.name') }}</h1>
+<x-layout>
+    <div class="flex flex-col gap-6 pt-6">
+        <div class="px-1">
+            <h1 class="text-4xl sm:text-5xl">{{ __('start.title') }}</h1>
             <p class="mt-3 text-lg text-muted">{{ __('start.tagline') }}</p>
-        </header>
+        </div>
 
-        <section class="rounded-3xl bg-card p-6">
-            <h2 class="font-heading text-xl font-extrabold">{{ __('start.status_title') }}</h2>
-            <p class="mt-2 leading-relaxed">{{ __('start.status_text') }}</p>
-            <a href="{{ config('app.source_url') }}"
-               class="mt-5 inline-flex min-h-12 items-center rounded-full bg-sun px-6 font-semibold text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-petrol">
-                {{ __('start.source') }}
-            </a>
+        <div class="flex flex-col gap-3 sm:flex-row">
+            <a href="{{ route('register') }}" class="button button-primary">{{ __('start.create') }}</a>
+            <a href="{{ route('login') }}" class="button button-secondary">{{ __('start.login') }}</a>
+        </div>
+
+        <section class="card">
+            <h2 class="text-xl">{{ __('start.features_title') }}</h2>
+            <ul class="divided mt-2">
+                @foreach (['utensils' => 'meals', 'cart' => 'shopping', 'wallet' => 'costs'] as $icon => $feature)
+                    <li class="flex items-center gap-3 py-3">
+                        <span class="icon-tile"><x-symbol :name="$icon"/></span>
+                        <div>
+                            <h3 class="font-sans font-semibold">{{ __("start.features.$feature.title") }}</h3>
+                            <p class="text-sm text-muted">{{ __("start.features.$feature.text") }}</p>
+                        </div>
+                    </li>
+                @endforeach
+            </ul>
         </section>
-    </main>
-@endsection
+
+        <p class="px-1 text-sm text-muted">{{ __('start.invited') }}</p>
+        <p class="px-1 text-sm"><a class="inline-flex min-h-11 items-center font-semibold text-petrol underline" href="{{ config('app.source_url') }}">{{ __('start.source') }}</a></p>
+    </div>
+</x-layout>

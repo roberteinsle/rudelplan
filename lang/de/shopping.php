@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'nav' => 'Einkauf',
+    'title' => 'Einkaufsliste',
+    'subtitle' => 'Was fehlt, und wer besorgt es?',
+    'name' => 'Was fehlt?',
+    'quantity' => 'Menge',
+    'for' => 'Wofür?',
+    'general' => 'Allgemein',
+    'add' => 'Hinzufügen',
+    'added' => ':name steht auf der Liste.',
+    'saved' => 'Gespeichert.',
+    'progress' => ':done von :all erledigt',
+    'empty' => 'Die Liste ist leer. Trag oben ein, was ihr braucht.',
+    'assign' => 'Ich mach’s',
+    'assign_label' => ':name: Ich mach’s',
+    'mine' => 'Du',
+    'unassign_label' => ':name doch nicht besorgen',
+    'already_assigned' => 'Das übernimmt schon jemand anderes.',
+    'delete' => 'Von der Liste löschen',
+    'delete_title' => '„:name“ löschen?',
+    'delete_warning' => 'Der Artikel verschwindet für alle von der Liste.',
+    'deleted' => ':name gelöscht.',
+    'open' => '{1} 1 Artikel fehlt noch|[2,*] :count Artikel fehlen noch',
+    'open_details' => 'Davon besorgst du :mine, :unassigned ohne Zuständige',
+];

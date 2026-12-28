@@ -10,7 +10,7 @@ Rudelplan ist eine Web-App zum Selbsthosten: Wer mag, installiert sie auf dem ei
 2. **Kochplan:** Wer macht wann Frühstück oder Abendessen, und was wird gekocht? Paare können sich gemeinsam eintragen. Das Gericht lässt sich nachträglich eintragen und ist für alle sichtbar.
 3. **Ernährung im Kochplan:** Unverträglichkeiten und Gewohnheiten pro Person, Mehrfachauswahl, vor der Reise abgefragt und sichtbar für alle, die kochen. Auswahl siehe unten.
 4. **Einkaufsliste:** Was wird gebraucht, wer besorgt es?
-5. **Kosten:** Wer hat was bezahlt, wer schuldet wem wie viel? Mit automatischem Ausgleich.
+5. **Kosten:** Wer hat was bezahlt, wer schuldet wem wie viel? Mit automatischem Ausgleich, Regeln siehe unten.
 
 ### Auswahl bei der Ernährung
 
@@ -23,7 +23,13 @@ Rudelplan ist eine Web-App zum Selbsthosten: Wer mag, installiert sie auf dem ei
 - generell kein Fleisch
 - kein Fisch/Meeresfrüchte
 
-Die Liste ist eventuell noch nicht vollständig.
+Die Liste ist eventuell noch nicht vollständig. Deshalb gibt es dazu das freie Feld „Sonstiges“, zum Beispiel für eine Nussallergie.
+
+### Regeln für die Kosten
+
+- Solidarprinzip: Jede Ausgabe wird gleichmäßig auf alle verteilt, die mitzahlen. Wer was verbraucht hat, spielt keine Rolle.
+- Jeder gleicht für sich aus, auch bei Paaren.
+- Kinder zahlen erst mal nicht mit. Pro Kind lässt sich „zahlt mit“ einstellen.
 
 ## Anmeldung und Einladung
 
@@ -69,3 +75,9 @@ Niemand braucht ein Passwort.
 ## Ideenliste
 
 - Weitere Sprachen: Englisch, Französisch, Spanisch
+- Kosten: pro Ausgabe auswählen, wer beteiligt ist
+- Kosten: gemeinsamer Ausgleich für Paare und Familien
+- Kosten: halbe Anteile für Kinder
+- Mehrere Personen verwalten eine Reise
+- Anmeldung mit Passkey
+- Ernährung aus einer früheren Reise übernehmen

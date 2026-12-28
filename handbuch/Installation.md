@@ -2,13 +2,13 @@
 
 Diese Anleitung beschreibt den Betrieb mit **Coolify**, einer freien Oberfläche für Apps und Datenbanken auf dem eigenen Server. Die Beispiele verwenden die Adresse `rudelplan.example.com`.
 
-Rudelplan ist noch im Aufbau, siehe [Funktionen](Funktionen.md). Bisher zeigt eine Installation nur die Startseite.
+Rudelplan ist eine frühe Testversion, siehe [Funktionen](Funktionen.md).
 
 ## 1. Voraussetzungen
 
 - ein Server mit Docker und [Coolify](https://coolify.io)
 - eine Domain, deren DNS-Eintrag auf den Server zeigt
-- für die spätere Anmeldung per E-Mail ein Postfach mit SMTP-Zugang
+- ein Postfach mit SMTP-Zugang. Ohne E-Mail-Versand kann sich niemand anmelden und keine Reise anlegen.
 
 ## 2. Datenbank anlegen
 
@@ -35,7 +35,15 @@ In Coolify im Projekt eine neue Ressource **PostgreSQL** mit dem Image `postgres
    DB_DATABASE=rudelplan
    DB_USERNAME=rudelplan
    DB_PASSWORD=<Passwort der Datenbank>
+   MAIL_HOST=smtp.example.com
+   MAIL_PORT=587
+   MAIL_USERNAME=rudelplan@example.com
+   MAIL_PASSWORD=<Passwort des Postfachs>
+   MAIL_FROM_ADDRESS=rudelplan@example.com
+   TRUSTED_PROXY=local
    ```
+
+   Läuft die Domain über Cloudflare, `TRUSTED_PROXY=cloudflare` eintragen (siehe [Besucher-IP](Konfiguration.md#besucher-ip)).
 
    Den `APP_KEY` einmal erzeugen und danach **nie mehr ändern**:
 
@@ -45,6 +53,8 @@ In Coolify im Projekt eine neue Ressource **PostgreSQL** mit dem Image `postgres
 
 3. Beim Dienst `app` die Domain mit dem Port der App eintragen: `https://rudelplan.example.com:8080`. Von außen bleibt die Adresse ohne Port erreichbar.
 4. **Deploy** klicken. Beim Start legt Rudelplan die Tabellen an. Ob die App läuft, zeigt `https://rudelplan.example.com/up`.
+
+5. Zum Test auf **Reise anlegen** tippen und dich mit deiner E-Mail-Adresse anmelden. Kommt kein Code an, steht der Fehler im Log des Containers.
 
 ## 4. Updates einspielen
 

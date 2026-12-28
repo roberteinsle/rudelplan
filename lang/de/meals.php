@@ -1,0 +1,30 @@
+<?php
+
+return [
+    'nav' => 'Essen',
+    'title' => 'Kochplan',
+    'subtitle' => 'Wer macht was, und was gibt es?',
+    'slots' => [
+        'fruehstueck' => 'Frühstück',
+        'abendessen' => 'Abendessen',
+    ],
+    'title_for' => ':slot, :date',
+    'nobody' => 'Noch niemand',
+    'dish_open' => 'Gericht folgt noch',
+    'what_was' => 'Was gab es?',
+    'add_dish' => 'Eintragen',
+    'claim_i' => 'Ich mach’s',
+    'claim_we' => 'Wir machen’s',
+    'claim_i_label' => 'Ich mach’s: :meal',
+    'claim_we_label' => 'Wir machen’s: :meal',
+    'claimed' => 'Eingetragen. Das Gericht kannst du auch später ergänzen.',
+    'already_claimed' => 'Da war gerade jemand schneller.',
+    'dish' => 'Was gibt es?',
+    'dish_hint' => 'Geht auch später oder nachträglich.',
+    'cooks' => 'Wer macht es?',
+    'saved' => 'Kochplan gespeichert.',
+    'today' => 'Heute',
+    'on_day' => ':day',
+    'open' => '{1} 1 Mahlzeit ist noch frei|[2,*] :count Mahlzeiten sind noch frei',
+    'to_plan' => 'Zum Kochplan',
+];
