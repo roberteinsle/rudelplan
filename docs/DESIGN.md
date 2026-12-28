@@ -24,6 +24,12 @@
 
 Drei Wölfe als Rudel, der vordere in Sonnengelb auf Petrol. Vorlage ist `public/favicon.svg`; daraus entstehen `public/favicon.ico`, `public/apple-touch-icon.png` (180 × 180, ohne runde Ecken) und das Zeichen in `.github/social-preview.png` und `public/og-image.png` (Vorschaubild für geteilte Links). Wer das Icon ändert, erneuert alle fünf und erhöht `?v=` in `resources/views/components/layout.blade.php`, damit Browser und Cloudflare das neue Bild laden. Die neue Adresse erst aufrufen, wenn die neue Version läuft, sonst bleibt dort das alte Bild im Cache.
 
+## Startseite
+
+Nur die Startseite nutzt die volle Breite: Petrol oben und unten, dazwischen helle Flächen, gelb ist allein **Reise anlegen**. Beworben wird nur, was es schon gibt, ohne erfundene Kundenstimmen oder Zahlen.
+
+Die Handybilder in `resources/images/start` sind echte Bilder der App mit der Beispielreise. Ändert sich die Oberfläche sichtbar, erzeugt `node scripts/start-images.cjs` sie neu (Voraussetzungen stehen in der Datei). Beträge und Namen in den Bildern stehen auch in den Bildbeschreibungen in `lang/de/start.php`.
+
 ## Entwurfsbilder
 
 Bilder, keine lauffähige App. Alle Namen und Beträge sind erfunden.

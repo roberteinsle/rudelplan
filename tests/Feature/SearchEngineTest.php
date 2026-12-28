@@ -17,10 +17,16 @@ test('the start page may be listed and describes itself', function () {
     preg_match('~<script type="application/ld\+json">(.*?)</script>~s', $html, $match);
     $graph = json_decode($match[1], true, flags: JSON_THROW_ON_ERROR)['@graph'];
 
-    expect(array_column($graph, '@type'))->toBe(['WebSite', 'WebApplication'])
+    expect(array_column($graph, '@type'))->toBe(['WebSite', 'WebApplication', 'FAQPage'])
         ->and($graph[1]['url'])->toBe('https://rudelplan.example.com/')
         ->and($graph[1]['featureList'])->toHaveCount(3)
-        ->and($graph[1])->not->toHaveKeys(['aggregateRating', 'review']);
+        ->and($graph[1])->not->toHaveKeys(['aggregateRating', 'review'])
+        ->and($graph[2]['mainEntity'])->toHaveCount(count(__('start.faq.items')));
+
+    // Search engines only accept questions that visitors can read as well
+    foreach ($graph[2]['mainEntity'] as $question) {
+        expect($html)->toContain(e($question['name']))->toContain(e($question['acceptedAnswer']['text']));
+    }
 });
 
 test('a name with markup cannot break out of the structured data', function () {

@@ -1,4 +1,4 @@
-@props(['title' => null, 'back' => null, 'backLabel' => null, 'nav' => false, 'live' => false, 'head' => null])
+@props(['title' => null, 'back' => null, 'backLabel' => null, 'nav' => false, 'live' => false, 'head' => null, 'landing' => false, 'menu' => null, 'footer' => null])
 @inject('modules', 'App\Modules\TripModuleRegistry')
 @php
     $tabs = [];
@@ -30,17 +30,20 @@
 <body class="min-h-dvh bg-background font-sans text-ink antialiased">
     <a href="#inhalt" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-card focus:p-3">{{ __('app.skip') }}</a>
 
-    <header class="mx-auto flex max-w-2xl items-center justify-between gap-3 px-4 pt-[max(0.75rem,env(safe-area-inset-top))]">
+    <div @class(['on-petrol bg-petrol text-white' => $landing])>
+    <header @class(['mx-auto flex items-center justify-between gap-3 px-4 pt-[max(0.75rem,env(safe-area-inset-top))]', 'max-w-2xl' => ! $landing, 'max-w-6xl sm:px-6' => $landing])>
         <a href="{{ route('start') }}" class="flex min-h-11 items-center gap-2 font-heading font-extrabold">
             <img src="/favicon.svg?v=3" alt="" width="36" height="36" class="size-9">
             {{ config('app.name') }}
         </a>
+        {{ $menu }}
         @auth
             <a href="{{ route('account.show') }}" class="-mr-2 flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold text-petrol hover:bg-soft">
                 <x-symbol name="user" class="size-5"/>{{ __('account.title') }}
             </a>
         @endauth
     </header>
+    </div>
 
     @if ($tabs)
         <nav aria-label="{{ __('app.nav.label') }}"
@@ -59,7 +62,7 @@
         </nav>
     @endif
 
-    <main id="inhalt" @if ($live) data-live @endif @class(['mx-auto flex max-w-2xl flex-col gap-4 px-4 pt-4', 'pb-28 md:pb-12' => $tabs, 'pb-12' => ! $tabs])>
+    <main id="inhalt" @if ($live) data-live @endif @class(['mx-auto flex max-w-2xl flex-col gap-4 px-4 pt-4' => ! $landing, 'pb-28 md:pb-12' => $tabs, 'pb-12' => ! $tabs && ! $landing])>
         @if ($back)
             <a href="{{ $back }}" class="-mb-2 -ml-1 inline-flex min-h-11 items-center gap-1 self-start text-sm font-semibold text-petrol">
                 <x-symbol name="chevron-left" class="size-5"/>{{ $backLabel ?? __('app.back') }}
@@ -74,6 +77,8 @@
 
         {{ $slot }}
     </main>
+
+    {{ $footer }}
 
     <div id="announcer" role="status" class="sr-only"></div>
     <template id="offline-message"><x-flash type="error">{{ __('app.offline') }}</x-flash></template>

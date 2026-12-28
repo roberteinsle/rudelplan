@@ -10,6 +10,25 @@ class PublicSite
 {
     private const FEATURES = ['meals', 'shopping', 'costs'];
 
+    /**
+     * Links to the operator's legal pages, only those that are set and are web addresses
+     *
+     * @return array<string, string> translation key => address
+     */
+    public function legalLinks(): array
+    {
+        return array_filter([
+            'start.footer.legal_notice' => (string) config('app.legal_notice_url'),
+            'start.footer.privacy' => (string) config('app.privacy_url'),
+        ], fn (string $url) => preg_match('~^https?://[^\s]+$~i', $url) === 1);
+    }
+
+    /** @return list<array{question: string, answer: string}> */
+    public function questions(): array
+    {
+        return array_values((array) __('start.faq.items'));
+    }
+
     public function indexable(): bool
     {
         return (bool) config('app.search_indexing');
@@ -49,6 +68,18 @@ class PublicSite
                     'offers' => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'EUR'],
                     'featureList' => array_map(fn (string $feature) => $this->feature($feature), self::FEATURES),
                     'isPartOf' => ['@id' => $this->url('/#website')],
+                ],
+                [
+                    '@type' => 'FAQPage',
+                    '@id' => $this->url('/#faq'),
+                    'url' => $this->url(),
+                    'inLanguage' => app()->getLocale(),
+                    'isPartOf' => ['@id' => $this->url('/#website')],
+                    'mainEntity' => array_map(fn (array $item) => [
+                        '@type' => 'Question',
+                        'name' => $item['question'],
+                        'acceptedAnswer' => ['@type' => 'Answer', 'text' => $item['answer']],
+                    ], $this->questions()),
                 ],
             ],
         ];
@@ -94,6 +125,10 @@ class PublicSite
             '## '.__('seo.llms.features'),
             '',
             ...array_map(fn (string $feature) => '- '.$this->feature($feature), self::FEATURES),
+            '',
+            '## '.__('start.faq.title'),
+            '',
+            ...array_map(fn (array $item) => '- **'.$item['question'].'** '.$item['answer'], $this->questions()),
             '',
             '## '.__('seo.llms.pages'),
             '',
