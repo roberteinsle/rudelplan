@@ -1,0 +1,28 @@
+# Suchmaschinen
+
+Suchmaschinen dürfen nur die öffentliche Startseite aufnehmen. Reisen, Einladungen, Anmeldung, Konto und Admin-Bereich sind immer mit `noindex` gekennzeichnet und stehen in keiner der Dateien unten.
+
+## Was Rudelplan bereitstellt
+
+| Adresse | Inhalt |
+|---|---|
+| `/robots.txt` | erlaubt das Lesen und nennt die Sitemap |
+| `/sitemap.xml` | die Startseite |
+| `/llms.txt` | kurze Beschreibung für KI-Dienste |
+
+Die Startseite enthält außerdem eine Beschreibung, Angaben für die Vorschau geteilter Links (Open Graph) und strukturierte Daten nach Schema.org.
+
+Alle Adressen kommen aus `APP_URL`. Die Variable muss deshalb genau die öffentliche Adresse enthalten.
+
+Private Pfade sperrt die `robots.txt` absichtlich nicht: Eine Suchmaschine muss eine Seite lesen dürfen, um `noindex` zu sehen.
+
+## Bei Suchmaschinen anmelden
+
+1. Die Domain bei [Bing Webmaster Tools](https://www.bing.com/webmasters) oder in der [Google Search Console](https://search.google.com/search-console) hinzufügen und bestätigen, am einfachsten über einen DNS-Eintrag.
+2. Als Sitemap `https://rudelplan.example.com/sitemap.xml` einreichen.
+
+Bis die Seite erscheint, können Tage bis Wochen vergehen.
+
+## Nicht gefunden werden
+
+Mit `SEARCH_INDEXING=false` trägt auch die Startseite `noindex`, und `/sitemap.xml` und `/llms.txt` gibt es nicht mehr. Das passt, wenn du Rudelplan nur für die eigene Gruppe betreibst. Danach neu deployen. Fehlt die Variable in deiner Compose-Datei, ergänze sie dort nach der [aktuellen Vorlage](../deploy/docker-compose.coolify.yml).

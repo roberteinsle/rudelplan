@@ -59,7 +59,7 @@ Alles Weitere steht im **[Wiki](https://github.com/roberteinsle/rudelplan/wiki)*
 
 ## Datenschutz & Sicherheit
 
-Rudelplan läuft auf dem eigenen Server. Es gibt keine Telemetrie, und Schriften kommen vom eigenen Server statt von einem fremden Dienst. Angaben zu Unverträglichkeiten können Gesundheitsdaten sein. Sie sind freiwillig, werden verschlüsselt gespeichert und nur der eigenen Gruppe gezeigt.
+Rudelplan läuft auf dem eigenen Server. Es gibt keine Telemetrie, und Schriften kommen vom eigenen Server statt von einem fremden Dienst. Angaben zu Unverträglichkeiten können Gesundheitsdaten sein. Sie sind freiwillig, werden verschlüsselt gespeichert und nur der eigenen Gruppe gezeigt. Suchmaschinen dürfen höchstens die Startseite aufnehmen, das lässt sich [abschalten](https://github.com/roberteinsle/rudelplan/wiki/Suchmaschinen).
 
 Jede Änderung am Code läuft durch Tests, statische Analyse und Prüfungen auf bekannte Schwachstellen.
 

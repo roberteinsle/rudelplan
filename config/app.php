@@ -65,6 +65,9 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    // Whether search engines may list the start page. All other pages are never listed.
+    'search_indexing' => filter_var(env('SEARCH_INDEXING', true), FILTER_VALIDATE_BOOLEAN),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

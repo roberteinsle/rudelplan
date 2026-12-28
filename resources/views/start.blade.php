@@ -1,4 +1,26 @@
-<x-layout>
+@inject('site', 'App\Services\PublicSite')
+<x-layout :title="__('seo.title')">
+    <x-slot:head>
+        @unless ($site->indexable())
+            <meta name="robots" content="noindex">
+        @endunless
+        <meta name="description" content="{{ __('seo.description') }}">
+        <link rel="canonical" href="{{ $site->url() }}">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="{{ config('app.name') }}">
+        <meta property="og:title" content="{{ __('seo.title') }}">
+        <meta property="og:description" content="{{ __('seo.description') }}">
+        <meta property="og:url" content="{{ $site->url() }}">
+        <meta property="og:locale" content="de_DE">
+        <meta property="og:image" content="{{ $site->url('/og-image.png') }}">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="{{ __('seo.image_alt') }}">
+        <meta name="twitter:card" content="summary_large_image">
+        {{-- Data, not a script: the browser never runs it, so the Content-Security-Policy stays strict --}}
+        <script type="application/ld+json">{!! $site->structuredData() !!}</script>
+    </x-slot:head>
+
     <div class="flex flex-col gap-6 pt-6">
         <div class="px-1">
             <h1 class="text-4xl sm:text-5xl">{{ __('start.title') }}</h1>

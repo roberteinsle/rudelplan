@@ -8,6 +8,7 @@ use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\InviteController;
 use App\Http\Controllers\MealController;
 use App\Http\Controllers\MemberController;
+use App\Http\Controllers\SearchEngineController;
 use App\Http\Controllers\SettlementController;
 use App\Http\Controllers\ShoppingController;
 use App\Http\Controllers\StartController;
@@ -15,6 +16,13 @@ use App\Http\Controllers\TripController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', StartController::class)->middleware('throttle:app')->name('start');
+
+// Without "web": crawlers need no session and no cookies
+Route::controller(SearchEngineController::class)->withoutMiddleware('web')->middleware('throttle:app')->group(function () {
+    Route::get('/robots.txt', 'robots')->name('robots');
+    Route::get('/sitemap.xml', 'sitemap')->name('sitemap');
+    Route::get('/llms.txt', 'llms')->name('llms');
+});
 
 Route::middleware(['guest', 'throttle:app'])->controller(AuthController::class)->group(function () {
     Route::get('/starten', 'register')->name('register');

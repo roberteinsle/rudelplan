@@ -1,4 +1,4 @@
-@props(['title' => null, 'back' => null, 'backLabel' => null, 'nav' => false, 'live' => false])
+@props(['title' => null, 'back' => null, 'backLabel' => null, 'nav' => false, 'live' => false, 'head' => null])
 @inject('modules', 'App\Modules\TripModuleRegistry')
 @php
     $tabs = [];
@@ -16,8 +16,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#0f5c5c">
-    <meta name="robots" content="noindex">
     <title>{{ $title ? $title.' · ' : '' }}{{ config('app.name') }}</title>
+    {{-- Private by default: only the start page brings its own head and may be listed --}}
+    @if ($head)
+        {{ $head }}
+    @else
+        <meta name="robots" content="noindex">
+    @endif
     <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
     @vite(['resources/css/app.css', 'resources/js/app.js'])

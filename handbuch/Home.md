@@ -11,6 +11,7 @@ Dieses Handbuch liegt im Repository im Ordner `handbuch/`, das [Wiki](https://gi
 - [Funktionen](Funktionen.md) – was es gibt und was danach kommt
 - [Installation](Installation.md) – Datenbank, App, Updates und Sicherungen
 - [Konfiguration](Konfiguration.md) – Umgebungsvariablen
+- [Suchmaschinen](Suchmaschinen.md) – was gefunden werden darf und wie du die Seite anmeldest
 
 ## Mit Rudelplan planen
 

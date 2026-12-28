@@ -155,6 +155,8 @@ jobs:
             -e APP_LOCALE=en -e LOG_CHANNEL=stderr -e SESSION_DRIVER=file -e CACHE_STORE=file \
             local/app:check
           curl -fsS --retry 15 --retry-delay 2 --retry-all-errors -o start.html http://localhost:8080/ || { docker logs app-check; exit 1; }
+          # Must reach Laravel: nginx could also answer these itself
+          curl -fsS http://localhost:8080/robots.txt | grep -qxF 'Sitemap: http://localhost:8080/sitemap.xml' && curl -fsS http://localhost:8080/sitemap.xml | grep -qF '<loc>http://localhost:8080/</loc>' || { echo "::error::robots.txt oder sitemap.xml fehlt"; exit 1; }
           tagline=$(docker exec app-check php -r 'echo (require "lang/de/start.php")["tagline"];')
           docker rm -f app-check
           if [ -z "$tagline" ] || ! grep -qF "$tagline" start.html || grep -qE '>\s*(start|app|auth)\.[a-z_]+' start.html; then
