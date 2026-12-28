@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Services\AccountService;
+use App\Services\AdminAccountService;
 use App\Services\LoginCodeService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -18,10 +19,12 @@ class AccountController extends Controller
         private readonly LoginCodeService $codes,
     ) {}
 
-    public function show(Request $request): View
+    public function show(Request $request, AdminAccountService $admins): View
     {
         return view('account.show', [
             'user' => $this->user($request),
+            // Only a shortcut: the admin area has its own sign-in
+            'isAdmin' => $admins->isAdminEmail((string) $this->user($request)->email),
             'organized' => $this->accounts->organizedTrips($this->user($request)),
         ]);
     }

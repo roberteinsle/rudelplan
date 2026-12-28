@@ -81,3 +81,18 @@ test('organizers have to delete their trips first', function () {
 
     expect(User::find($user->id))->not->toBeNull();
 });
+
+test('only the person with the address of the admin sees the link to the admin area', function () {
+    config(['app.admin_email' => 'Admin@Example.com']);
+    $link = 'href="'.url('/verwaltung').'"';
+
+    $this->actingAs(User::factory()->create(['email' => 'admin@example.com']))->get('/konto')->assertOk()->assertSee($link, false);
+    $this->actingAs(User::factory()->create(['email' => 'max@example.com']))->get('/konto')->assertOk()->assertDontSee($link, false);
+    $this->actingAs(User::factory()->guest()->create())->get('/konto')->assertOk()->assertDontSee($link, false);
+});
+
+test('nobody sees the link while there is no admin', function () {
+    config(['app.admin_email' => null]);
+
+    $this->actingAs(User::factory()->guest()->create())->get('/konto')->assertOk()->assertDontSee(__('account.admin_open'));
+});
