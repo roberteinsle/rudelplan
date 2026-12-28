@@ -17,7 +17,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#0f5c5c">
     <title>{{ $title ? $title.' · ' : '' }}{{ config('app.name') }}</title>
-    {{-- Private by default: only the start page brings its own head and may be listed --}}
+    {{-- Private by default: only the start page and the legal pages bring their own head and may be listed --}}
     @if ($head)
         {{ $head }}
     @else
@@ -76,6 +76,10 @@
         @endif
 
         {{ $slot }}
+
+        @unless ($landing)
+            <x-legal-links class="mt-4 px-1 text-sm text-muted"/>
+        @endunless
     </main>
 
     {{ $footer }}

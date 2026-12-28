@@ -11,7 +11,7 @@ Alle Einstellungen laufen über Umgebungsvariablen, in Coolify unter **Environme
 | `APP_URL` | Öffentliche Adresse mit `https://` |
 | `APP_LOCALE` | Sprache der Oberfläche, Standard `de`. Andere Sprachen gibt es noch nicht, fehlende Texte erscheinen immer auf Deutsch. |
 | `SEARCH_INDEXING` | Ob Suchmaschinen die Startseite aufnehmen dürfen, Standard `true`. Siehe [Suchmaschinen](Suchmaschinen.md). |
-| `LEGAL_NOTICE_URL`, `PRIVACY_URL` | Adressen deines Impressums und deiner Datenschutzerklärung mit `https://`. Sie erscheinen als Links unten auf der Startseite. Leer: kein Link. |
+| `LEGAL_NOTICE_URL`, `PRIVACY_URL` | Nur nötig, wenn Impressum und Datenschutzerklärung schon woanders stehen: ihre Adressen mit `https://`. Sonst erzeugst du beide Seiten in Rudelplan, siehe [Impressum und Datenschutz](Impressum-und-Datenschutz.md). |
 | `ADMIN_EMAIL` | E-Mail-Adresse des Kontos, das den Admin-Bereich `/admin` öffnen darf. Es meldet sich wie alle anderen mit einem Code an. |
 | `DB_HOST`, `DB_PORT` | Adresse der PostgreSQL-Datenbank, Port standardmäßig `5432` |
 | `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | Name und Zugang der Datenbank |

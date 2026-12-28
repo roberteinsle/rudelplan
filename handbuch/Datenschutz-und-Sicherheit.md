@@ -27,7 +27,7 @@ Schriften und Skripte liefert der eigene Server aus. Es gibt keine Telemetrie.
 - **Reise verlassen oder Konto löschen:** entfernt die Person. Hat sie etwas bezahlt oder eine Zahlung eingetragen, bleibt ihr Name in den Kosten der Gruppe stehen, damit die Abrechnung stimmt.
 - Konten ohne E-Mail-Adresse löscht Rudelplan selbst, sobald sie zu keiner Reise mehr gehören.
 
-Wer Rudelplan für andere betreibt, ist selbst für den Datenschutz verantwortlich, zum Beispiel für die Datenschutzhinweise. Impressum und Datenschutzerklärung lassen sich unten auf der Startseite verlinken, siehe [Konfiguration](Konfiguration.md).
+Wer Rudelplan für andere betreibt, ist selbst für den Datenschutz verantwortlich, zum Beispiel für die Datenschutzerklärung. Rudelplan erzeugt sie aus deinen Angaben, siehe [Impressum und Datenschutz](Impressum-und-Datenschutz.md).
 
 ## Admin-Bereich schützen
 

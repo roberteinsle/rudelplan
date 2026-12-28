@@ -94,9 +94,4 @@ return [
         'title' => 'Wohin geht es mit deinem Rudel?',
         'text' => 'Leg die Reise an und schick den Link in die Gruppe.',
     ],
-    'footer' => [
-        'label' => 'Rechtliches',
-        'legal_notice' => 'Impressum',
-        'privacy' => 'Datenschutz',
-    ],
 ];

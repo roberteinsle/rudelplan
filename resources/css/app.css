@@ -151,6 +151,36 @@
         opacity: 1;
     }
 
+    /* Generated text: legal pages */
+    .prose {
+        @apply leading-relaxed wrap-break-word sm:p-8;
+    }
+
+    .prose > * + * {
+        @apply mt-4;
+    }
+
+    .prose h2 {
+        @apply mt-8 text-xl first:mt-0;
+    }
+
+    .prose ul,
+    .prose ol {
+        @apply flex flex-col gap-2 pl-5;
+    }
+
+    .prose ul {
+        @apply list-disc;
+    }
+
+    .prose ol {
+        @apply list-decimal;
+    }
+
+    .prose a {
+        @apply font-semibold text-petrol underline;
+    }
+
     .divided > * + * {
         @apply border-t border-line;
     }

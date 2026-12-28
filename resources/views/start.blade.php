@@ -161,15 +161,7 @@
     <x-slot:footer>
         <footer class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-sm text-muted sm:px-6">
             <p>{{ config('app.name') }}</p>
-            @if ($site->legalLinks())
-                <nav aria-label="{{ __('start.footer.label') }}">
-                    <ul class="flex gap-6">
-                        @foreach ($site->legalLinks() as $label => $url)
-                            <li><a href="{{ $url }}" class="flex min-h-11 items-center underline hover:text-petrol">{{ __($label) }}</a></li>
-                        @endforeach
-                    </ul>
-                </nav>
-            @endif
+            <x-legal-links/>
         </footer>
     </x-slot:footer>
 </x-layout>
