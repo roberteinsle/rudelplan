@@ -42,6 +42,7 @@ Feste Regeln:
 
 - Content-Security-Policy ohne `unsafe-inline`: keine Inline-Skripte, kein `style="…"` in Blade (außer in E-Mails).
 - `User::getAuthPassword()` muss einen leeren String liefern. Mit `null` ignoriert Laravel das Remember-Cookie, und Eingeladene ohne E-Mail wären nach der Sitzung ausgesperrt.
+- Suchmaschinen sehen nur die Startseite. Jede Seite trägt `noindex`, außer sie füllt den Slot `head` des Layouts. Sitemap, `robots.txt`, `llms.txt` und Schema.org kommen aus `App\Services\PublicSite`, Adressen dort nur aus `APP_URL`. Private Pfade nie in diese Dateien schreiben. JSON-LD ist die einzige Ausnahme von „keine Inline-Skripte“, weil der Browser es nicht ausführt.
 - Symbole kommen aus `<x-symbol>` (Lucide). `<x-icon>` gehört zu Filament.
 - Jede Abfrage ist auf die eigene Gruppe begrenzt; Rechte serverseitig prüfen und testen.
 - Angaben zur Ernährung können Gesundheitsdaten sein: sparsam speichern, `encrypted`-Cast, nur für die eigene Gruppe sichtbar, nie in Logs.

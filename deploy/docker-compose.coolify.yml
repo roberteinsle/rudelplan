@@ -16,6 +16,8 @@ services:
       - APP_KEY=${APP_KEY}
       - APP_URL=${APP_URL}
       - APP_LOCALE=${APP_LOCALE:-de}
+      # false: Die Startseite erscheint nicht in Suchmaschinen
+      - SEARCH_INDEXING=${SEARCH_INDEXING:-true}
       - ADMIN_EMAIL=${ADMIN_EMAIL}
       - LOG_CHANNEL=stderr
       # Woher die Besucher-IP kommt (für die Rate-Limits): cloudflare, local (nur eigener Proxy) oder off
