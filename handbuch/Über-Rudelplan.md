@@ -4,7 +4,7 @@
 
 | Bereich | Technologie |
 |---|---|
-| Backend | PHP 8.5, Laravel 13, Livewire 4 |
+| Backend | PHP 8.5, Laravel 13 |
 | Admin-Bereich | Filament 5 |
 | Oberfläche | Tailwind CSS 4, Vite |
 | Datenbank | PostgreSQL 18 |
