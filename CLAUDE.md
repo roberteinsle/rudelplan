@@ -12,7 +12,7 @@ Die gemeinsamen Standards oben gelten vollständig. Hier steht nur, was für die
 - Stand: erste Version zum Testen (Anmeldung, Reise und Einladung, Kochplan mit Ernährung, Einkaufsliste, Kosten). Mitbringliste, Anreise und Aufgaben fehlen noch.
 - Sprache der Oberfläche: Deutsch, alle Texte in Sprachdateien
 - Erreichbarkeit: öffentlich, Gruppen treten per Einladungslink bei
-- Deploy: noch nicht eingerichtet; vorgesehen automatisch per Webhook (`AUTO_DEPLOY=true`)
+- Deploy: automatisch nach jedem grünen Lauf auf `main` (`scripts/coolify-deploy.sh`), sobald `AUTO_DEPLOY=true` und die Secrets gesetzt sind. Releases lösen keinen Deploy aus.
 - Queue und Scheduler: keine (`QUEUE_CONNECTION=sync`)
 
 ## Befehle
