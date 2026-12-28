@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\DietOption;
+use App\Models\Concerns\HasPublicId;
 use App\Support\Names;
 use Database\Factories\MemberFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -19,6 +20,8 @@ class Member extends Model
 {
     /** @use HasFactory<MemberFactory> */
     use HasFactory;
+
+    use HasPublicId;
 
     protected function casts(): array
     {

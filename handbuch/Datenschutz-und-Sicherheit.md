@@ -17,6 +17,7 @@ Schriften und Skripte liefert der eigene Server aus. Es gibt keine Telemetrie.
 ## Wie die Daten geschützt sind
 
 - Jede Gruppe sieht nur ihre eigenen Daten.
+- Adressen von Reisen, Personen, Einkäufen und Ausgaben enthalten eine zufällige Kennung, zum Beispiel `/reisen/k3v9x2m7qa4t`. Daraus lässt sich nicht ablesen, wie viele Reisen es gibt. Wer eine Adresse kennt, aber nicht zur Gruppe gehört, sieht nichts.
 - Angaben zur Ernährung können Gesundheitsdaten sein. Sie werden gelöscht, sobald jemand die Reise verlässt.
 - Anmelde-Codes gelten 15 Minuten, nur einmal und nur für wenige Versuche. Gespeichert wird nur eine Prüfsumme.
 - Der Einladungslink ist nicht zu erraten und lässt sich sperren oder erneuern. Wer ihn hat, kann beitreten.

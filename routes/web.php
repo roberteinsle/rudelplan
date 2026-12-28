@@ -17,6 +17,7 @@ use App\Http\Controllers\SettlementController;
 use App\Http\Controllers\ShoppingController;
 use App\Http\Controllers\StartController;
 use App\Http\Controllers\TripController;
+use App\Models\Trip;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', StartController::class)->middleware('throttle:app')->name('start');
@@ -81,7 +82,7 @@ Route::middleware(['auth', 'throttle:app'])->group(function () {
     Route::get('/reisen/neu', [TripController::class, 'create'])->name('trips.create');
     Route::post('/reisen', [TripController::class, 'store'])->name('trips.store');
 
-    Route::prefix('reisen/{trip}')->where(array_fill_keys(['trip', 'member', 'item', 'expense', 'settlement'], '[0-9]{1,18}'))
+    Route::prefix('reisen/{trip}')->where(array_fill_keys(['trip', 'member', 'item', 'expense', 'settlement'], Trip::PUBLIC_ID_PATTERN))
         ->middleware('trip.member')->scopeBindings()->group(function () {
             Route::controller(TripController::class)->name('trips.')->group(function () {
                 Route::get('/', 'show')->name('show');
