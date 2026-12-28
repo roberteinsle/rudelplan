@@ -30,6 +30,14 @@ Nur die Startseite nutzt die volle Breite: Petrol oben und unten, dazwischen hel
 
 Die Handybilder in `resources/images/start` sind echte Bilder der App mit der Beispielreise. Ändert sich die Oberfläche sichtbar, erzeugt `node scripts/start-images.cjs` sie neu (Voraussetzungen stehen in der Datei). Beträge und Namen in den Bildern stehen auch in den Bildbeschreibungen in `lang/de/start.php`.
 
+## 404-Seite
+
+Nachts im Wald: Die Null ist der Mond, im Dunkeln leuchten drei Augenpaare. Eine Taschenlampe folgt Maus oder Finger. Sind alle drei Wölfe gefunden, wird es Tag, und sie finden sich wie im App-Icon zusammen. Fremde sehen darunter Kochplan, Einkaufsliste und Kosten mit den Bildern und Texten der Startseite, Angemeldete nur den Weg zu ihren Reisen.
+
+- Die Seite bleibt bei Status 404 und `noindex` und verrät nie, ob es eine Reise gibt: gleicher Text für gelöscht, fremd und nie vorhanden.
+- Alles geht auch mit der Tastatur. Ohne JavaScript und bei reduzierter Bewegung sind alle Wege weiter erreichbar.
+- Dateien: `resources/views/errors/404.blade.php`, `resources/js/not-found.js`, Klassen `lost-…` in `resources/css/app.css`. Die übrigen Fehlerseiten bleiben schlicht, damit sie auch bei Störungen funktionieren.
+
 ## Entwurfsbilder
 
 Bilder, keine lauffähige App. Alle Namen und Beträge sind erfunden.

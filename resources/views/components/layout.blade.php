@@ -1,4 +1,4 @@
-@props(['title' => null, 'back' => null, 'backLabel' => null, 'nav' => false, 'live' => false, 'head' => null, 'landing' => false, 'menu' => null, 'footer' => null])
+@props(['title' => null, 'back' => null, 'backLabel' => null, 'nav' => false, 'live' => false, 'head' => null, 'landing' => false, 'overlay' => false, 'menu' => null, 'footer' => null])
 @inject('modules', 'App\Modules\TripModuleRegistry')
 @php
     $tabs = [];
@@ -30,7 +30,8 @@
 <body class="min-h-dvh bg-background font-sans text-ink antialiased">
     <a href="#inhalt" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-card focus:p-3">{{ __('app.skip') }}</a>
 
-    <div @class(['on-petrol bg-petrol text-white' => $landing])>
+    {{-- "overlay" lays the header over the first section, which then brings its own petrol background --}}
+    <div @class(['on-petrol text-white' => $landing, 'bg-petrol' => $landing && ! $overlay, 'absolute inset-x-0 top-0 z-20' => $overlay])>
     <header @class(['mx-auto flex items-center justify-between gap-3 px-4 pt-[max(0.75rem,env(safe-area-inset-top))]', 'max-w-2xl' => ! $landing, 'max-w-6xl sm:px-6' => $landing])>
         <a href="{{ route('start') }}" class="flex min-h-11 items-center gap-2 font-heading font-extrabold">
             <img src="/favicon.svg?v=3" alt="" width="36" height="36" class="size-9">
@@ -38,7 +39,7 @@
         </a>
         {{ $menu }}
         @auth
-            <a href="{{ route('account.show') }}" class="-mr-2 flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold text-petrol hover:bg-soft">
+            <a href="{{ route('account.show') }}" @class(['-mr-2 flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold', 'text-petrol hover:bg-soft' => ! $landing, 'hover:bg-white/10' => $landing])>
                 <x-symbol name="user" class="size-5"/>{{ __('account.title') }}
             </a>
         @endauth
