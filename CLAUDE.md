@@ -51,4 +51,5 @@ Beides wird bei jeder Änderung, die Benutzer oder Betreiber betrifft, im selben
 
 ## Abweichungen von den Standards
 
+- **Anmeldung:** 6-stelliger Code per E-Mail statt Magic Link, Eingeladene kommen auch ohne E-Mail über den Einladungslink hinein (Ablauf und Grund in `docs/KONZEPT.md`). Ein Code ist kürzer als ein Link-Token, deshalb zusätzlich zu den Standards: wenige Versuche je Code, danach ungültig. Sonst gelten die Regeln für Magic Links sinngemäß (nur gehasht speichern, höchstens 15 Minuten, einmalig, gleiche Antwort für unbekannte Adressen, Rate-Limits).
 - **Cloudflare Access** ist nicht vorausgesetzt, weil andere Rudelplan selbst betreiben. Das Handbuch empfiehlt es für `/admin`.

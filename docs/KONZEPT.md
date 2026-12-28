@@ -25,6 +25,31 @@ Rudelplan ist eine Web-App zum Selbsthosten: Wer mag, installiert sie auf dem ei
 
 Die Liste ist eventuell noch nicht vollständig.
 
+## Anmeldung und Einladung
+
+Niemand braucht ein Passwort.
+
+**Wer die Reise anlegt**
+
+1. Name und E-Mail eingeben, dann den 6-stelligen Code aus der E-Mail.
+2. Reise anlegen: Name, Ort, Zeitraum.
+3. Optional schon Paare oder Familien eintragen, zum Beispiel „Lena & Tom“.
+4. „Einladen“: WhatsApp öffnet sich mit fertigem Text und Link. Alternativ den Link kopieren oder per E-Mail senden.
+
+**Wer eingeladen wird**
+
+1. Link antippen und sehen, wer zu welcher Reise einlädt.
+2. Den eigenen Namen auswählen oder neu eintragen und einem Paar oder einer Familie zuordnen.
+3. Unverträglichkeiten ankreuzen, das lässt sich überspringen.
+4. Fertig. Die E-Mail ist freiwillig und dient dazu, auf einem anderen Gerät wieder hineinzukommen. Wer keine angibt und das Handy wechselt, braucht einen neuen Link von der Person, die die Reise verwaltet.
+
+**Regeln**
+
+- Der Einladungslink ist nicht zu erraten. Wer die Reise verwaltet, kann ihn sperren oder erneuern.
+- Alle sehen, wer beigetreten ist. Unbekannte lassen sich entfernen.
+- Kinder brauchen keinen Zugang, die Eltern tragen sie mit ein.
+- Code statt Anmeldelink, weil sich Links aus Mail- und Chat-Apps oft in einem anderen Browser öffnen.
+
 ## Danach
 
 - **Mitbringliste:** Wer bringt was mit?
