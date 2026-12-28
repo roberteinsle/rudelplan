@@ -43,7 +43,7 @@ test('an admin is locked out once ADMIN_EMAIL names someone else or nobody', fun
 test('being admin does not open any trip', function () {
     $trip = trip();
 
-    $this->actingAs(Admin::factory()->create(), 'admin')->get('/reisen/'.$trip->id)->assertNotFound();
+    $this->actingAs(Admin::factory()->create(), 'admin')->get('/reisen/'.$trip->public_id)->assertNotFound();
 });
 
 test('the old address is gone', function () {

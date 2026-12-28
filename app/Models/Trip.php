@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasPublicId;
 use Carbon\CarbonImmutable;
 use Database\Factories\TripFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -22,6 +23,8 @@ class Trip extends Model
 {
     /** @use HasFactory<TripFactory> */
     use HasFactory;
+
+    use HasPublicId;
 
     protected function casts(): array
     {

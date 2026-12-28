@@ -7,7 +7,7 @@ beforeEach(function () {
     $this->trip = trip();
     $this->erika = organizer($this->trip);
     $this->max = member($this->trip, 'Max');
-    $this->path = "/reisen/{$this->trip->id}/kosten";
+    $this->path = "/reisen/{$this->trip->public_id}/kosten";
     $this->expense = fn (array $data = []) => ['title' => 'Supermarkt', 'amount' => '90', 'spent_on' => '2027-01-01', 'paid_by' => $this->erika->id, ...$data];
     $this->actingAs($this->erika->user);
 });
@@ -54,7 +54,7 @@ test('a payment settles the debt once and can be undone', function () {
     expect($this->trip->settlements()->count())->toBe(1);
     $this->get($this->path)->assertSee('Alles ausgeglichen');
 
-    $this->delete("{$this->path}/zahlungen/".$this->trip->settlements()->sole()->id);
+    $this->delete("{$this->path}/zahlungen/".$this->trip->settlements()->sole()->public_id);
     expect(app(CostCalculator::class)->forTrip($this->trip)->balanceOf($this->max->id))->toBe(-4500);
 });
 
@@ -66,13 +66,13 @@ test('others cannot record or undo a payment', function () {
 
     $this->actingAs(member($this->trip, 'Kim')->user);
     $this->post("{$this->path}/zahlungen", $payment)->assertForbidden();
-    $this->delete("{$this->path}/zahlungen/{$settlement->id}")->assertForbidden();
+    $this->delete("{$this->path}/zahlungen/{$settlement->public_id}")->assertForbidden();
 });
 
 test('only those involved change an expense', function () {
     $this->actingAs($this->max->user)->post("{$this->path}/ausgaben", ($this->expense)(['paid_by' => $this->max->id]));
     $expense = $this->trip->expenses()->sole();
-    $path = "{$this->path}/ausgaben/{$expense->id}";
+    $path = "{$this->path}/ausgaben/{$expense->public_id}";
 
     $this->actingAs(member($this->trip, 'Kim')->user);
     $this->get($path)->assertOk();

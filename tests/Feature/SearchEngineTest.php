@@ -79,7 +79,7 @@ test('private pages are never listed', function () {
     $this->get('/verwaltung/anmelden')->assertOk()->assertHeader('X-Robots-Tag', 'noindex, nofollow');
 
     $this->actingAs(User::query()->sole());
-    foreach (['/konto', '/reisen', "/reisen/{$trip->id}", "/reisen/{$trip->id}/kosten"] as $path) {
+    foreach (['/konto', '/reisen', "/reisen/{$trip->public_id}", "/reisen/{$trip->public_id}/kosten"] as $path) {
         $this->get($path)->assertOk()->assertSee($noindex, false);
     }
 });

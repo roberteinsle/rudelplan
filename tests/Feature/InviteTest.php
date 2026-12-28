@@ -12,14 +12,14 @@ test('an invited person joins with just a name', function () {
     $response = $this->post($path, ['member' => 'neu', 'name' => 'Max']);
 
     $max = $trip->members()->where('name', 'Max')->sole();
-    $response->assertRedirect("/reisen/{$trip->id}/personen/{$max->id}/ernaehrung");
+    $response->assertRedirect("/reisen/{$trip->public_id}/personen/{$max->public_id}/ernaehrung");
     $this->assertAuthenticatedAs($max->user);
     expect($max->user->email)->toBeNull()->and($max->joined_at)->not->toBeNull()->and($max->is_organizer)->toBeFalse();
 
     // The remaining steps are voluntary
-    $this->put("/reisen/{$trip->id}/personen/{$max->id}/ernaehrung", ['diet' => ['vegan']])->assertRedirect("/reisen/{$trip->id}/einstieg");
-    $this->get("/reisen/{$trip->id}/einstieg")->assertOk();
-    $this->get("/reisen/{$trip->id}")->assertOk();
+    $this->put("/reisen/{$trip->public_id}/personen/{$max->public_id}/ernaehrung", ['diet' => ['vegan']])->assertRedirect("/reisen/{$trip->public_id}/einstieg");
+    $this->get("/reisen/{$trip->public_id}/einstieg")->assertOk();
+    $this->get("/reisen/{$trip->public_id}")->assertOk();
 });
 
 test('an invited person picks a name from the list', function () {
@@ -76,7 +76,7 @@ test('someone who is signed in joins with the existing account', function () {
     expect($user->members()->sole()->trip_id)->toBe($trip->id);
 
     // The link leads straight to the trip from now on
-    $this->get('/einladung/'.$trip->invite_token)->assertRedirect("/reisen/{$trip->id}");
+    $this->get('/einladung/'.$trip->invite_token)->assertRedirect("/reisen/{$trip->public_id}");
     $this->post('/einladung/'.$trip->invite_token, ['member' => 'neu', 'name' => 'Moritz']);
     expect($trip->members()->count())->toBe(2);
 });
@@ -86,11 +86,11 @@ test('a disabled, renewed or invented link does not work', function () {
     $old = $trip->invite_token;
     $this->actingAs(organizer($trip)->user);
 
-    $this->put("/reisen/{$trip->id}/einladung", ['enabled' => '0']);
+    $this->put("/reisen/{$trip->public_id}/einladung", ['enabled' => '0']);
     $this->get('/einladung/'.$old)->assertNotFound()->assertSee('Dieser Link gilt nicht mehr');
     $this->post('/einladung/'.$old, ['member' => 'neu', 'name' => 'Max'])->assertNotFound();
 
-    $this->post("/reisen/{$trip->id}/einladung/erneuern");
+    $this->post("/reisen/{$trip->public_id}/einladung/erneuern");
     $new = $trip->refresh()->invite_token;
     expect($new)->not->toBe($old)->toMatch('/^[0-9a-f]{64}$/');
     $this->get('/einladung/'.$old)->assertNotFound();
@@ -112,7 +112,7 @@ test('the link uses the configured address and not the host of the request', fun
     config(['app.url' => 'https://rudelplan.example.com']);
     $trip = trip();
 
-    $this->actingAs(organizer($trip)->user)->get("http://evil.example/reisen/{$trip->id}/gruppe")
+    $this->actingAs(organizer($trip)->user)->get("http://evil.example/reisen/{$trip->public_id}/gruppe")
         ->assertSee('https://rudelplan.example.com/einladung/'.$trip->invite_token)
         ->assertDontSee('evil.example/einladung');
 });
@@ -121,9 +121,9 @@ test('only the organizer sees and changes the link', function () {
     $trip = trip();
     $this->actingAs(member($trip, 'Max')->user);
 
-    $this->get("/reisen/{$trip->id}/gruppe")->assertOk()->assertDontSee($trip->invite_token);
-    $this->post("/reisen/{$trip->id}/einladung/erneuern")->assertForbidden();
-    $this->put("/reisen/{$trip->id}/einladung", ['enabled' => '0'])->assertForbidden();
+    $this->get("/reisen/{$trip->public_id}/gruppe")->assertOk()->assertDontSee($trip->invite_token);
+    $this->post("/reisen/{$trip->public_id}/einladung/erneuern")->assertForbidden();
+    $this->put("/reisen/{$trip->public_id}/einladung", ['enabled' => '0'])->assertForbidden();
 });
 
 test('joining is limited', function () {
@@ -141,7 +141,7 @@ test('after renewing the access the name can be chosen on another phone', functi
     $guest = User::factory()->guest()->create();
     $max = Member::factory()->for($trip)->for($guest)->create(['name' => 'Max']);
 
-    $this->actingAs(organizer($trip)->user)->post("/reisen/{$trip->id}/personen/{$max->id}/zugang")->assertRedirect();
+    $this->actingAs(organizer($trip)->user)->post("/reisen/{$trip->public_id}/personen/{$max->public_id}/zugang")->assertRedirect();
     expect($max->refresh()->user_id)->toBeNull()->and(User::find($guest->id))->toBeNull();
 
     $joined = app(InviteService::class)->join($trip->refresh(), null, $max->id, null, null);
