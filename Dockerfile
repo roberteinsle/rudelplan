@@ -14,11 +14,12 @@ RUN npm run build
 FROM serversideup/php:${PHP_VERSION}-cli-alpine AS vendor
 WORKDIR /app
 COPY composer.json composer.lock ./
-RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-interaction
+# Filament verlangt ext-intl, das erst die Runtime-Stufe mitbringt
+RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-interaction --ignore-platform-req=ext-intl
 COPY . .
 # --no-scripts: kein artisan beim Build (Dateien gehören root, der Build läuft als www-data);
 # das Package-Manifest erzeugt Laravel beim Start bzw. AUTORUN optimize
-RUN composer dump-autoload --optimize --no-dev --no-scripts
+RUN composer dump-autoload --optimize --no-dev --no-scripts --ignore-platform-req=ext-intl
 
 # --- Stufe 3: Runtime ---
 FROM serversideup/php:${PHP_VERSION}-fpm-nginx-alpine
@@ -43,4 +44,6 @@ USER www-data
 WORKDIR /var/www/html
 COPY --chown=www-data:www-data --from=vendor /app /var/www/html
 COPY --chown=www-data:www-data --from=assets /app/public/build /var/www/html/public/build
+# CSS und JavaScript des Admin-Bereichs (nicht eingecheckt)
+RUN php artisan filament:assets
 RUN echo "${GIT_SHA}" > /var/www/html/VERSION_HASH

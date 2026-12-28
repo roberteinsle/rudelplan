@@ -1,0 +1,47 @@
+name: Wiki
+
+# Baut das GitHub-Wiki bei jeder Änderung an handbuch/ neu. Seiten ohne Datei verschwinden auch im Wiki.
+on:
+  push:
+    branches: [main]
+    paths:
+      - handbuch/**
+      - scripts/build-wiki.py
+      - .github/workflows/wiki.yml
+  pull_request:
+    paths:
+      - handbuch/**
+      - scripts/build-wiki.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wiki-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  wiki:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Wiki bauen und Links prüfen
+        run: python3 scripts/build-wiki.py
+
+      # Das Wiki-Repository gibt es erst, wenn im Reiter "Wiki" einmal eine erste Seite gespeichert wurde.
+      - name: Wiki veröffentlichen
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          if ! git ls-remote "https://github.com/${{ github.repository }}.wiki.git" > /dev/null 2>&1; then
+            echo "::warning::Das Wiki ist noch nicht angelegt. Im Reiter Wiki einmal eine Seite speichern und diesen Workflow neu starten."
+            exit 0
+          fi
+          python3 scripts/build-wiki.py --push

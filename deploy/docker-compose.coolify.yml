@@ -17,6 +17,7 @@ services:
       - APP_URL=${APP_URL}
       - APP_LOCALE=${APP_LOCALE:-de}
       - ADMIN_EMAIL=${ADMIN_EMAIL}
+      - APP_SOURCE_URL=${APP_SOURCE_URL:-https://github.com/roberteinsle/rudelplan}
       - LOG_CHANNEL=stderr
       - DB_CONNECTION=pgsql
       - DB_HOST=${DB_HOST}
