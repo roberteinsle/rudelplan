@@ -58,6 +58,8 @@ In Coolify im Projekt eine neue Ressource **PostgreSQL** mit dem Image `postgres
 
 6. Ist deine Installation öffentlich, unter **Rechtliches** Impressum und Datenschutzerklärung erzeugen, siehe [Impressum und Datenschutz](Impressum-und-Datenschutz.md).
 
+6. Ist deine Installation öffentlich, unter **Rechtliches** Impressum und Datenschutzerklärung erzeugen, siehe [Impressum und Datenschutz](Impressum-und-Datenschutz.md).
+
 ## 4. Updates einspielen
 
 1. Die Datenbank sichern.
