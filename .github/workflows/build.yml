@@ -130,7 +130,8 @@ jobs:
           context: .
           load: true
           pull: true                      # Base-Image immer frisch (neuester PHP-Patch)
-          no-cache: ${{ inputs.no_cache == true }}
+          # wöchentlich ohne Cache, sonst bliebe die Schicht mit den Alpine-Updates veraltet
+          no-cache: ${{ inputs.no_cache == true || github.event_name == 'schedule' }}
           build-args: |
             GIT_SHA=${{ steps.sha.outputs.short }}
           tags: local/app:check

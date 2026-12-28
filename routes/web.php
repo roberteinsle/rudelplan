@@ -1,5 +1,111 @@
 <?php
 
+use App\Http\Controllers\AccountController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CostController;
+use App\Http\Controllers\DietController;
+use App\Http\Controllers\ExpenseController;
+use App\Http\Controllers\InviteController;
+use App\Http\Controllers\MealController;
+use App\Http\Controllers\MemberController;
+use App\Http\Controllers\SettlementController;
+use App\Http\Controllers\ShoppingController;
+use App\Http\Controllers\StartController;
+use App\Http\Controllers\TripController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'start')->middleware('throttle:60,1')->name('start');
+Route::get('/', StartController::class)->middleware('throttle:app')->name('start');
+
+Route::middleware(['guest', 'throttle:app'])->controller(AuthController::class)->group(function () {
+    Route::get('/starten', 'register')->name('register');
+    Route::post('/starten', 'sendRegister')->middleware('throttle:login-request');
+    Route::get('/anmelden', 'login')->name('login');
+    Route::post('/anmelden', 'sendLogin')->middleware('throttle:login-request');
+    Route::get('/anmelden/code', 'code')->name('login.code');
+    Route::post('/anmelden/code', 'redeem')->middleware('throttle:login-redeem');
+    Route::post('/anmelden/code/neu', 'resend')->middleware('throttle:login-request')->name('login.resend');
+});
+
+// The token format is checked before any query runs
+Route::controller(InviteController::class)->where(['token' => '[0-9a-f]{64}'])->group(function () {
+    Route::get('/einladung/{token}', 'show')->middleware('throttle:invite')->name('invite.show');
+    Route::post('/einladung/{token}', 'join')->middleware('throttle:invite-join')->name('invite.join');
+});
+
+Route::middleware(['auth', 'throttle:app'])->group(function () {
+    Route::post('/abmelden', [AuthController::class, 'logout'])->name('logout');
+
+    Route::controller(AccountController::class)->prefix('konto')->name('account.')->group(function () {
+        Route::get('/', 'show')->name('show');
+        Route::put('/', 'update')->name('update');
+        Route::delete('/', 'destroy')->name('destroy');
+        Route::post('/email', 'sendEmailCode')->middleware('throttle:login-request')->name('email');
+        Route::get('/email/code', 'emailCode')->name('email.code');
+        Route::post('/email/code', 'redeemEmailCode')->middleware('throttle:login-redeem');
+    });
+
+    Route::get('/reisen', [TripController::class, 'index'])->name('trips.index');
+    Route::get('/reisen/neu', [TripController::class, 'create'])->name('trips.create');
+    Route::post('/reisen', [TripController::class, 'store'])->name('trips.store');
+
+    Route::prefix('reisen/{trip}')->where(array_fill_keys(['trip', 'member', 'item', 'expense', 'settlement'], '[0-9]{1,18}'))
+        ->middleware('trip.member')->scopeBindings()->group(function () {
+            Route::controller(TripController::class)->name('trips.')->group(function () {
+                Route::get('/', 'show')->name('show');
+                Route::get('/mehr', 'more')->name('more');
+                Route::get('/bearbeiten', 'edit')->name('edit');
+                Route::put('/', 'update')->name('update');
+                Route::delete('/', 'destroy')->name('destroy');
+            });
+
+            Route::controller(InviteController::class)->name('invite.')->group(function () {
+                Route::post('/einladung/erneuern', 'renew')->name('renew');
+                Route::put('/einladung', 'toggle')->name('toggle');
+                Route::get('/einstieg', 'finish')->name('finish');
+            });
+
+            Route::controller(MemberController::class)->name('members.')->group(function () {
+                Route::get('/gruppe', 'index')->name('index');
+                Route::post('/gruppe', 'store')->name('store');
+                Route::post('/kinder', 'storeChildren')->name('children');
+                Route::post('/verlassen', 'leave')->name('leave');
+                Route::get('/personen/{member}', 'edit')->name('edit');
+                Route::put('/personen/{member}', 'update')->name('update');
+                Route::delete('/personen/{member}', 'destroy')->name('destroy');
+                Route::post('/personen/{member}/zugang', 'releaseAccess')->name('release');
+            });
+
+            Route::get('/personen/{member}/ernaehrung', [DietController::class, 'edit'])->name('diet.edit');
+            Route::put('/personen/{member}/ernaehrung', [DietController::class, 'update'])->name('diet.update');
+
+            Route::controller(MealController::class)->name('meals.')
+                ->where(['date' => '\d{4}-\d{2}-\d{2}'])->group(function () {
+                    Route::get('/essen', 'index')->name('index');
+                    Route::get('/essen/{date}/{slot}', 'edit')->name('edit');
+                    Route::put('/essen/{date}/{slot}', 'update')->name('update');
+                    Route::post('/essen/{date}/{slot}', 'claim')->name('claim');
+                });
+
+            Route::controller(ShoppingController::class)->name('shopping.')->group(function () {
+                Route::get('/einkauf', 'index')->name('index');
+                Route::post('/einkauf', 'store')->name('store');
+                Route::get('/einkauf/{item}', 'edit')->name('edit');
+                Route::put('/einkauf/{item}', 'update')->name('update');
+                Route::delete('/einkauf/{item}', 'destroy')->name('destroy');
+                Route::put('/einkauf/{item}/erledigt', 'done')->name('done');
+                Route::put('/einkauf/{item}/zustaendig', 'assign')->name('assign');
+            });
+
+            Route::get('/kosten', CostController::class)->name('costs.index');
+            Route::controller(ExpenseController::class)->prefix('kosten/ausgaben')->name('expenses.')->group(function () {
+                Route::get('/neu', 'create')->name('create');
+                Route::post('/', 'store')->name('store');
+                Route::get('/{expense}', 'show')->name('show');
+                Route::get('/{expense}/bearbeiten', 'edit')->name('edit');
+                Route::put('/{expense}', 'update')->name('update');
+                Route::delete('/{expense}', 'destroy')->name('destroy');
+            });
+            Route::post('/kosten/zahlungen', [SettlementController::class, 'store'])->name('settlements.store');
+            Route::delete('/kosten/zahlungen/{settlement}', [SettlementController::class, 'destroy'])->name('settlements.destroy');
+        });
+});
