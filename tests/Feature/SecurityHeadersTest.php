@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\User;
+use App\Models\Admin;
 
 test('pages carry the security headers', function () {
     $response = $this->get('/')->assertOk()
@@ -25,6 +25,6 @@ test('visitors cannot invent their address', function () {
 test('the admin area loads nothing from other servers', function () {
     config(['app.admin_email' => 'admin@example.com']);
 
-    $this->actingAs(User::factory()->create(['email' => 'admin@example.com']))->get('/admin')
+    $this->actingAs(Admin::factory()->create(), 'admin')->get('/verwaltung')
         ->assertOk()->assertDontSee('ui-avatars.com')->assertDontSee('fonts.bunny.net');
 });

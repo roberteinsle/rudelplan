@@ -21,6 +21,10 @@ class SecurityHeaders
         $headers->set('Referrer-Policy', 'same-origin');
         $headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
 
+        if ($request->is('verwaltung', 'verwaltung/*')) {
+            $headers->set('X-Robots-Tag', 'noindex, nofollow');
+        }
+
         if ($request->isSecure()) {
             $headers->set('Strict-Transport-Security', 'max-age=31536000');
         }
@@ -31,7 +35,7 @@ class SecurityHeaders
     private function policy(Request $request): string
     {
         // Filament and Livewire need inline scripts and styles
-        $admin = $request->is('admin', 'admin/*', 'livewire*');
+        $admin = $request->is('verwaltung', 'verwaltung/*', 'livewire*');
         $vite = app()->isLocal() && Vite::isRunningHot() ? ' http://localhost:5173 http://127.0.0.1:5173 ws://localhost:5173 ws://127.0.0.1:5173' : '';
 
         return implode('; ', [

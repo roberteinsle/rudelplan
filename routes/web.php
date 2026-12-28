@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\AdminLinkController;
+use App\Http\Controllers\AdminPasskeyController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CostController;
 use App\Http\Controllers\DietController;
@@ -38,6 +40,24 @@ Route::middleware(['guest', 'throttle:app'])->controller(AuthController::class)-
 Route::controller(InviteController::class)->where(['token' => '[0-9a-f]{64}'])->group(function () {
     Route::get('/einladung/{token}', 'show')->middleware('throttle:invite')->name('invite.show');
     Route::post('/einladung/{token}', 'join')->middleware('throttle:invite-join')->name('invite.join');
+});
+
+// Sign-in to the admin area, next to the pages of the Filament panel
+Route::prefix('verwaltung')->name('admin.')->group(function () {
+    Route::controller(AdminLinkController::class)->where(['token' => '[0-9a-f]{64}'])->group(function () {
+        Route::post('/anmelden/link', 'send')->middleware('throttle:login-request')->name('link.send');
+        Route::get('/anmelden/link/{token}', 'show')->middleware('throttle:app')->name('link');
+        Route::post('/anmelden/link/{token}', 'redeem')->middleware('throttle:login-redeem');
+    });
+
+    Route::controller(AdminPasskeyController::class)->middleware('throttle:admin-passkey')->name('passkey.')->group(function () {
+        Route::get('/anmelden/passkey', 'loginOptions')->name('login');
+        Route::post('/anmelden/passkey', 'login');
+        Route::middleware('auth:admin')->group(function () {
+            Route::get('/passkeys/neu', 'registrationOptions')->name('register');
+            Route::post('/passkeys/neu', 'register');
+        });
+    });
 });
 
 Route::middleware(['auth', 'throttle:app'])->group(function () {

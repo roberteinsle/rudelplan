@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Models\Admin;
+use App\Models\AdminPasskey;
 use App\Modules\CostsModule;
 use App\Modules\MealsModule;
 use App\Modules\ShoppingModule;
@@ -12,11 +14,16 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Passkeys\Passkeys;
 
 class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        Passkeys::ignoreRoutes();
+        Passkeys::useUserModel(Admin::class);
+        Passkeys::usePasskeyModel(AdminPasskey::class);
+
         $this->app->singleton(TripModuleRegistry::class, function ($app) {
             $registry = new TripModuleRegistry;
 
@@ -40,6 +47,8 @@ class AppServiceProvider extends ServiceProvider
             Limit::perHour(6)->by('email:'.hash('sha256', $this->emailOf($request))),
         ]);
         RateLimiter::for('login-redeem', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
+
+        RateLimiter::for('admin-passkey', fn (Request $request) => Limit::perMinute(20)->by($request->ip()));
 
         RateLimiter::for('invite', fn (Request $request) => Limit::perMinute(60)->by($request->ip()));
         RateLimiter::for('invite-join', fn (Request $request) => Limit::perMinute(20)->by($request->ip()));

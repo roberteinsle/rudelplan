@@ -50,7 +50,7 @@ test('the files for crawlers list only the start page and set no cookies', funct
     foreach ([$robots, $sitemap, $llms] as $response) {
         expect($response->headers->getCookies())->toBe([])
             ->and($response->getContent())->not->toContain('seo.')->not->toContain($trip->invite_token)
-            ->not->toMatch('~/(einladung|reisen|anmelden|starten|konto|admin)~');
+            ->not->toMatch('~/(einladung|reisen|anmelden|starten|konto|verwaltung)~');
     }
 });
 
@@ -76,7 +76,7 @@ test('private pages are never listed', function () {
         $this->get($path)->assertSee($noindex, false)->assertDontSee('ld+json', false);
     }
 
-    $this->get('/admin')->assertRedirect('/anmelden');
+    $this->get('/verwaltung/anmelden')->assertOk()->assertHeader('X-Robots-Tag', 'noindex, nofollow');
 
     $this->actingAs(User::query()->sole());
     foreach (['/konto', '/reisen', "/reisen/{$trip->id}", "/reisen/{$trip->id}/kosten"] as $path) {
