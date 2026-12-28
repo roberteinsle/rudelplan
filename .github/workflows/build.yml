@@ -146,6 +146,22 @@ jobs:
       - name: PHP-Version im Image ausgeben
         run: docker run --rm --entrypoint php local/app:check -v
 
+      # Startet das fertige Image mit falscher Sprache: Es müssen trotzdem deutsche Texte erscheinen
+      - name: Startseite im Image prüfen
+        run: |
+          docker run -d --name app-check -p 8080:8080 \
+            -e AUTORUN_ENABLED=false -e APP_ENV=production -e APP_DEBUG=false \
+            -e APP_KEY="base64:$(openssl rand -base64 32)" -e APP_URL=http://localhost:8080 \
+            -e APP_LOCALE=en -e LOG_CHANNEL=stderr -e SESSION_DRIVER=file -e CACHE_STORE=file \
+            local/app:check
+          curl -fsS --retry 15 --retry-delay 2 --retry-all-errors -o start.html http://localhost:8080/ || { docker logs app-check; exit 1; }
+          tagline=$(docker exec app-check php -r 'echo (require "lang/de/start.php")["tagline"];')
+          docker rm -f app-check
+          if [ -z "$tagline" ] || ! grep -qF "$tagline" start.html || grep -qE '>\s*(start|app|auth)\.[a-z_]+' start.html; then
+            echo "::error::Die Startseite zeigt keine deutschen Texte"
+            exit 1
+          fi
+
       - name: Frontend-Bundle auf Schlüssel prüfen
         run: |
           id=$(docker create local/app:check)

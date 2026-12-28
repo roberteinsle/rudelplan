@@ -9,7 +9,7 @@ Alle Einstellungen laufen über Umgebungsvariablen, in Coolify unter **Environme
 | `APP_NAME` | Name, der in der App erscheint |
 | `APP_KEY` | Schlüssel für Sitzungen und verschlüsselte Daten. Einmal erzeugen, nie ändern, sicher aufbewahren. |
 | `APP_URL` | Öffentliche Adresse mit `https://` |
-| `APP_LOCALE` | Sprache der Oberfläche, Standard `de`. Andere Sprachen gibt es noch nicht. |
+| `APP_LOCALE` | Sprache der Oberfläche, Standard `de`. Andere Sprachen gibt es noch nicht, fehlende Texte erscheinen immer auf Deutsch. |
 | `APP_SOURCE_URL` | Adresse des Quelltexts, auf die die Startseite verweist. Nur ändern, wenn du eine eigene, veränderte Version betreibst (siehe [Lizenz](Über-Rudelplan.md#lizenz)). |
 | `ADMIN_EMAIL` | E-Mail-Adresse des Kontos, das den Admin-Bereich `/admin` öffnen darf. Es meldet sich wie alle anderen mit einem Code an. |
 | `DB_HOST`, `DB_PORT` | Adresse der PostgreSQL-Datenbank, Port standardmäßig `5432` |
