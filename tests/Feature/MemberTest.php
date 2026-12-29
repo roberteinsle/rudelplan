@@ -41,7 +41,7 @@ test('people change themselves and the children of their family, but nobody else
     $this->put($path($max), ['name' => 'Maximilian'])->assertRedirect();
     $this->put($path($child), ['name' => 'Ida', 'shares_costs' => '1'])->assertRedirect();
     $this->put($path($kim), ['name' => 'X'])->assertForbidden();
-    $this->put($path($kim).'/ernaehrung', ['diet' => ['vegan']])->assertForbidden();
+    $this->put($path($kim).'/ernaehrung', ['diet_style' => 'vegan'])->assertForbidden();
     $this->get($path($kim).'/ernaehrung')->assertForbidden();
     $this->delete($path($kim))->assertForbidden();
     $this->post($path($kim).'/zugang')->assertForbidden();
@@ -90,6 +90,41 @@ test('diet details are encrypted and visible to the group', function () {
 
     $this->actingAs($max->user)->put("/reisen/{$trip->public_id}/personen/{$max->public_id}/ernaehrung", ['diet' => ['zucker']])->assertSessionHasErrors('diet.0');
 });
+
+test('the diet form asks for one style and for single foods', function () {
+    $trip = trip();
+    $max = member($trip, 'Max');
+    $path = "/reisen/{$trip->public_id}/personen/{$max->public_id}/ernaehrung";
+    $this->actingAs($max->user);
+
+    $this->get($path)->assertSee('Wie ernährst du dich?')->assertSee('Was davon isst oder verträgst du nicht?');
+    $this->put($path, ['diet_style' => 'vegetarian', 'diet' => ['gluten']])->assertSessionHasNoErrors();
+    expect($max->refresh()->diet)->toBe(['vegetarian', 'gluten']);
+    $this->get($path)
+        ->assertSeeHtml('name="diet_style" value="vegetarian" checked')
+        ->assertSeeHtml('name="diet[]" value="gluten" checked')
+        ->assertDontSeeHtml('name="diet[]" value="pork" checked');
+
+    $this->put($path, ['diet_style' => 'gluten'])->assertSessionHasErrors('diet_style');
+    $this->put($path, ['diet' => ['vegan']])->assertSessionHasErrors('diet.0');
+
+    // Meat and fish without exceptions is nothing the cooks have to know
+    $this->put($path, ['diet_style' => ''])->assertSessionHasNoErrors();
+    expect($max->refresh()->diet)->toBeNull();
+});
+
+test('answers from the earlier single list stay valid', function (array $saved, array $shown) {
+    $trip = trip();
+    $max = member($trip, 'Max', ['diet' => $saved]);
+
+    expect(array_column($max->dietOptions(), 'value'))->toBe($shown);
+    $this->actingAs($max->user)->get("/reisen/{$trip->public_id}/personen/{$max->public_id}/ernaehrung")
+        ->assertSeeHtml('name="diet_style" value="'.$shown[0].'" checked');
+})->with([
+    'only meat' => [['meat'], ['meat']],
+    'no meat and no fish' => [['meat', 'fish'], ['vegetarian', 'fish']],
+    'several styles' => [['gluten', 'vegetarian', 'vegan', 'meat'], ['vegan', 'gluten']],
+]);
 
 test('a removed person loses access and is deleted if the costs do not need them', function () {
     $trip = trip();

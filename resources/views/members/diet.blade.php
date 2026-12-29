@@ -1,5 +1,8 @@
-@php($chosen = old('diet', $errors->any() ? [] : ($member->diet ?? [])))
 @php($self = $member->is($me))
+@php($who = $self ? 'self' : 'other')
+@php($saved = array_column($member->dietOptions(), 'value'))
+@php($chosen = (array) old('diet', $errors->any() ? [] : $saved))
+@php($style = old('diet_style', $errors->any() ? '' : (\App\Enums\DietOption::styleOf($member->dietOptions())->value ?? '')))
 <x-layout :title="__('diet.title')" :nav="! $joining" :back="$joining ? null : route('meals.index', $trip)" :back-label="__('meals.nav')">
     <x-page-title :title="$self ? __('diet.title_self') : __('diet.title_other', ['name' => $member->name])"
                   :subtitle="$joining ? __('auth.step', ['step' => 2, 'of' => auth()->user()->email ? 2 : 3]) : null"/>
@@ -8,10 +11,20 @@
         @method('PUT')
         <p class="leading-relaxed text-muted">{{ __('diet.text') }}</p>
         <fieldset>
-            <legend class="sr-only">{{ __('diet.title') }}</legend>
-            <div class="divided -mt-2">
-                @foreach (\App\Enums\DietOption::cases() as $option)
-                    <label class="choice"><input type="checkbox" name="diet[]" value="{{ $option->value }}" @checked(in_array($option->value, (array) $chosen, true))>{{ $option->label() }}</label>
+            <legend class="font-semibold">{{ __('diet.style_'.$who, ['name' => $member->name]) }}</legend>
+            <div class="divided mt-1">
+                @foreach (['', ...array_column(\App\Enums\DietOption::styles(), 'value')] as $value)
+                    <x-diet-choice type="radio" name="diet_style" :value="$value" :text="__('diet.styles.'.($value ?: 'all'))" :checked="(string) $style === $value"/>
+                @endforeach
+            </div>
+            <x-error name="diet_style"/>
+        </fieldset>
+        <fieldset aria-describedby="diet-hint">
+            <legend class="font-semibold">{{ __('diet.exclusions_'.$who, ['name' => $member->name]) }}</legend>
+            <p id="diet-hint" class="mt-1 text-sm text-muted">{{ __('diet.exclusions_hint') }}</p>
+            <div class="divided mt-1">
+                @foreach (\App\Enums\DietOption::exclusions() as $option)
+                    <x-diet-choice type="checkbox" name="diet[]" :value="$option->value" :text="__('diet.exclusions.'.$option->value)" :checked="in_array($option->value, $chosen, true)"/>
                 @endforeach
             </div>
             <x-error name="diet.*"/>

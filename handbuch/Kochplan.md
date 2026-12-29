@@ -12,16 +12,23 @@ Den Plan können alle ändern. Wer etwas geändert hat, steht auf der Startseite
 
 ## Ernährung
 
-Jede Person gibt an, was sie nicht isst, unter **Mehr → Meine Ernährung** oder gleich beim Beitritt. Mehrere Angaben sind möglich:
+Jede Person beantwortet zwei Fragen, unter **Mehr → Meine Ernährung** oder gleich beim Beitritt.
 
-- kein Weizen/Gluten
-- keine Kuhmilch
-- keine Kuhmilchprodukte (Käse, Quark, Joghurt)
-- vegetarisch
-- vegan
-- kein Schweinefleisch
-- generell kein Fleisch
-- kein Fisch/Meeresfrüchte
-- Sonstiges als freier Text, zum Beispiel eine Nussallergie
+**Wie ernährst du dich?** Genau eine Antwort:
+
+- mit Fleisch und Fisch
+- kein Fleisch, aber Fisch
+- vegetarisch: kein Fleisch und kein Fisch
+- vegan: nichts vom Tier, also auch keine Milch und keine Eier
+
+**Was davon isst oder verträgst du nicht?** Mehrere Antworten möglich:
+
+- Schweinefleisch
+- Fisch und Meeresfrüchte
+- Weizen und Gluten
+- Kuhmilch
+- Kuhmilchprodukte (Käse, Quark, Joghurt)
+
+Dazu gibt es ein freies Feld für alles andere, zum Beispiel „Allergie gegen Nüsse“.
 
 Alles ist freiwillig. Die ganze Gruppe sieht die Angaben im Kochplan unter **Beim Kochen beachten**. Eltern tragen sie für ihre Kinder ein.
