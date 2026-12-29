@@ -86,7 +86,7 @@ Andere können deinen Namen oder die Namen deiner Kinder eintragen, bevor du sel
 
 ## 9. Angaben zur Ernährung
 
-Du kannst angeben, was du nicht isst oder nicht verträgst. Solche Angaben können Gesundheitsdaten oder andere besonders geschützte Daten sein. Sie sind freiwillig, werden verschlüsselt gespeichert und sind für alle in der jeweiligen Reise sichtbar, damit beim Kochen nichts schiefgeht.
+Du kannst angeben, wie du dich ernährst und was du nicht isst oder nicht verträgst. Solche Angaben können Gesundheitsdaten oder andere besonders geschützte Daten sein. Sie sind freiwillig, werden verschlüsselt gespeichert und sind für alle in der jeweiligen Reise sichtbar, damit beim Kochen nichts schiefgeht.
 
 Rechtsgrundlage ist deine ausdrückliche Einwilligung (Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2 lit. a DSGVO). Du widerrufst sie, indem du die Angaben in der App löschst. Wer Angaben für andere einträgt, braucht deren Einverständnis, bei Kindern das der Eltern.
 

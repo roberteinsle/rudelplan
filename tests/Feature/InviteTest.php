@@ -17,7 +17,7 @@ test('an invited person joins with just a name', function () {
     expect($max->user->email)->toBeNull()->and($max->joined_at)->not->toBeNull()->and($max->is_organizer)->toBeFalse();
 
     // The remaining steps are voluntary
-    $this->put("/reisen/{$trip->public_id}/personen/{$max->public_id}/ernaehrung", ['diet' => ['vegan']])->assertRedirect("/reisen/{$trip->public_id}/einstieg");
+    $this->put("/reisen/{$trip->public_id}/personen/{$max->public_id}/ernaehrung", ['diet_style' => 'vegan'])->assertRedirect("/reisen/{$trip->public_id}/einstieg");
     $this->get("/reisen/{$trip->public_id}/einstieg")->assertOk();
     $this->get("/reisen/{$trip->public_id}")->assertOk();
 });

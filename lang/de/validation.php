@@ -34,6 +34,7 @@ return [
         'code' => 'Code',
         'cooks' => 'Wer macht es?',
         'diet' => 'Ernährung',
+        'diet_style' => 'Ernährung',
         'diet.*' => 'Ernährung',
         'diet_note' => 'Sonstiges',
         'dish' => 'Gericht',

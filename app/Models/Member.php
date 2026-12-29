@@ -71,14 +71,21 @@ class Member extends Model
     }
 
     /**
+     * At most one style, followed by the single foods.
+     *
      * @return list<DietOption>
      */
     public function dietOptions(): array
     {
-        return array_values(array_filter(array_map(
+        $options = array_values(array_filter(array_map(
             fn (string $value) => DietOption::tryFrom($value),
             $this->diet ?? [],
         )));
+
+        return array_values(array_filter([
+            DietOption::styleOf($options),
+            ...array_filter(DietOption::exclusions(), fn (DietOption $option) => in_array($option, $options, true)),
+        ]));
     }
 
     public function displayName(): string

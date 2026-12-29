@@ -27,12 +27,15 @@ class DietController extends Controller
     {
         $this->authorizeMember('updateDiet', $member);
         $data = $request->validate([
-            'diet' => ['array', 'max:'.count(DietOption::cases())],
-            'diet.*' => ['string', 'distinct', Rule::enum(DietOption::class)],
+            'diet_style' => ['nullable', 'string', Rule::enum(DietOption::class)->only(DietOption::styles())],
+            'diet' => ['array', 'max:'.count(DietOption::exclusions())],
+            'diet.*' => ['string', 'distinct', Rule::enum(DietOption::class)->only(DietOption::exclusions())],
             'diet_note' => ['nullable', 'string', 'max:200'],
         ]);
 
-        $members->updateDiet($trip, $member, array_values($data['diet'] ?? []), $data['diet_note'] ?? null, $this->me());
+        $options = array_values(array_filter([$data['diet_style'] ?? null, ...($data['diet'] ?? [])]));
+
+        $members->updateDiet($trip, $member, $options, $data['diet_note'] ?? null, $this->me());
 
         if ($this->isJoining($request, $trip, $member)) {
             return to_route('invite.finish', $trip);

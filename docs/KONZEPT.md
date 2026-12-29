@@ -8,22 +8,32 @@ Rudelplan ist eine Web-App zum Selbsthosten: Wer mag, installiert sie auf dem ei
 
 1. **Reise anlegen und einladen:** Eine Reise oder ein Treffen anlegen und die Gruppe per Link einladen.
 2. **Kochplan:** Wer macht wann Frühstück oder Abendessen, und was wird gekocht? Paare können sich gemeinsam eintragen. Das Gericht lässt sich nachträglich eintragen und ist für alle sichtbar.
-3. **Ernährung im Kochplan:** Unverträglichkeiten und Gewohnheiten pro Person, Mehrfachauswahl, vor der Reise abgefragt und sichtbar für alle, die kochen. Auswahl siehe unten.
+3. **Ernährung im Kochplan:** Unverträglichkeiten und Gewohnheiten pro Person, vor der Reise abgefragt und sichtbar für alle, die kochen. Auswahl siehe unten.
 4. **Einkaufsliste:** Was wird gebraucht, wer besorgt es?
 5. **Kosten:** Wer hat was bezahlt, wer schuldet wem wie viel? Mit automatischem Ausgleich, Regeln siehe unten.
 
 ### Auswahl bei der Ernährung
 
-- kein Weizen/Gluten
-- keine Kuhmilch
-- keine Kuhmilchprodukte (Käse, Quark, Joghurt)
-- vegetarisch
-- vegan
-- kein Schweinefleisch
-- generell kein Fleisch
-- kein Fisch/Meeresfrüchte
+Zwei getrennte Fragen, damit eine Ernährungsweise wie „vegan“ nicht als Antwort auf „Was isst du nicht?“ steht.
 
-Die Liste ist eventuell noch nicht vollständig. Deshalb gibt es dazu das freie Feld „Sonstiges“, zum Beispiel für eine Nussallergie.
+**Wie ernährst du dich?** Genau eine Antwort:
+
+- mit Fleisch und Fisch
+- kein Fleisch, aber Fisch
+- vegetarisch: kein Fleisch und kein Fisch
+- vegan: nichts vom Tier, also auch keine Milch und keine Eier
+
+**Was davon isst oder verträgst du nicht?** Mehrere Antworten möglich:
+
+- Schweinefleisch
+- Fisch und Meeresfrüchte
+- Weizen und Gluten
+- Kuhmilch
+- Kuhmilchprodukte (Käse, Quark, Joghurt)
+
+Wer kocht, liest die Angaben ausgeschrieben, zum Beispiel „Kein Schweinefleisch“.
+
+Die Liste ist eventuell noch nicht vollständig. Deshalb gibt es dazu das freie Feld „Was ist beim Kochen noch wichtig?“, zum Beispiel für eine Nussallergie.
 
 ### Regeln für die Kosten
 
@@ -46,7 +56,7 @@ Niemand braucht ein Passwort.
 
 1. Link antippen und sehen, wer zu welcher Reise einlädt.
 2. Den eigenen Namen auswählen oder neu eintragen und einem Paar oder einer Familie zuordnen.
-3. Unverträglichkeiten ankreuzen, das lässt sich überspringen.
+3. Ernährung und Unverträglichkeiten angeben, das lässt sich überspringen.
 4. Fertig. Die E-Mail ist freiwillig und dient dazu, auf einem anderen Gerät wieder hineinzukommen. Wer keine angibt und das Handy wechselt, braucht einen neuen Link von der Person, die die Reise verwaltet.
 
 **Regeln**
