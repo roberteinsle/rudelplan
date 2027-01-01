@@ -1,4 +1,4 @@
-// Everything works without this file except the confirmation dialogs; it only makes things quicker.
+// Everything works without this file except the confirmation dialogs and closing an error; it only makes things quicker.
 
 const announcer = () => document.getElementById('announcer');
 
@@ -84,6 +84,12 @@ document.addEventListener('click', async (event) => {
     const opener = event.target.closest('[data-dialog]');
     if (opener) {
         document.getElementById(opener.dataset.dialog)?.showModal();
+        return;
+    }
+
+    const close = event.target.closest('[data-flash-close]');
+    if (close) {
+        close.closest('[data-flash]').remove();
         return;
     }
 

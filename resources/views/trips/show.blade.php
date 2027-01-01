@@ -28,10 +28,13 @@
                 @foreach ($activities as $activity)
                     <li class="flex items-center gap-3 py-3">
                         <span class="initials" aria-hidden="true">{{ $activity->member?->initials() ?? '–' }}</span>
-                        <div class="min-w-0">
+                        <div class="min-w-0 flex-1">
                             <p class="font-semibold wrap-break-word">{{ __('activity.types.'.$activity->type, ['name' => $activity->member->name ?? __('activity.someone'), 'subject' => $activity->subject]) }}</p>
                             <p class="text-sm text-muted">{{ \App\Support\LocalDate::local($activity->created_at)->translatedFormat(__('app.date.time')) }}</p>
                         </div>
+                        @if (in_array($activity->id, $newIds, true))
+                            <span class="shrink-0 rounded-full bg-petrol px-2.5 py-1 text-xs font-bold text-white">{{ __('activity.new') }}</span>
+                        @endif
                     </li>
                 @endforeach
             </ul>

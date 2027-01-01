@@ -147,3 +147,12 @@ test('after renewing the access the name can be chosen on another phone', functi
     $joined = app(InviteService::class)->join($trip->refresh(), null, $max->id, null, null);
     expect($joined->id)->toBe($max->id);
 });
+
+test('the first page of joining counts the steps that are still to come', function () {
+    $path = '/einladung/'.trip()->invite_token;
+    $three = __('auth.step', ['step' => 1, 'of' => 3]);
+
+    $this->get($path)->assertSee($three);
+    $this->actingAs(User::factory()->create(['email' => null]))->get($path)->assertSee($three);
+    $this->actingAs(User::factory()->create())->get($path)->assertSee(__('auth.step', ['step' => 1, 'of' => 2]));
+});

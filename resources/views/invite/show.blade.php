@@ -5,7 +5,11 @@
 
     <form method="post" action="{{ route('invite.join', $token) }}" class="card group flex flex-col gap-5" novalidate>
         @csrf
-        <h2 class="text-xl">{{ __('invite.who') }}</h2>
+        <div>
+            {{-- The last step asks for the e-mail address, so it drops out for those who have one --}}
+            <p class="text-sm text-muted">{{ __('auth.step', ['step' => 1, 'of' => auth()->user()?->email ? 2 : 3]) }}</p>
+            <h2 class="text-xl">{{ __('invite.who') }}</h2>
+        </div>
         @if ($free->isEmpty())
             <input type="hidden" name="member" value="neu">
         @else

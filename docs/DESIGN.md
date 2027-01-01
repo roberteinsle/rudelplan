@@ -20,6 +20,11 @@
 - Überschriften: Plus Jakarta Sans 800. Text und Beträge: Inter. Beide lokal ausliefern.
 - Abgerundete weiße Karten, pillenförmige Buttons, ein Hauptbutton pro Bildschirm.
 
+## Meldungen
+
+- Erfolg: Petrol, unten über der Navigation, blendet nach 5 Sekunden aus. Die Meldung liegt über der Seite, damit beim Verschwinden nichts verrutscht. Was danach noch wichtig ist, gehört zusätzlich in die Seite.
+- Fehler: Rot, oben, bleibt stehen, bis jemand ihn schließt oder weitermacht.
+
 ## App-Icon
 
 Drei Wölfe als Rudel, der vordere in Sonnengelb auf Petrol. Vorlage ist `public/favicon.svg`; daraus entstehen `public/favicon.ico`, `public/apple-touch-icon.png` (180 × 180, ohne runde Ecken) und das Zeichen in `.github/social-preview.png` und `public/og-image.png` (Vorschaubild für geteilte Links). Wer das Icon ändert, erneuert alle fünf und erhöht `?v=` in `resources/views/components/layout.blade.php`, damit Browser und Cloudflare das neue Bild laden. Die neue Adresse erst aufrufen, wenn die neue Version läuft, sonst bleibt dort das alte Bild im Cache.

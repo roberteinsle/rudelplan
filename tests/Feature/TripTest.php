@@ -4,6 +4,7 @@ use App\Models\Activity;
 use App\Models\Member;
 use App\Models\Trip;
 use App\Models\User;
+use App\Services\ActivityLog;
 
 test('whoever creates a trip manages it', function () {
     $user = User::factory()->create(['name' => 'Erika']);
@@ -154,4 +155,46 @@ test('changes are recorded, but never what someone does not eat', function () {
 
     expect(Activity::pluck('type')->all())->toBe(['item_added', 'diet_updated'])
         ->and(Activity::get()->toJson())->not->toContain('gluten')->not->toContain('Nuss');
+});
+
+test('news since the last visit is marked once, but not what someone did themselves', function () {
+    $trip = trip();
+    $max = member($trip, 'Max');
+    $log = app(ActivityLog::class);
+    $newIds = fn (Member $member) => $this->actingAs($member->user)->get("/reisen/{$trip->public_id}")->assertOk()->viewData('newIds');
+
+    $log->add($trip, organizer($trip), 'item_added', 'Kaffee');
+    // On the first visit everything is old
+    expect($newIds($max))->toBe([]);
+
+    $log->add($trip, $max, 'item_added', 'Tee');
+    $log->add($trip, organizer($trip), 'item_added', 'Milch');
+    expect($newIds($max))->toBe([Activity::where('subject', 'Milch')->sole()->id])
+        ->and($newIds($max))->toBe([]);
+});
+
+test('more than five news are all shown before they count as seen', function () {
+    $trip = trip();
+    $max = member($trip, 'Max');
+    $log = app(ActivityLog::class);
+    $page = fn () => $this->actingAs($max->user)->get("/reisen/{$trip->public_id}")->assertOk();
+
+    $log->add($trip, organizer($trip), 'item_added', 'Kaffee');
+    $page();
+    foreach (range(1, 7) as $number) {
+        $log->add($trip, organizer($trip), 'item_added', "Artikel {$number}");
+    }
+
+    expect($page()->assertSee('Artikel 1')->viewData('newIds'))->toHaveCount(7);
+    $page()->assertSee('Artikel 7')->assertDontSee('Artikel 1');
+});
+
+test('errors can be closed, success needs no button', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)->withSession(['error' => 'Kaputt'])->get('/reisen')->assertSee('data-flash-close', false);
+    $this->actingAs($user)->withSession(['error' => null, 'status' => 'Fertig'])->get('/reisen')
+        ->assertSee('flash-status', false)
+        // The template for a lost connection is an error, too
+        ->assertSeeInOrder(['Fertig', 'id="offline-message"', 'data-flash-close'], false);
 });
