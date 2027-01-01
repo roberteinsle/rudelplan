@@ -11,6 +11,8 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 /**
+ * @property bool $can_create_trips false for people who only joined through the link of a trip
+ *
  * Someone who can sign in to trips; the admin area has its own accounts (Admin). Invited people have no e-mail address until they add one.
  */
 #[Fillable(['name'])]
@@ -27,6 +29,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'can_create_trips' => 'boolean',
         ];
     }
 

@@ -13,7 +13,7 @@ Die gemeinsamen Standards oben gelten vollständig. Hier steht nur, was für die
 - Sprache der Oberfläche: Deutsch, alle Texte in Sprachdateien
 - Erreichbarkeit: öffentlich, Gruppen treten per Einladungslink bei
 - Deploy: automatisch nach jedem grünen Lauf auf `main` (`scripts/coolify-deploy.sh`), sobald `AUTO_DEPLOY=true` und die Secrets gesetzt sind. Releases lösen keinen Deploy aus.
-- Queue und Scheduler: keine (`QUEUE_CONNECTION=sync`)
+- Queue und Scheduler: keine (`QUEUE_CONNECTION=sync`). Regelmäßiges Löschen hängt am Healthcheck `/up` (`InvitationService::pruneDaily()`).
 
 ## Befehle
 
@@ -34,6 +34,7 @@ Slash-Commands: `/login-audit` prüft und härtet den Login-Flow.
 Aufbau: Controller prüfen Eingaben und Rechte, geändert wird nur über `app/Services`. Die Oberfläche besteht aus Blade-Seiten mit normalen Formularen, `resources/js/app.js` macht sie nur schneller.
 
 - **`User` und `Member`:** `User` ist, wer sich anmeldet (E-Mail freiwillig, nie ein Passwort). `Member` ist eine Person in einer Reise, auch ohne `User` (Kinder, noch nicht Beigetretene). Rechte hängen am `Member`: in Controllern `$this->authorizeMember()`, nicht `$this->authorize()`.
+- **Registrierung:** `App\Services\Registration` kennt die Einstellung (offen, nur mit Einladung, geschlossen) und den Vornamen des Betreibers, beides steht in `settings`. Konten mit E-Mail entstehen nur in `AccountService`. `InvitationService` (`/einladung-anfragen`, `/zugang/{token}`) ist die Einladung zu einem Konto, `InviteService` der Link einer Reise. Wer nur über den Link einer Reise kam, hat `can_create_trips = false`; geprüft wird mit `TripPolicy::create`.
 - **`EnsureTripMember`** schützt alles unter `/reisen/{trip}` und stellt `$trip` und `$me` in den Views bereit. Jede Controller-Methode dort braucht den Parameter `Trip $trip`, sonst wird die Reise nicht geladen (404). Unterobjekte sind mit `scopeBindings()` an die Reise gebunden.
 - **Adressen** enthalten nie den Primärschlüssel, weil er die Anzahl verrät. Models, die in einer Route stehen, nutzen `App\Models\Concerns\HasPublicId` (Spalte `public_id`), Links entstehen über `route()` mit dem Model.
 - **Module:** Kochplan, Einkauf und Kosten hängen über `App\Modules\TripModule` an der Navigation und der Startseite. Neue Bereiche dort anlegen und in `AppServiceProvider` registrieren.
@@ -45,6 +46,7 @@ Feste Regeln:
 - Content-Security-Policy ohne `unsafe-inline`: keine Inline-Skripte, kein `style="…"` in Blade (außer in E-Mails).
 - `User::getAuthPassword()` muss einen leeren String liefern. Mit `null` ignoriert Laravel das Remember-Cookie, und Eingeladene ohne E-Mail wären nach der Sitzung ausgesperrt.
 - Suchmaschinen sehen nur die Startseite, Impressum und Datenschutzerklärung. Jede Seite trägt `noindex`, außer sie füllt den Slot `head` des Layouts. Sitemap, `robots.txt`, `llms.txt` und Schema.org kommen aus `App\Services\PublicSite`, Adressen dort nur aus `APP_URL`. Private Pfade nie in diese Dateien schreiben. JSON-LD ist die einzige Ausnahme von „keine Inline-Skripte“, weil der Browser es nicht ausführt.
+- Der Name des Betreibers steht nie im Code und nicht auf der Startseite, nur im Formular für Anfragen.
 - Die Startseite (`start.blade.php`) nutzt `<x-layout landing>`. Die häufigen Fragen stehen nur in `lang/de/start.php` und gehen von dort auch in Schema.org und `llms.txt`. Ändert sich eine Funktion, Texte und Bilder dort mitziehen, siehe `docs/DESIGN.md`.
 - Impressum und Datenschutzerklärung erzeugt `App\Services\LegalPages` aus den Vorlagen in `resources/views/legal`, die Angaben kommen aus dem Admin-Bereich (`ManageLegal`), nie aus dem Repo. Die Vorlage `privacy.blade.php` beschreibt, was die App wirklich tut: Wer Daten, Cookies, Fristen oder Dienste ändert, passt sie im selben Commit an.
 - Symbole kommen aus `<x-symbol>` (Lucide). `<x-icon>` gehört zu Filament.

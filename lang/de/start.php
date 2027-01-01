@@ -11,6 +11,7 @@ return [
         'label' => 'Auf dieser Seite',
         'features' => 'Funktionen',
         'steps' => 'So funktioniert’s',
+        'ways' => 'Loslegen',
         'questions' => 'Fragen',
     ],
     'facts' => [
@@ -64,7 +65,7 @@ return [
     'steps' => [
         'title' => 'In drei Schritten zur gemeinsamen Planung',
         'items' => [
-            ['title' => 'Reise anlegen', 'text' => 'Name, Ort und Zeitraum eintragen. Du bestätigst deine E-Mail-Adresse mit einem Code, ein Passwort gibt es nicht.'],
+            ['title' => 'Reise anlegen', 'text' => 'Name, Ort und Zeitraum eintragen. Zum Anmelden reicht ein Code per E-Mail, ein Passwort gibt es nicht.'],
             ['title' => 'Link in die Gruppe schicken', 'text' => 'WhatsApp öffnet sich mit fertigem Text. Die anderen tippen auf den Link, wählen ihren Namen und sind dabei.'],
             ['title' => 'Gemeinsam planen', 'text' => 'Alle tragen sich zum Kochen ein, haken Einkäufe ab und halten fest, was sie bezahlt haben.'],
         ],
@@ -77,8 +78,32 @@ return [
             ['title' => 'Hüttenwochenende oder Spieleabend', 'text' => 'Auch für kurze Treffen: Ein einziger Tag reicht, um Essen, Einkauf und Kosten zu planen.'],
         ],
     ],
+    'ways' => [
+        'title' => 'Zwei Wege zu Rudelplan',
+        'title_host' => 'So kommst du zu Rudelplan',
+        'open' => [
+            'text' => 'Mit deiner E-Mail-Adresse legst du hier direkt die erste Reise an. Um Server und Updates musst du dich nicht kümmern.',
+            'button' => 'Reise anlegen',
+        ],
+        'invite' => [
+            'text' => 'Du planst direkt auf dieser Seite, ohne eigenen Server. Füll das kurze Formular aus, der Link kommt dann per E-Mail.',
+            'button' => 'Einladung anfragen',
+        ],
+        'host' => [
+            'title' => 'Selbst hosten',
+            'text' => 'Rudelplan ist freie Software. Mit Docker und PostgreSQL läuft es auf deinem eigenen Server, und alle Daten bleiben bei dir.',
+            'manual' => 'Zur Anleitung',
+            'source' => 'Quellcode auf GitHub',
+        ],
+    ],
     'faq' => [
         'title' => 'Häufige Fragen',
+        'access' => [
+            'question' => 'Wie komme ich an einen Zugang?',
+            'open' => 'Wähle „Reise anlegen“ und bestätige deine E-Mail-Adresse mit einem Code. Oder du betreibst Rudelplan selbst.',
+            'invite' => 'Frag über das Formular eine Einladung an. Passt alles, bekommst du einen Link per E-Mail, der einmal und 7 Tage lang gilt. Oder du betreibst Rudelplan selbst. Wer nur bei einer Reise mitmacht, braucht das nicht: Dafür reicht der Link aus der Gruppe.',
+            'closed' => 'Auf dieser Seite gibt es zurzeit keine neuen Zugänge, du kannst Rudelplan aber selbst betreiben. Wer nur bei einer Reise mitmacht, öffnet den Link aus der Gruppe.',
+        ],
         'items' => [
             ['question' => 'Was ist Rudelplan?', 'answer' => 'Rudelplan ist eine kostenlose Web-App, mit der Gruppen gemeinsame Reisen und Treffen organisieren. Sie verbindet einen Kochplan mit Unverträglichkeiten, eine gemeinsame Einkaufsliste und die Abrechnung der Kosten.'],
             ['question' => 'Was kostet Rudelplan?', 'answer' => 'Nichts. Es gibt kein Abo und keine Werbung, und du gibst keine Zahlungsdaten ein.'],
@@ -92,6 +117,10 @@ return [
     ],
     'closing' => [
         'title' => 'Wohin geht es mit deinem Rudel?',
-        'text' => 'Leg die Reise an und schick den Link in die Gruppe.',
+        'text' => [
+            'open' => 'Leg die Reise an und schick den Link in die Gruppe.',
+            'invite' => 'Frag eine Einladung an, leg die Reise an und schick den Link in die Gruppe.',
+            'closed' => 'Richte Rudelplan auf deinem Server ein und schick den Link in die Gruppe.',
+        ],
     ],
 ];

@@ -1,9 +1,11 @@
 <?php
 
+use App\Enums\RegistrationMode;
 use App\Models\Member;
 use App\Models\Party;
 use App\Models\Trip;
 use App\Models\User;
+use App\Services\Registration;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -16,6 +18,11 @@ pest()->extend(TestCase::class)
         Livewire::flushState();
     })
     ->in('Feature');
+
+function registration(RegistrationMode $mode, ?string $operator = null): void
+{
+    app(Registration::class)->save($mode, $operator);
+}
 
 /** A trip with its organizer */
 function trip(array $attributes = []): Trip

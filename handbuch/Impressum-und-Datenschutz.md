@@ -21,7 +21,7 @@ Die Seiten sind sofort öffentlich unter `/impressum` und `/datenschutz`. Rudelp
 
 ## Seiten ändern
 
-**Speichern** ändert nur deine Angaben, die Seiten bleiben, wie sie sind. Erst **neu erzeugen** ersetzt den Text und das Datum. Passt eine Seite nicht mehr zu deinen Angaben oder nach einem Update nicht mehr zur App, steht im Menü neben **Rechtliches** ein Ausrufezeichen.
+**Speichern** ändert nur deine Angaben, die Seiten bleiben, wie sie sind. Erst **neu erzeugen** ersetzt den Text und das Datum. Passt eine Seite nicht mehr zu deinen Angaben oder nach einem Update nicht mehr zur App oder zur Einstellung der [Registrierung](Einladungen.md), steht im Menü neben **Rechtliches** ein Ausrufezeichen.
 
 ## Eigene Seiten verwenden
 

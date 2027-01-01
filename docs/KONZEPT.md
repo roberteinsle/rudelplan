@@ -47,12 +47,12 @@ Niemand braucht ein Passwort.
 
 **Wer die Reise anlegt**
 
-1. Name und E-Mail eingeben, dann den 6-stelligen Code aus der E-Mail.
+1. Eine Einladung anfragen und den Link aus der E-Mail öffnen. Ist die Registrierung offen: Name und E-Mail eingeben, dann den 6-stelligen Code aus der E-Mail.
 2. Reise anlegen: Name, Ort, Zeitraum.
 3. Optional schon Paare oder Familien eintragen, zum Beispiel „Lena & Tom“.
 4. „Einladen“: WhatsApp öffnet sich mit fertigem Text und Link. Alternativ den Link kopieren oder per E-Mail senden.
 
-**Wer eingeladen wird**
+**Wer zu einer Reise eingeladen wird**
 
 1. Link antippen und sehen, wer zu welcher Reise einlädt.
 2. Den eigenen Namen auswählen oder neu eintragen und einem Paar oder einer Familie zuordnen.
@@ -61,7 +61,10 @@ Niemand braucht ein Passwort.
 
 **Regeln**
 
-- Der Einladungslink ist nicht zu erraten. Wer die Reise verwaltet, kann ihn sperren oder erneuern.
+- Der Betreiber stellt ein, ob die Registrierung offen, nur mit Einladung (Standard) oder geschlossen ist. Der Link einer Reise funktioniert immer.
+- Wer nur über den Link einer Reise dabei ist, legt keine eigenen Reisen an. Sonst wäre dieser Link ein Umweg um die Einladung.
+- Die Einladung zu einem Konto gilt 7 Tage und einmal. Anfragen werden 30 Tage nach der Entscheidung gelöscht.
+- Der Einladungslink einer Reise ist nicht zu erraten. Wer die Reise verwaltet, kann ihn sperren oder erneuern.
 - Alle sehen, wer beigetreten ist. Unbekannte lassen sich entfernen.
 - Kinder brauchen keinen Zugang, die Eltern tragen sie mit ein.
 - Code statt Anmeldelink, weil sich Links aus Mail- und Chat-Apps oft in einem anderen Browser öffnen.

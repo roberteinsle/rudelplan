@@ -20,6 +20,7 @@ class UserFactory extends Factory
             'name' => fake()->firstName(),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
+            'can_create_trips' => true,
             'remember_token' => Str::random(10),
         ];
     }
@@ -27,6 +28,6 @@ class UserFactory extends Factory
     /** Joined through an invite link without an e-mail address */
     public function guest(): static
     {
-        return $this->state(['email' => null, 'email_verified_at' => null]);
+        return $this->state(['email' => null, 'email_verified_at' => null, 'can_create_trips' => false]);
     }
 }

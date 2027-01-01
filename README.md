@@ -24,13 +24,14 @@ Rudelplan bringt die Planung einer gemeinsamen Reise an einen Ort: Wer kocht wan
 
 ## Installation & Schnellstart
 
-Rudelplan läuft als Docker-Image (`ghcr.io/roberteinsle/rudelplan`) mit einer PostgreSQL-Datenbank. Gebraucht werden ein kleiner Server mit Docker, zum Beispiel mit Coolify, eine Domain und ein SMTP-Zugang für die Anmelde-Codes.
+Rudelplan läuft als Docker-Image (`ghcr.io/roberteinsle/rudelplan`) mit einer PostgreSQL-Datenbank. Gebraucht werden ein kleiner Server mit Docker, zum Beispiel mit Coolify, eine Domain und ein SMTP-Zugang für Anmelde-Codes und Einladungen.
 
 Die **[Anleitung im Wiki](https://github.com/roberteinsle/rudelplan/wiki/Installation)** führt durch die Schritte:
 
 1. **PostgreSQL** anlegen.
 2. **Rudelplan** mit der fertigen Compose-Datei anlegen und die Umgebungsvariablen eintragen ([Konfiguration](https://github.com/roberteinsle/rudelplan/wiki/Konfiguration)).
 3. Domain eintragen und starten. Die Tabellen legt Rudelplan beim Start selbst an.
+4. Unter `/verwaltung` festlegen, wer ein Konto bekommt: alle, nur Eingeladene (Standard) oder niemand Neues ([Einladungen](https://github.com/roberteinsle/rudelplan/wiki/Einladungen)).
 
 ## So funktioniert's
 
@@ -51,6 +52,7 @@ Die **[Anleitung im Wiki](https://github.com/roberteinsle/rudelplan/wiki/Install
 | [Ernährung](https://github.com/roberteinsle/rudelplan/wiki/Kochplan#ernährung) | Unverträglichkeiten und Gewohnheiten pro Person, sichtbar für die Gruppe | ✅ |
 | [Einkaufsliste](https://github.com/roberteinsle/rudelplan/wiki/Einkaufsliste) | Was wird gebraucht, wer besorgt es? | ✅ |
 | [Kosten](https://github.com/roberteinsle/rudelplan/wiki/Kosten) | Wer hat was bezahlt, wer schuldet wem wie viel? | ✅ |
+| [Einladungen](https://github.com/roberteinsle/rudelplan/wiki/Einladungen) | Für Betreiber: Registrierung offen, nur mit Einladung oder geschlossen, Anfragen über ein Formular | ✅ |
 | [Verwaltung](https://github.com/roberteinsle/rudelplan/wiki/Verwaltung) | Für Betreiber: Reisen und Konten, geschützt mit Passkey, Link per E-Mail oder Passwort und Authenticator-App | ✅ |
 | Mitbringliste | Wer bringt was mit? | geplant |
 | Anreise | Wer kommt wann, wer fährt mit wem, wo ist noch Platz im Auto? | geplant |

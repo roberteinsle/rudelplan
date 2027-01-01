@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\RegistrationMode;
 use App\Mail\LoginCodeMail;
 use App\Models\LoginCode;
 use App\Models\User;
@@ -10,6 +11,7 @@ use Illuminate\Support\Facades\Mail;
 beforeEach(function () {
     Mail::fake();
     $this->withoutDefer();
+    registration(RegistrationMode::Open);
 });
 
 function sentCode(string $email): string
@@ -27,6 +29,8 @@ test('new people sign up with name, e-mail address and code', function () {
     $user = User::sole();
     expect($user->name)->toBe('Erika')->and($user->email)->toBe('erika@example.com')->and($user->email_verified_at)->not->toBeNull();
     $this->assertAuthenticatedAs($user);
+    $this->get('/reisen/neu')->assertSee(__('auth.step', ['step' => 3, 'of' => 3]));
+    $this->get('/reisen/neu')->assertDontSee(__('auth.step', ['step' => 3, 'of' => 3]));
 });
 
 test('existing people sign in and keep their name', function (string $path) {

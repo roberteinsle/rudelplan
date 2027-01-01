@@ -12,7 +12,10 @@ class PublicSite
 {
     private const FEATURES = ['meals', 'shopping', 'costs'];
 
-    public function __construct(private readonly LegalPages $legal) {}
+    public function __construct(
+        private readonly LegalPages $legal,
+        private readonly Registration $registration,
+    ) {}
 
     /**
      * Legal notice and privacy policy: the generated page, or the operator's own address
@@ -36,7 +39,10 @@ class PublicSite
     /** @return list<array{question: string, answer: string}> */
     public function questions(): array
     {
-        return array_values((array) __('start.faq.items'));
+        $items = array_values((array) __('start.faq.items'));
+        $access = ['question' => __('start.faq.access.question'), 'answer' => __('start.faq.access.'.$this->registration->mode()->value)];
+
+        return [...array_slice($items, 0, 2), $access, ...array_slice($items, 2)];
     }
 
     public function indexable(): bool

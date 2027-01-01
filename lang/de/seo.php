@@ -12,7 +12,7 @@ return [
         'features' => 'Funktionen',
         'pages' => 'Öffentliche Seiten',
         'start' => 'Startseite',
-        'start_text' => 'Überblick, Reise anlegen und anmelden',
+        'start_text' => 'Überblick, Zugang und Anmeldung',
         'private' => 'Reisen und Einladungen sind privat und nur für die eigene Gruppe bestimmt.',
     ],
 ];
