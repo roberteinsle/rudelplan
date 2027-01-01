@@ -52,6 +52,19 @@ class InvitationController extends Controller
         return to_route('invitation.request')->with('invitation_requested', true);
     }
 
+    /** Only shows a button, for the same reason as show() */
+    public function confirmation(string $token): View|Response
+    {
+        $invitation = $this->invitations->findUnconfirmed($token);
+
+        return $invitation === null ? $this->invalid('confirm') : view('invitation.confirm', ['invitation' => $invitation, 'token' => $token]);
+    }
+
+    public function confirm(string $token): View|Response
+    {
+        return $this->invitations->confirm($token) ? view('invitation.confirmed') : $this->invalid('confirm');
+    }
+
     /** Only shows a button: mail scanners open links in advance and would use them up */
     public function show(Request $request, string $token): View|Response
     {
@@ -96,8 +109,8 @@ class InvitationController extends Controller
         };
     }
 
-    private function invalid(): Response
+    private function invalid(string $link = 'accept'): Response
     {
-        return response()->view('invitation.invalid', status: 404);
+        return response()->view('invitation.invalid', ['prefix' => $link === 'confirm' ? 'confirm_invalid' : 'invalid'], 404);
     }
 }

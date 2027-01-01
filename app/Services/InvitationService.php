@@ -4,11 +4,14 @@ namespace App\Services;
 
 use App\Enums\InvitationStatus;
 use App\Enums\RegistrationMode;
+use App\Mail\InvitationConfirmMail;
 use App\Mail\InvitationMail;
+use App\Mail\InvitationReceivedMail;
 use App\Mail\InvitationRequestedMail;
 use App\Models\Invitation;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Mail\Mailable;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
@@ -20,6 +23,7 @@ use Throwable;
  */
 class InvitationService
 {
+    /** The links to confirm an address and to accept an invitation. Requests that nobody confirms are deleted after that. */
     public const DAYS = 7;
 
     /** Requests are deleted this many days after the decision */
@@ -31,32 +35,64 @@ class InvitationService
     ) {}
 
     /**
+     * Stores the request and asks to confirm the address. The operator hears of it only after that.
+     *
      * @param  array{first_name: string, last_name: string, email: string, phone?: ?string, message: string}  $data
      */
     public function request(array $data): void
     {
         $this->prune();
 
-        // Asking twice neither adds a second entry nor overwrites the first one
-        if (Invitation::where('email', $data['email'])->where('status', InvitationStatus::Pending)->exists()) {
+        // Asking again while the operator still decides neither adds a second entry nor overwrites the first one
+        $pending = Invitation::where('email', $data['email'])->where('status', InvitationStatus::Pending)->first();
+
+        if ($pending !== null) {
+            $this->mailLater($pending->email, $this->receivedMail($pending));
+
             return;
         }
 
-        $invitation = Invitation::create($data);
+        $token = bin2hex(random_bytes(32));
 
-        defer(function () use ($invitation) {
-            $admin = LoginCodeService::normalizeEmail(config('app.admin_email'));
-
-            if ($admin === '') {
-                return;
-            }
-
-            try {
-                Mail::to($admin)->send(new InvitationRequestedMail($invitation->fullName()));
-            } catch (Throwable $exception) {
-                report($exception);
-            }
+        DB::transaction(function () use ($data, $token) {
+            Invitation::where('email', $data['email'])->where('status', InvitationStatus::Unconfirmed)->delete();
+            (new Invitation($data))->forceFill([
+                'status' => InvitationStatus::Unconfirmed,
+                'token_hash' => hash('sha256', $token),
+                'expires_at' => now()->addDays(self::DAYS),
+            ])->save();
         });
+
+        $this->mailLater($data['email'], new InvitationConfirmMail($this->url('invitation.confirm', $token)));
+    }
+
+    public function findUnconfirmed(string $token): ?Invitation
+    {
+        return $this->valid($token, InvitationStatus::Unconfirmed)->first();
+    }
+
+    /** Uses up the link. From now on the operator sees the request. */
+    public function confirm(string $token): bool
+    {
+        $invitation = $this->findUnconfirmed($token);
+
+        // One statement, so that a double click does not send the mails twice
+        $confirmed = $this->valid($token, InvitationStatus::Unconfirmed)
+            ->update(['status' => InvitationStatus::Pending, 'token_hash' => null, 'expires_at' => null]);
+
+        if ($invitation === null || $confirmed !== 1) {
+            return false;
+        }
+
+        $admin = LoginCodeService::normalizeEmail(config('app.admin_email'));
+
+        if ($admin !== '') {
+            $this->mailLater($admin, new InvitationRequestedMail($invitation->fullName()));
+        }
+
+        $this->mailLater($invitation->email, $this->receivedMail($invitation));
+
+        return true;
     }
 
     /**
@@ -81,7 +117,7 @@ class InvitationService
     {
         DB::transaction(function () use ($invitation) {
             $current = Invitation::whereKey($invitation->id)->lockForUpdate()->firstOrFail();
-            abort_if($current->status === InvitationStatus::Accepted, 409);
+            abort_if(in_array($current->status, [InvitationStatus::Accepted, InvitationStatus::Unconfirmed], true), 409);
 
             $token = bin2hex(random_bytes(32));
             $invitation->forceFill([
@@ -91,9 +127,7 @@ class InvitationService
                 'decided_at' => now(),
             ])->save();
 
-            // The host always comes from APP_URL, never from the request
-            $url = rtrim((string) config('app.url'), '/').route('invitation.show', ['token' => $token], false);
-            Mail::to($invitation->email)->send(new InvitationMail($invitation->first_name, $url));
+            Mail::to($invitation->email)->send(new InvitationMail($invitation->first_name, $this->url('invitation.show', $token)));
         });
     }
 
@@ -147,14 +181,39 @@ class InvitationService
 
     public function prune(): int
     {
-        return Invitation::where('decided_at', '<', now()->subDays(self::KEEP_DAYS))->delete();
+        return Invitation::where('decided_at', '<', now()->subDays(self::KEEP_DAYS))
+            ->orWhere(fn (Builder $query) => $query->where('status', InvitationStatus::Unconfirmed)->where('expires_at', '<', now()))
+            ->delete();
+    }
+
+    /** After the response, so that the answer is the same for every address. Each mail fails on its own. */
+    private function mailLater(string $email, Mailable $mail): void
+    {
+        defer(function () use ($email, $mail) {
+            try {
+                Mail::to($email)->send($mail);
+            } catch (Throwable $exception) {
+                report($exception);
+            }
+        });
+    }
+
+    private function receivedMail(Invitation $invitation): InvitationReceivedMail
+    {
+        return new InvitationReceivedMail($invitation->first_name, $this->registration->operatorFullName());
+    }
+
+    /** The host always comes from APP_URL, never from the request */
+    private function url(string $route, string $token): string
+    {
+        return rtrim((string) config('app.url'), '/').route($route, ['token' => $token], false);
     }
 
     /** @return Builder<Invitation> */
-    private function valid(string $token): Builder
+    private function valid(string $token, InvitationStatus $status = InvitationStatus::Invited): Builder
     {
         return Invitation::where('token_hash', hash('sha256', $token))
-            ->where('status', InvitationStatus::Invited)
+            ->where('status', $status)
             ->where('expires_at', '>', now())
             ->when($this->registration->mode() === RegistrationMode::Closed, fn (Builder $query) => $query->whereRaw('false'));
     }

@@ -30,6 +30,12 @@ class Registration
         return $this->text('operator');
     }
 
+    /** For the mail after a request: who decides about it */
+    public function operatorFullName(): ?string
+    {
+        return $this->text('operator_full_name') ?? $this->operator();
+    }
+
     /** The operator's own guide to setting up a server, linked on the start page next to the manual of the app */
     public function guideUrl(): ?string
     {
@@ -38,9 +44,9 @@ class Registration
         return $url !== null && preg_match('~^https://[^\s]+$~i', $url) === 1 ? $url : null;
     }
 
-    public function save(RegistrationMode $mode, ?string $operator, ?string $guideUrl = null): void
+    public function save(RegistrationMode $mode, ?string $operator, ?string $guideUrl = null, ?string $operatorFullName = null): void
     {
-        Setting::updateOrCreate(['key' => self::SETTING], ['value' => ['mode' => $mode->value, 'operator' => $operator, 'guide_url' => $guideUrl]]);
+        Setting::updateOrCreate(['key' => self::SETTING], ['value' => ['mode' => $mode->value, 'operator' => $operator, 'guide_url' => $guideUrl, 'operator_full_name' => $operatorFullName]]);
     }
 
     /** People who only joined through the link of a trip take part there, but need an invitation for trips of their own */

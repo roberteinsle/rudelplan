@@ -12,15 +12,17 @@ In der [Verwaltung](Verwaltung.md) unter **Einladungen → Registrierung einstel
 | Nur mit Einladung | Die Startseite führt zu einem Formular für Anfragen. Du entscheidest über jede. |
 | Geschlossen | Es entstehen keine neuen Konten, auch nicht über schon verschickte Einladungen. |
 
-Bestehende Konten bleiben bei jeder Einstellung erhalten. Trage dort auch deinen Vornamen ein, dann fragt das Formular „Woher kennst du …?“. Ohne Namen heißt es „Woher kennen wir uns?“.
+Bestehende Konten bleiben bei jeder Einstellung erhalten. Trage dort auch deinen Vornamen und deinen vollen Namen ein. Mit dem Vornamen fragt das Formular „Woher kennst du …?“. Ohne Namen heißt es „Woher kennen wir uns?“.
 
 Hast du eine eigene Anleitung für Server und Coolify, trage ihre Adresse ebenfalls dort ein. Die Startseite verlinkt sie dann unter **Selbst hosten** als **Server einrichten**, neben der Anleitung für Rudelplan.
 
 ## Anfragen bearbeiten
 
 1. Jemand füllt auf der Startseite **Einladung anfragen** aus: Vorname, Nachname, E-Mail-Adresse, freiwillig die Telefonnummer und woher ihr euch kennt.
-2. Du bekommst eine E-Mail an `ADMIN_EMAIL`. Darin steht nur der Name, alles andere steht in der Verwaltung.
-3. Unter **Einladungen** wählst du **Einladung senden** oder **Ablehnen**. Wer abgelehnt wird, bekommt keine Nachricht.
+2. Die Person bestätigt ihre Adresse über einen Link per E-Mail. Bis dahin siehst du nichts von der Anfrage. Nach 7 Tagen ohne Bestätigung löscht Rudelplan sie.
+3. Jetzt bekommst du eine E-Mail an `ADMIN_EMAIL`. Darin steht nur der Name, alles andere steht in der Verwaltung.
+4. Gleichzeitig bekommt die Person eine zweite E-Mail: Die Anfrage ist da, und der Einladungslink kommt, sobald du zugestimmt hast. Darin steht dein voller Name aus **Registrierung einstellen**.
+5. Unter **Einladungen** wählst du **Einladung senden** oder **Ablehnen**. Wer abgelehnt wird, bekommt keine Nachricht.
 
 Der Link geht an die angegebene Adresse und gilt einmal und 7 Tage lang. Ist er abgelaufen, hilft **Erneut senden**. Damit gilt der alte Link nicht mehr. 30 Tage nach deiner Entscheidung löscht Rudelplan den Eintrag mit allen Angaben. Das Konto bleibt.
 

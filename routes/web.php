@@ -48,6 +48,8 @@ Route::controller(InvitationController::class)->name('invitation.')->group(funct
     Route::get('/einladung-anfragen', 'create')->middleware('throttle:app')->name('request');
     Route::post('/einladung-anfragen', 'store')->middleware('throttle:invitation-request');
     Route::where(['token' => '[0-9a-f]{64}'])->group(function () {
+        Route::get('/einladung-anfragen/{token}', 'confirmation')->middleware('throttle:invite')->name('confirm');
+        Route::post('/einladung-anfragen/{token}', 'confirm')->middleware('throttle:login-redeem');
         Route::get('/zugang/{token}', 'show')->middleware('throttle:invite')->name('show');
         Route::post('/zugang/{token}', 'redeem')->middleware('throttle:login-redeem');
     });

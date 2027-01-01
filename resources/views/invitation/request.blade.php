@@ -22,7 +22,7 @@
                 <input id="homepage" name="homepage" type="text" tabindex="-1" autocomplete="off">
             </div>
             <x-submit :busy="__('app.sending')">{{ __('invitation.send') }}</x-submit>
-            <p class="text-sm text-muted">{{ __('invitation.privacy', ['days' => \App\Services\InvitationService::KEEP_DAYS]) }}</p>
+            <p class="text-sm text-muted">{{ __('invitation.privacy', ['days' => \App\Services\InvitationService::KEEP_DAYS, 'confirm' => \App\Services\InvitationService::DAYS]) }}</p>
         </form>
         @guest
             <p class="px-1 text-sm">{{ __('auth.have_account') }} <a class="inline-flex min-h-11 items-center font-semibold text-petrol underline" href="{{ route('login') }}">{{ __('start.login') }}</a></p>
