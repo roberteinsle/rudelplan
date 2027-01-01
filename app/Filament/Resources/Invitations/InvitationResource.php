@@ -10,6 +10,7 @@ use App\Services\InvitationService;
 use App\Services\Registration;
 use BackedEnum;
 use Filament\Actions\Action;
+use Filament\Actions\DeleteAction;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Support\Icons\Heroicon;
@@ -105,6 +106,15 @@ class InvitationResource extends Resource
                     ->action(function (Invitation $record): void {
                         app(InvitationService::class)->reject($record);
                         Notification::make()->success()->title(__('admin.invitations.rejected'))->send();
+                    }),
+                DeleteAction::make()
+                    ->modalHeading(fn (Invitation $record): string => __('admin.invitations.delete_title', ['name' => $record->fullName()]))
+                    ->modalDescription(fn (Invitation $record): string => __($record->status === InvitationStatus::Accepted ? 'admin.invitations.delete_accepted' : 'admin.invitations.delete_text', ['email' => $record->email]))
+                    ->modalSubmitActionLabel(__('admin.invitations.delete'))
+                    ->using(function (Invitation $record): bool {
+                        app(InvitationService::class)->delete($record);
+
+                        return true;
                     }),
             ]);
     }

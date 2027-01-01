@@ -22,4 +22,9 @@ class InvitationPolicy
     {
         return $user instanceof Admin;
     }
+
+    public function delete(mixed $user, Invitation $invitation): bool
+    {
+        return $user instanceof Admin;
+    }
 }

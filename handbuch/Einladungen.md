@@ -26,6 +26,8 @@ Hast du eine eigene Anleitung für Server und Coolify, trage ihre Adresse ebenfa
 
 Der Link geht an die angegebene Adresse und gilt einmal und 7 Tage lang. Ist er abgelaufen, hilft **Erneut senden**. Damit gilt der alte Link nicht mehr. 30 Tage nach deiner Entscheidung löscht Rudelplan den Eintrag mit allen Angaben. Das Konto bleibt.
 
+Mit **Löschen** entfernst du einen Eintrag sofort, zum Beispiel nach einem Test. Ein schon gesendeter Link gilt dann nicht mehr, und mit derselben Adresse lässt sich sofort wieder eine Einladung anfragen. Ein bestehendes Konto bleibt. Unbestätigte Anfragen musst du nicht löschen: Sie sperren die Adresse nicht, eine neue Anfrage ersetzt sie.
+
 Mit **Jemanden einladen** schickst du einen Link auch ohne Anfrage, zum Beispiel an dich selbst nach der Installation.
 
 ## Einladung annehmen

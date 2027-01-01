@@ -15,6 +15,7 @@ use Illuminate\Mail\Mailable;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\RateLimiter;
 use Throwable;
 
 /**
@@ -141,6 +142,20 @@ class InvitationService
             'decided_at' => now(),
         ]);
         $invitation->refresh();
+    }
+
+    /** Frees the address for a new request at once. A link that was already sent stops working, an account stays. */
+    public function delete(Invitation $invitation): void
+    {
+        $invitation->delete();
+        // The throttle middleware stores the limit per address under this key
+        RateLimiter::clear(md5('invitation-request'.self::limitKey($invitation->email)));
+    }
+
+    /** The limit for requests per address, see AppServiceProvider */
+    public static function limitKey(string $email): string
+    {
+        return 'email:'.hash('sha256', $email);
     }
 
     public function find(string $token): ?Invitation
