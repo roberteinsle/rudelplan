@@ -102,7 +102,7 @@ return [
         'access' => [
             'question' => 'Wie komme ich an einen Zugang?',
             'open' => 'Wähle „Reise anlegen“ und bestätige deine E-Mail-Adresse mit einem Code. Oder du betreibst Rudelplan selbst.',
-            'invite' => 'Frag über das Formular eine Einladung an. Passt alles, bekommst du einen Link per E-Mail, der einmal und 7 Tage lang gilt. Oder du betreibst Rudelplan selbst. Wer nur bei einer Reise mitmacht, braucht das nicht: Dafür reicht der Link aus der Gruppe.',
+            'invite' => 'Frag über das Formular eine Einladung an und bestätige deine E-Mail-Adresse. Passt alles, bekommst du einen Link per E-Mail, der einmal und 7 Tage lang gilt. Oder du betreibst Rudelplan selbst. Wer nur bei einer Reise mitmacht, braucht das nicht: Dafür reicht der Link aus der Gruppe.',
             'closed' => 'Auf dieser Seite gibt es zurzeit keine neuen Zugänge, du kannst Rudelplan aber selbst betreiben. Wer nur bei einer Reise mitmacht, öffnet den Link aus der Gruppe.',
         ],
         'items' => [

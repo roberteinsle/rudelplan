@@ -7,6 +7,8 @@ use Filament\Support\Contracts\HasLabel;
 
 enum InvitationStatus: string implements HasColor, HasLabel
 {
+    /** The address is not confirmed yet, so the operator does not see the request */
+    case Unconfirmed = 'unconfirmed';
     case Pending = 'pending';
     case Invited = 'invited';
     case Accepted = 'accepted';
@@ -23,7 +25,7 @@ enum InvitationStatus: string implements HasColor, HasLabel
             self::Pending => 'warning',
             self::Invited => 'info',
             self::Accepted => 'success',
-            self::Rejected => 'gray',
+            self::Rejected, self::Unconfirmed => 'gray',
         };
     }
 }

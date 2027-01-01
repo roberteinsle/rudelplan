@@ -15,6 +15,7 @@ use Filament\Resources\Resource;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
 use Throwable;
 
@@ -37,6 +38,16 @@ class InvitationResource extends Resource
     public static function getPluralModelLabel(): string
     {
         return __('admin.invitations.many');
+    }
+
+    /**
+     * Requests whose address is not confirmed stay out of sight
+     *
+     * @return Builder<Invitation>
+     */
+    public static function getEloquentQuery(): Builder
+    {
+        return Invitation::query()->where('status', '!=', InvitationStatus::Unconfirmed);
     }
 
     /** Requests that wait for a decision */

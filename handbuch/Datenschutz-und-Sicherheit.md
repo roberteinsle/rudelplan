@@ -32,7 +32,7 @@ In der [Verwaltung](Verwaltung.md) stehen Anfragen, Reisen und Konten, aber wede
 
 - **Reise löschen:** entfernt alles, was zu ihr gehört. Das kann, wer sie verwaltet.
 - **Reise verlassen oder Konto löschen:** entfernt die Person. Hat sie etwas bezahlt oder eine Zahlung eingetragen, bleibt ihr Name in den Kosten der Gruppe stehen, damit die Abrechnung stimmt.
-- **Anfragen für Einladungen** löscht Rudelplan 30 Tage nach der Entscheidung.
+- **Anfragen für Einladungen** löscht Rudelplan 30 Tage nach der Entscheidung, ohne Bestätigung der E-Mail-Adresse schon nach 7 Tagen.
 - Konten ohne E-Mail-Adresse löscht Rudelplan selbst, sobald sie zu keiner Reise mehr gehören.
 
 Wer Rudelplan für andere betreibt, ist selbst für den Datenschutz verantwortlich, zum Beispiel für die Datenschutzerklärung. Rudelplan erzeugt sie aus deinen Angaben, siehe [Impressum und Datenschutz](Impressum-und-Datenschutz.md).

@@ -94,6 +94,7 @@ class LegalPages
             'codeMinutes' => LoginCodeService::MINUTES,
             'byInvitation' => $this->registration->mode() === RegistrationMode::Invite,
             'keepDays' => InvitationService::KEEP_DAYS,
+            'confirmDays' => InvitationService::DAYS,
             'sessionMinutes' => (int) config('session.lifetime'),
         ])->render();
 

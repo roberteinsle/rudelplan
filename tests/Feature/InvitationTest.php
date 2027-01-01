@@ -4,7 +4,9 @@ use App\Enums\InvitationStatus;
 use App\Enums\LegalKind;
 use App\Enums\RegistrationMode;
 use App\Filament\Resources\Invitations\Pages\ManageInvitations;
+use App\Mail\InvitationConfirmMail;
 use App\Mail\InvitationMail;
+use App\Mail\InvitationReceivedMail;
 use App\Mail\InvitationRequestedMail;
 use App\Mail\LoginCodeMail;
 use App\Models\Admin;
@@ -35,6 +37,12 @@ function requestData(array $data = []): array
     return ['first_name' => 'Max', 'last_name' => 'Mustermann', 'email' => 'max@example.com', 'phone' => '+49 (0)171 123-45', 'message' => 'Aus dem Sportverein', ...$data];
 }
 
+/** The path of the link that confirms the address of a request */
+function confirmPath(string $email = 'max@example.com'): string
+{
+    return parse_url(Mail::sent(InvitationConfirmMail::class, fn ($mail) => $mail->hasTo($email))->last()->url, PHP_URL_PATH);
+}
+
 /** Invites someone and returns the path from the mail */
 function invitationPath(string $email = 'max@example.com', string $name = 'Max'): string
 {
@@ -45,7 +53,7 @@ function invitationPath(string $email = 'max@example.com', string $name = 'Max')
 
 function adminPage(): mixed
 {
-    test()->actingAs(Admin::factory()->create(), 'admin');
+    test()->actingAs(Admin::first() ?? Admin::factory()->create(), 'admin');
     Filament::setCurrentPanel('admin');
 
     return Livewire::test(ManageInvitations::class);
@@ -78,23 +86,42 @@ test('existing accounts still sign in and create trips', function () {
     $this->get('/reisen/neu')->assertOk();
 });
 
-test('a request is stored and reported to the operator', function () {
-    registration(RegistrationMode::Invite, 'Erika');
+test('a request reaches the operator once the address is confirmed', function () {
+    app(Registration::class)->save(RegistrationMode::Invite, 'Erika', null, 'Erika Mustermann');
 
     $this->get('/einladung-anfragen')->assertOk()->assertSee('Woher kennst du Erika?');
     $this->followingRedirects()->post('/einladung-anfragen', requestData(['email' => ' Max@Example.com ']))->assertOk()->assertSee(__('invitation.sent_title'));
 
     $invitation = Invitation::sole();
-    expect($invitation->email)->toBe('max@example.com')->and($invitation->status)->toBe(InvitationStatus::Pending)
+    expect($invitation->email)->toBe('max@example.com')->and($invitation->status)->toBe(InvitationStatus::Unconfirmed)
         ->and($invitation->phone)->toBe('+49 (0)171 123-45')
         ->and(json_encode(DB::table('invitations')->first()))->not->toContain('Sportverein')->not->toContain('171');
 
+    // Only the person hears of it, without the name that anyone could have entered
+    Mail::assertSentCount(1);
+    Mail::assertSent(InvitationConfirmMail::class, fn (InvitationConfirmMail $mail) => $mail->hasTo('max@example.com') && $mail->assertDontSeeInHtml('Mustermann') instanceof InvitationConfirmMail);
+    $path = confirmPath();
+    expect($path)->toMatch('~^/einladung-anfragen/[0-9a-f]{64}$~')->and($invitation->token_hash)->toBe(hash('sha256', basename($path)));
+
+    // Mail scanners open links, that must not confirm anything
+    $this->get($path)->assertOk()->assertSee('max@example.com');
+    Mail::assertSentCount(1);
+
+    $this->post($path)->assertOk()->assertSee(__('invitation.confirmed_title'));
+    expect($invitation->refresh()->status)->toBe(InvitationStatus::Pending)->and($invitation->token_hash)->toBeNull();
+    $this->post($path)->assertNotFound()->assertSee(__('invitation.confirm_invalid_title'));
+
+    Mail::assertSent(InvitationReceivedMail::class, function (InvitationReceivedMail $mail) {
+        $mail->assertSeeInHtml('sobald Erika Mustermann die Einladung bestätigt hat')->assertSeeInText('Hallo Max');
+
+        return $mail->hasTo('max@example.com');
+    });
     Mail::assertSent(InvitationRequestedMail::class, function (InvitationRequestedMail $mail) {
         $mail->assertSeeInHtml('Max Mustermann')->assertSeeInText('/verwaltung/einladungen')->assertDontSeeInHtml('Sportverein');
 
         return $mail->hasTo('admin@example.com');
     });
-    Mail::assertSentCount(1);
+    Mail::assertSentCount(3);
     expect(User::count())->toBe(0);
 });
 
@@ -114,12 +141,59 @@ test('the phone number is voluntary, everything else is checked', function () {
 test('asking twice, known addresses and spam get the same answer', function () {
     User::factory()->create(['email' => 'erika@example.com']);
 
-    foreach ([[], ['first_name' => 'Moritz'], ['email' => 'erika@example.com'], ['email' => 'spam@example.com', 'homepage' => 'https://spam.example']] as $data) {
+    $this->post('/einladung-anfragen', requestData());
+    $this->post(confirmPath());
+
+    foreach ([['first_name' => 'Moritz'], ['email' => 'erika@example.com'], ['email' => 'spam@example.com', 'homepage' => 'https://spam.example']] as $data) {
         $this->post('/einladung-anfragen', requestData($data))->assertRedirect('/einladung-anfragen')->assertSessionHas('invitation_requested', true);
     }
 
     expect(Invitation::orderBy('id')->pluck('first_name', 'email')->all())->toBe(['max@example.com' => 'Max', 'erika@example.com' => 'Max']);
-    Mail::assertSentCount(2);
+    Mail::assertSentCount(5);
+    Mail::assertSent(InvitationRequestedMail::class, 1);
+    // Whoever asks again while waiting learns that the request is there
+    Mail::assertSent(InvitationReceivedMail::class, 2);
+});
+
+test('asking again before confirming replaces the request and its link', function () {
+    $this->post('/einladung-anfragen', requestData());
+    $old = confirmPath();
+    $this->post('/einladung-anfragen', requestData(['first_name' => 'Maxi']));
+
+    expect(Invitation::sole()->first_name)->toBe('Maxi');
+    $this->post($old)->assertNotFound();
+    $this->post(confirmPath())->assertOk();
+});
+
+test('a request cannot be confirmed late, while registration is closed or with the wrong kind of link', function () {
+    $this->post('/einladung-anfragen', requestData());
+    $path = confirmPath();
+    $this->get('/zugang/'.basename($path))->assertNotFound();
+    $this->post('/zugang/'.basename($path), ['name' => 'Max'])->assertNotFound();
+
+    registration(RegistrationMode::Closed);
+    $this->post($path)->assertNotFound();
+    registration(RegistrationMode::Invite);
+
+    $this->travel(8)->days();
+    $this->post($path)->assertNotFound();
+    Mail::assertNotSent(InvitationRequestedMail::class);
+    $this->assertGuest();
+
+    app(InvitationService::class)->prune();
+    expect(Invitation::count())->toBe(0);
+});
+
+test('the operator does not see requests without a confirmed address', function () {
+    $this->post('/einladung-anfragen', requestData());
+    adminPage()->assertDontSee('Mustermann');
+
+    $this->post(confirmPath());
+    adminPage()->assertSee('Mustermann');
+});
+
+test('without the name of the operator the second mail stays neutral', function () {
+    (new InvitationReceivedMail('Max', null))->assertSeeInText(__('invitation.received_mail.text_neutral'));
 });
 
 test('requests are limited', function () {
@@ -137,6 +211,7 @@ test('SQL in the form and in the link does no harm', function (string $payload) 
 
     $this->get('/zugang/'.rawurlencode($payload))->assertNotFound()->assertDontSee('SQLSTATE');
     $this->post('/zugang/'.rawurlencode($payload), ['name' => 'Max'])->assertNotFound();
+    $this->post('/einladung-anfragen/'.rawurlencode($payload))->assertNotFound();
     $this->assertGuest();
 })->with('sql injections');
 
@@ -286,8 +361,9 @@ test('the operator invites someone directly and sets who may register', function
     Mail::assertSent(InvitationMail::class, fn (InvitationMail $mail) => $mail->hasTo('kim@example.com'));
 
     $page->callAction('registration', ['mode' => 'invite', 'guide_url' => 'javascript:alert(1)'])->assertHasFormErrors(['guide_url'])->call('unmountAction');
-    $page->callAction('registration', ['mode' => 'closed', 'operator' => 'Erika', 'guide_url' => 'https://example.com/server'])->assertHasNoFormErrors()->assertActionHidden('invite');
-    expect(app(Registration::class)->mode())->toBe(RegistrationMode::Closed)->and(app(Registration::class)->operator())->toBe('Erika');
+    $page->callAction('registration', ['mode' => 'closed', 'operator' => 'Erika', 'operator_full_name' => 'Erika Mustermann', 'guide_url' => 'https://example.com/server'])->assertHasNoFormErrors()->assertActionHidden('invite');
+    expect(app(Registration::class)->mode())->toBe(RegistrationMode::Closed)->and(app(Registration::class)->operator())->toBe('Erika')
+        ->and(app(Registration::class)->operatorFullName())->toBe('Erika Mustermann');
     auth('admin')->logout();
     $this->get('/')->assertSee('href="https://example.com/server"', false);
 });
@@ -338,7 +414,7 @@ test('requests disappear 30 days after the decision, open ones stay', function (
 
 test('the privacy policy covers requests only where there are any', function () {
     $pages = app(LegalPages::class);
-    expect($pages->generate(LegalKind::Privacy)->body)->toContain('Einladung anfragen')->toContain('30 Tage nach unserer Entscheidung');
+    expect($pages->generate(LegalKind::Privacy)->body)->toContain('Einladung anfragen')->toContain('30 Tage nach unserer Entscheidung')->toContain('nach 7 Tagen');
 
     registration(RegistrationMode::Closed);
     expect($pages->outdated(LegalKind::Privacy))->toBeTrue()
