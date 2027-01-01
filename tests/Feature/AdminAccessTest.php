@@ -18,7 +18,7 @@ beforeEach(function () {
     Filament::setCurrentPanel('admin');
 });
 
-dataset('admin pages', ['/verwaltung', '/verwaltung/reisen', '/verwaltung/konten', '/verwaltung/anmeldung']);
+dataset('admin pages', ['/verwaltung', '/verwaltung/einladungen', '/verwaltung/reisen', '/verwaltung/konten', '/verwaltung/anmeldung']);
 
 test('guests are sent to the sign-in of the admin area', function (string $path) {
     $this->get($path)->assertRedirect('/verwaltung/anmelden');

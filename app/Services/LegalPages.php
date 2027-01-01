@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Enums\LegalKind;
+use App\Enums\RegistrationMode;
 use App\Models\LegalPage;
 use App\Models\Setting;
 use App\Support\LegalDetails;
@@ -19,6 +20,8 @@ use Illuminate\Support\Str;
 class LegalPages
 {
     private const SETTING = 'legal';
+
+    public function __construct(private readonly Registration $registration) {}
 
     /** @return array<string, mixed> */
     public function details(): array
@@ -89,6 +92,8 @@ class LegalPages
             'd' => new LegalDetails($this->details()),
             'date' => $date,
             'codeMinutes' => LoginCodeService::MINUTES,
+            'byInvitation' => $this->registration->mode() === RegistrationMode::Invite,
+            'keepDays' => InvitationService::KEEP_DAYS,
             'sessionMinutes' => (int) config('session.lifetime'),
         ])->render();
 

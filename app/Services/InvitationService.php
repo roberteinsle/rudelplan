@@ -1,0 +1,161 @@
+<?php
+
+namespace App\Services;
+
+use App\Enums\InvitationStatus;
+use App\Enums\RegistrationMode;
+use App\Mail\InvitationMail;
+use App\Mail\InvitationRequestedMail;
+use App\Models\Invitation;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use Throwable;
+
+/**
+ * People ask for an account, the operator invites or rejects them. The link goes to the given address,
+ * works once and for a few days. Not to be confused with InviteService, which handles the links of trips.
+ */
+class InvitationService
+{
+    public const DAYS = 7;
+
+    /** Requests are deleted this many days after the decision */
+    public const KEEP_DAYS = 30;
+
+    public function __construct(
+        private readonly Registration $registration,
+        private readonly AccountService $accounts,
+    ) {}
+
+    /**
+     * @param  array{first_name: string, last_name: string, email: string, phone?: ?string, message: string}  $data
+     */
+    public function request(array $data): void
+    {
+        $this->prune();
+
+        // Asking twice neither adds a second entry nor overwrites the first one
+        if (Invitation::where('email', $data['email'])->where('status', InvitationStatus::Pending)->exists()) {
+            return;
+        }
+
+        $invitation = Invitation::create($data);
+
+        defer(function () use ($invitation) {
+            $admin = LoginCodeService::normalizeEmail(config('app.admin_email'));
+
+            if ($admin === '') {
+                return;
+            }
+
+            try {
+                Mail::to($admin)->send(new InvitationRequestedMail($invitation->fullName()));
+            } catch (Throwable $exception) {
+                report($exception);
+            }
+        });
+    }
+
+    /**
+     * The operator invites someone who did not ask for it.
+     *
+     * @param  array{first_name: string, last_name?: ?string, email: string}  $data
+     */
+    public function invite(array $data): Invitation
+    {
+        return DB::transaction(function () use ($data) {
+            $invitation = Invitation::create($data);
+            $this->send($invitation);
+
+            return $invitation;
+        });
+    }
+
+    /**
+     * Sends a new link, an older one stops working. If the mail cannot be sent, nothing changes and the error is passed on.
+     */
+    public function send(Invitation $invitation): void
+    {
+        DB::transaction(function () use ($invitation) {
+            $current = Invitation::whereKey($invitation->id)->lockForUpdate()->firstOrFail();
+            abort_if($current->status === InvitationStatus::Accepted, 409);
+
+            $token = bin2hex(random_bytes(32));
+            $invitation->forceFill([
+                'status' => InvitationStatus::Invited,
+                'token_hash' => hash('sha256', $token),
+                'expires_at' => now()->addDays(self::DAYS),
+                'decided_at' => now(),
+            ])->save();
+
+            // The host always comes from APP_URL, never from the request
+            $url = rtrim((string) config('app.url'), '/').route('invitation.show', ['token' => $token], false);
+            Mail::to($invitation->email)->send(new InvitationMail($invitation->first_name, $url));
+        });
+    }
+
+    /** Also takes back an invitation that was already sent */
+    public function reject(Invitation $invitation): void
+    {
+        Invitation::whereKey($invitation->id)->whereIn('status', [InvitationStatus::Pending, InvitationStatus::Invited])->update([
+            'status' => InvitationStatus::Rejected,
+            'token_hash' => null,
+            'expires_at' => null,
+            'decided_at' => now(),
+        ]);
+        $invitation->refresh();
+    }
+
+    public function find(string $token): ?Invitation
+    {
+        return $this->valid($token)->first();
+    }
+
+    /**
+     * Uses up the link. Whoever is signed in gets the right to create trips, everyone else a new account.
+     * An account that already exists is not signed in: this link lives much longer than a sign-in code.
+     *
+     * @return ?array{user: User, signIn: bool} null if the link is wrong, used or expired
+     */
+    public function redeem(string $token, ?User $current, string $name): ?array
+    {
+        return DB::transaction(function () use ($token, $current, $name) {
+            $invitation = $this->find($token);
+
+            // One statement, so that a double click cannot redeem the link twice
+            $redeemed = $this->valid($token)->update(['status' => InvitationStatus::Accepted, 'token_hash' => null, 'expires_at' => null]);
+
+            if ($invitation === null || $redeemed !== 1) {
+                return null;
+            }
+
+            $user = $current ?? $this->accounts->createInvited($invitation->email, $name);
+            $user->forceFill(['can_create_trips' => true])->save();
+
+            return ['user' => $user, 'signIn' => $current === null && $user->wasRecentlyCreated];
+        });
+    }
+
+    /** There is no scheduler, so the health check of the container calls this */
+    public function pruneDaily(): void
+    {
+        rescue(fn () => Cache::add('invitations-pruned', true, now()->addDay()) && $this->prune());
+    }
+
+    public function prune(): int
+    {
+        return Invitation::where('decided_at', '<', now()->subDays(self::KEEP_DAYS))->delete();
+    }
+
+    /** @return Builder<Invitation> */
+    private function valid(string $token): Builder
+    {
+        return Invitation::where('token_hash', hash('sha256', $token))
+            ->where('status', InvitationStatus::Invited)
+            ->where('expires_at', '>', now())
+            ->when($this->registration->mode() === RegistrationMode::Closed, fn (Builder $query) => $query->whereRaw('false'));
+    }
+}

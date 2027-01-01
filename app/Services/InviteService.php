@@ -13,6 +13,7 @@ class InviteService
     public function __construct(
         private readonly ActivityLog $log,
         private readonly MemberService $members,
+        private readonly Registration $registration,
     ) {}
 
     public function find(string $token): ?Trip
@@ -77,7 +78,12 @@ class InviteService
                 }
             }
 
-            $user ??= User::create(['name' => $member->name]);
+            if ($user === null) {
+                $user = User::create(['name' => $member->name]);
+                // Keeps this right when the operator closes an open registration later
+                $user->forceFill(['can_create_trips' => $this->registration->isOpen()])->save();
+            }
+
             $member->forceFill(['user_id' => $user->id, 'joined_at' => now()])->save();
             $trip->unsetRelation('activeMembers');
 

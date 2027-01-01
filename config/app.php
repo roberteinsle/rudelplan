@@ -72,6 +72,10 @@ return [
     'legal_notice_url' => env('LEGAL_NOTICE_URL'),
     'privacy_url' => env('PRIVACY_URL'),
 
+    // Source code and manual, linked on the start page for people who want to host the app themselves
+    'source_url' => 'https://github.com/roberteinsle/rudelplan',
+    'manual_url' => 'https://github.com/roberteinsle/rudelplan/wiki/Installation',
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

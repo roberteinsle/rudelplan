@@ -1,5 +1,7 @@
 <?php
 
+use App\Enums\RegistrationMode;
+
 test('the start page is shown in German', function () {
     $this->get('/')
         ->assertOk()
@@ -45,11 +47,21 @@ test('the app icons linked in the page exist', function () {
     expect(filesize(public_path('favicon.ico')))->toBeGreaterThan(0);
 });
 
-test('the start page leads to a new trip and to signing in', function () {
-    $this->get('/')->assertOk()
-        ->assertSee('href="'.route('register').'"', false)
-        ->assertSee('href="'.route('login').'"', false);
-});
+test('the start page offers self-hosting and the way to an account that the operator allows', function (RegistrationMode $mode, ?string $route) {
+    registration($mode, 'Zacharias');
+    $response = $this->get('/')->assertOk()
+        ->assertSee('href="'.route('login').'"', false)
+        ->assertSee('href="'.config('app.source_url').'"', false)
+        ->assertSee('href="'.config('app.manual_url').'"', false)
+        ->assertSee(__('start.faq.access.'.$mode->value))
+        ->assertDontSee('Zacharias');
+
+    foreach (['register', 'invitation.request'] as $name) {
+        $name === $route
+            ? $response->assertSee('href="'.route($name).'"', false)
+            : $response->assertDontSee('href="'.route($name).'"', false);
+    }
+})->with([[RegistrationMode::Open, 'register'], [RegistrationMode::Invite, 'invitation.request'], [RegistrationMode::Closed, null]]);
 
 test('signed in people skip the start page', function () {
     $this->actingAs(organizer(trip())->user)->get('/')->assertRedirect('/reisen');

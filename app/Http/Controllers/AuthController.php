@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\RegistrationMode;
+use App\Models\Trip;
 use App\Services\AccountService;
 use App\Services\LoginCodeService;
+use App\Services\Registration;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -15,15 +18,20 @@ class AuthController extends Controller
     public function __construct(
         private readonly LoginCodeService $codes,
         private readonly AccountService $accounts,
+        private readonly Registration $registration,
     ) {}
 
-    public function register(): View
+    public function register(): View|RedirectResponse
     {
-        return view('auth.register');
+        return $this->notOpen() ?? view('auth.register');
     }
 
     public function sendRegister(Request $request): RedirectResponse
     {
+        if ($redirect = $this->notOpen()) {
+            return $redirect;
+        }
+
         $data = $this->validateEmail($request, ['name' => ['required', 'string', 'max:60']]);
 
         return $this->send($request, $data['email'], $data['name']);
@@ -31,7 +39,7 @@ class AuthController extends Controller
 
     public function login(): View
     {
-        return view('auth.login');
+        return view('auth.login', ['entry' => $this->registration->entry()]);
     }
 
     public function sendLogin(Request $request): RedirectResponse
@@ -80,7 +88,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         // Only addresses of this app end up in "intended", it is never read from the request
-        return redirect()->intended(route($user->members()->exists() ? 'trips.index' : 'trips.create'));
+        return redirect()->intended(route($user->members()->exists() || $user->cannot('create', Trip::class) ? 'trips.index' : 'trips.create'))->with('registered', $user->wasRecentlyCreated);
     }
 
     public function logout(Request $request): RedirectResponse
@@ -99,6 +107,16 @@ class AuthController extends Controller
         $request->validate(['code' => ['required', 'string', 'max:20']]);
 
         return preg_replace('/[\s\-]/', '', $request->string('code')->value()) ?? '';
+    }
+
+    /** Where to go instead of registering, null while everyone may register */
+    private function notOpen(): ?RedirectResponse
+    {
+        return match ($this->registration->mode()) {
+            RegistrationMode::Open => null,
+            RegistrationMode::Invite => to_route('invitation.request'),
+            RegistrationMode::Closed => to_route('login')->with('error', __('invitation.closed')),
+        };
     }
 
     private function send(Request $request, string $email, ?string $name): RedirectResponse

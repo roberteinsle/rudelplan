@@ -26,7 +26,7 @@ Drei Wölfe als Rudel, der vordere in Sonnengelb auf Petrol. Vorlage ist `public
 
 ## Startseite
 
-Nur die Startseite nutzt die volle Breite: Petrol oben und unten, dazwischen helle Flächen, gelb ist allein **Reise anlegen**. Beworben wird nur, was es schon gibt, ohne erfundene Kundenstimmen oder Zahlen.
+Nur die Startseite nutzt die volle Breite: Petrol oben und unten, dazwischen helle Flächen, gelb ist allein der Weg zum eigenen Konto, je nach Einstellung **Einladung anfragen** oder **Reise anlegen**. Beworben wird nur, was es schon gibt, ohne erfundene Kundenstimmen oder Zahlen.
 
 Die Handybilder in `resources/images/start` sind echte Bilder der App mit der Beispielreise. Ändert sich die Oberfläche sichtbar, erzeugt `node scripts/start-images.cjs` sie neu (Voraussetzungen stehen in der Datei). Beträge und Namen in den Bildern stehen auch in den Bildbeschreibungen in `lang/de/start.php`.
 

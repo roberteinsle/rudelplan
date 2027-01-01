@@ -21,7 +21,7 @@ test('the start page may be listed and describes itself', function () {
         ->and($graph[1]['url'])->toBe('https://rudelplan.example.com/')
         ->and($graph[1]['featureList'])->toHaveCount(3)
         ->and($graph[1])->not->toHaveKeys(['aggregateRating', 'review'])
-        ->and($graph[2]['mainEntity'])->toHaveCount(count(__('start.faq.items')));
+        ->and($graph[2]['mainEntity'])->toHaveCount(count(__('start.faq.items')) + 1);
 
     // Search engines only accept questions that visitors can read as well
     foreach ($graph[2]['mainEntity'] as $question) {
@@ -50,7 +50,7 @@ test('the files for crawlers list only the start page and set no cookies', funct
     foreach ([$robots, $sitemap, $llms] as $response) {
         expect($response->headers->getCookies())->toBe([])
             ->and($response->getContent())->not->toContain('seo.')->not->toContain($trip->invite_token)
-            ->not->toMatch('~/(einladung|reisen|anmelden|starten|konto|verwaltung)~');
+            ->not->toMatch('~/(einladung|einladung-anfragen|zugang|reisen|anmelden|starten|konto|verwaltung)~');
     }
 });
 
@@ -72,7 +72,7 @@ test('private pages are never listed', function () {
     $trip = trip();
     $noindex = '<meta name="robots" content="noindex">';
 
-    foreach (['/starten', '/anmelden', '/einladung/'.$trip->invite_token, '/einladung/'.str_repeat('0', 64)] as $path) {
+    foreach (['/einladung-anfragen', '/anmelden', '/zugang/'.str_repeat('0', 64), '/einladung/'.$trip->invite_token, '/einladung/'.str_repeat('0', 64)] as $path) {
         $this->get($path)->assertSee($noindex, false)->assertDontSee('ld+json', false);
     }
 

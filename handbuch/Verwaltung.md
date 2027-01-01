@@ -34,8 +34,9 @@ Passkeys gelten für die Adresse aus `APP_URL`. Ändert sich die Domain, musst d
 ## Was du dort tun kannst
 
 - **Übersicht:** Zahl der Reisen, Personen und Konten, laufende Version, Test-E-Mail senden
+- **Einladungen:** Anfragen annehmen oder ablehnen, selbst einladen und festlegen, wer ein Konto bekommt, siehe [Einladungen und Registrierung](Einladungen.md)
 - **Reisen:** Name, Zeitraum und Zahl der Personen sehen, Reisen löschen
-- **Konten:** Name, E-Mail-Adresse und Zahl der Reisen sehen, Konten löschen. Wer noch eine Reise verwaltet, lässt sich erst löschen, wenn die Reise gelöscht ist.
+- **Konten:** Name, E-Mail-Adresse, Zahl der Reisen und das Recht zum Anlegen von Reisen sehen, Konten löschen. Wer noch eine Reise verwaltet, lässt sich erst löschen, wenn die Reise gelöscht ist.
 - **Rechtliches:** [Impressum und Datenschutzerklärung](Impressum-und-Datenschutz.md) erzeugen
 - **Anmeldung:** Passkeys, Passwort und Authenticator-App
 

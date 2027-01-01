@@ -12,11 +12,13 @@ Alle Einstellungen laufen über Umgebungsvariablen, in Coolify unter **Environme
 | `APP_LOCALE` | Sprache der Oberfläche, Standard `de`. Andere Sprachen gibt es noch nicht, fehlende Texte erscheinen immer auf Deutsch. |
 | `SEARCH_INDEXING` | Ob Suchmaschinen die Startseite aufnehmen dürfen, Standard `true`. Siehe [Suchmaschinen](Suchmaschinen.md). |
 | `LEGAL_NOTICE_URL`, `PRIVACY_URL` | Nur nötig, wenn Impressum und Datenschutzerklärung schon woanders stehen: ihre Adressen mit `https://`. Sonst erzeugst du beide Seiten in Rudelplan, siehe [Impressum und Datenschutz](Impressum-und-Datenschutz.md). |
-| `ADMIN_EMAIL` | E-Mail-Adresse der Person, die sich unter `/verwaltung` anmelden darf. Leer: Niemand kommt hinein. Siehe [Verwaltung](Verwaltung.md). |
+| `ADMIN_EMAIL` | E-Mail-Adresse der Person, die sich unter `/verwaltung` anmelden darf. An sie gehen auch die [Anfragen für Einladungen](Einladungen.md). Leer: Niemand kommt hinein. Siehe [Verwaltung](Verwaltung.md). |
 | `DB_HOST`, `DB_PORT` | Adresse der PostgreSQL-Datenbank, Port standardmäßig `5432` |
 | `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | Name und Zugang der Datenbank |
-| `MAIL_MAILER`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS` | SMTP-Zugang für die Anmelde-Codes. Ob er stimmt, zeigt **Test-E-Mail senden** in der [Verwaltung](Verwaltung.md). Der Port ist standardmäßig `587`. |
+| `MAIL_MAILER`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS` | SMTP-Zugang für Anmelde-Codes und Einladungen. Ob er stimmt, zeigt **Test-E-Mail senden** in der [Verwaltung](Verwaltung.md). Der Port ist standardmäßig `587`. |
 | `TRUSTED_PROXY` | Woher Rudelplan die Adresse der Besucher nimmt, Standard `local`. Siehe [Besucher-IP](#besucher-ip). |
+
+Wer ein Konto bekommt, stellst du nicht hier ein, sondern in der Verwaltung unter [Einladungen](Einladungen.md).
 
 ## Besucher-IP
 

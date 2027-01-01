@@ -1,6 +1,6 @@
 <x-layout :title="__('trips.title')">
     <x-page-title :title="__('trips.title')">
-        @if ($current->isNotEmpty())
+        @if ($mayCreate && $current->isNotEmpty())
             <a href="{{ route('trips.create') }}" class="button button-primary"><x-symbol name="plus" class="size-5"/>{{ __('trips.new_short') }}</a>
         @endif
     </x-page-title>
@@ -8,8 +8,10 @@
     @if ($current->isEmpty())
         <section class="card">
             <h2 class="text-xl">{{ __('trips.empty_title') }}</h2>
-            <p class="mt-2 leading-relaxed text-muted">{{ __('trips.empty_text') }}</p>
-            <a href="{{ route('trips.create') }}" class="button button-primary mt-5">{{ __('trips.new') }}</a>
+            <p class="mt-2 leading-relaxed text-muted">{{ __($mayCreate ? 'trips.empty_text' : 'trips.empty_text_guest') }}</p>
+            @if ($mayCreate)
+                <a href="{{ route('trips.create') }}" class="button button-primary mt-5">{{ __('trips.new') }}</a>
+            @endif
         </section>
     @endif
 
@@ -28,4 +30,8 @@
             </a>
         @endforeach
     @endforeach
+
+    @if (! $mayCreate && $entry)
+        <p class="px-1 text-sm">{{ __('trips.own') }} <a class="inline-flex min-h-11 items-center font-semibold text-petrol underline" href="{{ $entry['url'] }}">{{ $entry['label'] }}</a></p>
+    @endif
 </x-layout>

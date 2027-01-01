@@ -60,20 +60,24 @@ Rechtsgrundlage für die Verarbeitung ist die Bereitstellung der App (Art. 6 Abs
 
 ## 6. Konto und Anmeldung
 
-Wer eine Reise anlegt, gibt Name und E-Mail-Adresse an. Eingeladene brauchen nur einen Namen, die E-Mail-Adresse ist für sie freiwillig. Passwörter gibt es für Teilnehmende nicht.
+Wer eine Reise anlegt, gibt Name und E-Mail-Adresse an. Wer über den Link einer Reise dazukommt, braucht nur einen Namen, die E-Mail-Adresse ist dann freiwillig. Passwörter gibt es für Teilnehmende nicht.
 
 Zur Anmeldung schicken wir einen Code an deine E-Mail-Adresse. Er gilt {{ $codeMinutes }} Minuten und nur einmal. Wir speichern davon nur eine Prüfsumme, die E-Mail-Adresse, die Zeitpunkte und die Zahl der Versuche. Abgelaufene Einträge löscht die App bei späteren Anmeldungen.
 
 Deine E-Mail-Adresse sehen andere in der Gruppe nicht. Wer diese App betreibt, sieht in einem geschützten Bereich Namen und Zeiträume der Reisen sowie Name, E-Mail-Adresse und Anlagedatum der Konten und kann beides löschen. Rechtsgrundlage ist die Bereitstellung der App (Art. 6 Abs. 1 lit. b DSGVO).
 
+@if ($byInvitation)
+**Einladung anfragen:** Ein Konto für eigene Reisen gibt es hier nur mit Einladung. Im Formular fragen wir nach Vorname, Nachname, E-Mail-Adresse und danach, woher wir uns kennen. Die Telefonnummer ist freiwillig und dient nur für Rückfragen. Telefonnummer und Antwort speichern wir verschlüsselt. Wir nutzen die Angaben nur, um über die Einladung zu entscheiden und sie zu verschicken. Rechtsgrundlage ist die Bearbeitung deiner Anfrage (Art. 6 Abs. 1 lit. b DSGVO).
+
+@endif
 ## 7. E-Mails
 
 @if ($d->has('mail_provider'))
-Anmeldecodes verschicken wir über folgenden Dienst, der deine E-Mail-Adresse und den Inhalt der Nachricht in unserem Auftrag verarbeitet:
+Anmeldecodes und Einladungen zu einem Konto verschicken wir über folgenden Dienst, der deine E-Mail-Adresse und den Inhalt der Nachricht in unserem Auftrag verarbeitet:
 
 {!! $d->get('mail_provider') !!}
 @else
-Anmeldecodes verschicken wir über den E-Mail-Server unseres Anbieters. Er verarbeitet dabei deine E-Mail-Adresse und den Inhalt der Nachricht.
+Anmeldecodes und Einladungen zu einem Konto verschicken wir über den E-Mail-Server unseres Anbieters. Er verarbeitet dabei deine E-Mail-Adresse und den Inhalt der Nachricht.
 @endif
 
 ## 8. Reisen und Treffen
@@ -99,6 +103,9 @@ Der Einladungslink lässt sich mit einem Knopf über WhatsApp oder das eigene E-
 - **Reise:** bis die Person, die sie verwaltet, sie löscht. Damit verschwindet alles, was zu ihr gehört.
 - **Reise verlassen:** Deine Angaben zur Ernährung werden sofort gelöscht. Hast du etwas bezahlt oder eine Zahlung eingetragen, bleibt dein Name in den Kosten der Gruppe stehen, damit die Abrechnung stimmt.
 - **Konto:** bis du es in der App unter „Konto“ löschst. Konten ohne E-Mail-Adresse löscht die App selbst, sobald sie zu keiner Reise mehr gehören.
+@if ($byInvitation)
+- **Anfrage einer Einladung:** bis {{ $keepDays }} Tage nach unserer Entscheidung, auch wenn wir ablehnen.
+@endif
 
 In Sicherungskopien können gelöschte Daten noch enthalten sein, bis die Kopien überschrieben werden.
 

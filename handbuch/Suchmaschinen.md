@@ -10,7 +10,7 @@ Suchmaschinen dürfen nur die öffentliche Startseite, das Impressum und die Dat
 | `/sitemap.xml` | die Startseite, dazu Impressum und Datenschutzerklärung, sobald es sie gibt |
 | `/llms.txt` | kurze Beschreibung und häufige Fragen für KI-Dienste |
 
-Die Startseite erklärt Rudelplan mit Bildern aus der App, drei Schritten und häufigen Fragen. Sie enthält außerdem eine Beschreibung, Angaben für die Vorschau geteilter Links (Open Graph) und strukturierte Daten nach Schema.org, auch zu den häufigen Fragen.
+Die Startseite erklärt Rudelplan mit Bildern aus der App, drei Schritten, den Wegen zu einem Zugang und häufigen Fragen. Sie enthält außerdem eine Beschreibung, Angaben für die Vorschau geteilter Links (Open Graph) und strukturierte Daten nach Schema.org, auch zu den häufigen Fragen.
 
 Alle Adressen kommen aus `APP_URL`. Die Variable muss deshalb genau die öffentliche Adresse enthalten.
 

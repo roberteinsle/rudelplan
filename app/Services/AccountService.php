@@ -9,20 +9,30 @@ use Illuminate\Support\Facades\DB;
 
 class AccountService
 {
-    public function __construct(private readonly MemberService $members) {}
+    public function __construct(
+        private readonly MemberService $members,
+        private readonly Registration $registration,
+    ) {}
 
     /**
-     * The user of an address that was just confirmed with a code. Null if there is none and no name is known.
+     * The user of an address that was just confirmed with a code. Null if there is none and
+     * none may be created: no name is known, or registration is not open.
      */
     public function findOrCreate(string $email, ?string $name): ?User
     {
         $user = User::where('email', $email)->first();
 
-        if ($user !== null || $name === null) {
+        if ($user !== null || $name === null || ! $this->registration->isOpen()) {
             return $user;
         }
 
-        return User::unguarded(fn () => User::createOrFirst(['email' => $email], ['name' => $name, 'email_verified_at' => now()]));
+        return $this->create($email, $name);
+    }
+
+    /** For a redeemed invitation. The link was sent to this address, so it counts as confirmed. */
+    public function createInvited(string $email, string $name): User
+    {
+        return User::where('email', $email)->first() ?? $this->create($email, $name);
     }
 
     /**
@@ -50,6 +60,7 @@ class AccountService
             // Where the person takes part twice, the second entry becomes a free name again
             $user->members()->whereIn('trip_id', $trips)->update(['user_id' => null, 'joined_at' => null]);
             $user->members()->update(['user_id' => $existing->id]);
+            $existing->forceFill(['can_create_trips' => $existing->can_create_trips || $user->can_create_trips])->save();
             $user->delete();
 
             return $existing;
@@ -73,5 +84,10 @@ class AccountService
 
             User::whereKey($user->id)->delete();
         });
+    }
+
+    private function create(string $email, string $name): User
+    {
+        return User::unguarded(fn () => User::createOrFirst(['email' => $email], ['name' => $name, 'email_verified_at' => now(), 'can_create_trips' => true]));
     }
 }

@@ -5,19 +5,21 @@ namespace App\Http\Controllers;
 use App\Models\Trip;
 use App\Modules\TripModuleRegistry;
 use App\Services\ActivityLog;
+use App\Services\Registration;
 use App\Services\TripService;
 use App\Support\LocalDate;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
 
 class TripController extends Controller
 {
     public function __construct(private readonly TripService $trips) {}
 
-    public function index(Request $request): View
+    public function index(Request $request, Registration $registration): View
     {
         $trips = Trip::whereHas('activeMembers', fn ($query) => $query->where('user_id', $request->user()?->id))
             ->with('activeMembers')
@@ -26,16 +28,28 @@ class TripController extends Controller
 
         [$current, $past] = $trips->partition(fn (Trip $trip) => $trip->ends_on->toDateString() >= LocalDate::today());
 
-        return view('trips.index', ['current' => $current, 'past' => $past->reverse()]);
+        return view('trips.index', [
+            'current' => $current,
+            'past' => $past->reverse(),
+            'mayCreate' => Gate::allows('create', Trip::class),
+            'entry' => $registration->entry(),
+        ]);
     }
 
-    public function create(): View
+    public function create(Registration $registration): View|RedirectResponse
     {
+        if (Gate::denies('create', Trip::class)) {
+            return $registration->entry() === null
+                ? to_route('trips.index')->with('error', __('invitation.closed'))
+                : to_route('invitation.request');
+        }
+
         return view('trips.create');
     }
 
     public function store(Request $request): RedirectResponse
     {
+        Gate::authorize('create', Trip::class);
         $trip = $this->trips->create($request->user() ?? abort(401), $this->validated($request));
 
         return to_route('members.index', $trip)->with('status', __('trips.created'));

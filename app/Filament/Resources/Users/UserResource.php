@@ -9,6 +9,7 @@ use BackedEnum;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Resource;
 use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -39,6 +40,7 @@ class UserResource extends Resource
                 TextColumn::make('name')->label(__('admin.name'))->searchable()->wrap(),
                 TextColumn::make('email')->label(__('admin.email'))->searchable()->placeholder(__('admin.users.no_email')),
                 TextColumn::make('members_count')->label(__('admin.trips.many'))->counts('members'),
+                IconColumn::make('can_create_trips')->label(__('admin.users.creates_trips'))->boolean(),
                 TextColumn::make('created_at')->label(__('admin.created'))->sortable()
                     ->dateTime('d.m.Y', config('app.display_timezone')),
             ])

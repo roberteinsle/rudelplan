@@ -58,7 +58,9 @@
             @auth
                 <a href="{{ route('trips.index') }}" class="button button-primary px-8 text-lg">{{ __('errors.404.trips') }}</a>
             @else
-                <a href="{{ route('register') }}" class="button button-primary px-8 text-lg">{{ __('start.create') }}</a>
+                @if ($entry = app(\App\Services\Registration::class)->entry())
+                    <a href="{{ $entry['url'] }}" class="button button-primary px-8 text-lg">{{ $entry['label'] }}</a>
+                @endif
                 <a href="{{ route('trips.index') }}" class="button px-4 hover:bg-white/10">{{ __('errors.404.trips') }}</a>
             @endauth
         </div>

@@ -8,6 +8,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CostController;
 use App\Http\Controllers\DietController;
 use App\Http\Controllers\ExpenseController;
+use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\InviteController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\MealController;
@@ -40,6 +41,16 @@ Route::middleware(['guest', 'throttle:app'])->controller(AuthController::class)-
     Route::get('/anmelden/code', 'code')->name('login.code');
     Route::post('/anmelden/code', 'redeem')->middleware('throttle:login-redeem');
     Route::post('/anmelden/code/neu', 'resend')->middleware('throttle:login-request')->name('login.resend');
+});
+
+// Invitations to an account of one's own; the links of trips follow below
+Route::controller(InvitationController::class)->name('invitation.')->group(function () {
+    Route::get('/einladung-anfragen', 'create')->middleware('throttle:app')->name('request');
+    Route::post('/einladung-anfragen', 'store')->middleware('throttle:invitation-request');
+    Route::where(['token' => '[0-9a-f]{64}'])->group(function () {
+        Route::get('/zugang/{token}', 'show')->middleware('throttle:invite')->name('show');
+        Route::post('/zugang/{token}', 'redeem')->middleware('throttle:login-redeem');
+    });
 });
 
 // The token format is checked before any query runs

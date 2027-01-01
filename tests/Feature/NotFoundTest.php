@@ -7,7 +7,7 @@ test('an unknown address shows strangers a landing page with status 404', functi
         ->assertSee('<meta name="robots" content="noindex">', false)
         ->assertSee(__('errors.404.lost.guest'))
         ->assertSee(__('start.tagline'))
-        ->assertSee('href="'.route('register').'"', false)
+        ->assertSee('href="'.route('invitation.request').'"', false)
         ->assertSee('href="'.route('trips.index').'"', false)
         ->getContent();
 
@@ -19,7 +19,7 @@ test('members get back to their trips', function (string $address) {
     $this->actingAs(User::factory()->create())->get($address)->assertNotFound()
         ->assertSee(__('errors.404.lost.member'))
         ->assertSee('href="'.route('trips.index').'"', false)
-        ->assertDontSee('href="'.route('register').'"', false);
+        ->assertDontSee('href="'.route('invitation.request').'"', false);
 })->with(['unknown trip' => '/reisen/abcdefghijkl', 'old link with a running number' => '/reisen/1/essen']);
 
 test('the page does not reveal whether a trip exists', function () {

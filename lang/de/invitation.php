@@ -1,0 +1,50 @@
+<?php
+
+// Invitations to an account of one's own. Texts for the invite link of a trip are in invite.php.
+return [
+    'request' => 'Einladung anfragen',
+    'title' => 'Einladung anfragen',
+    'text' => 'Mit einer Einladung legst du eigene Reisen an. Passt alles, kommt der Link per E-Mail.',
+    'text_member' => 'In deinen Reisen machst du schon mit. Für eigene Reisen brauchst du eine Einladung.',
+    'first_name' => 'Vorname',
+    'last_name' => 'Nachname',
+    'email_hint' => 'Dorthin geht der Link.',
+    'phone' => 'Telefonnummer',
+    'phone_hint' => 'Nur für Rückfragen.',
+    'phone_invalid' => 'Die Telefonnummer besteht aus Ziffern, zum Beispiel 0171 1234567.',
+    'message' => 'Woher kennst du :name?',
+    'message_neutral' => 'Woher kennen wir uns?',
+    'honeypot' => 'Dieses Feld bitte leer lassen',
+    'send' => 'Anfrage senden',
+    'privacy' => 'Deine Angaben nutzen wir nur, um über die Einladung zu entscheiden. :days Tage nach der Entscheidung werden sie gelöscht.',
+    'sent_title' => 'Deine Anfrage ist da',
+    'sent_text' => 'Sobald deine Einladung bereit ist, bekommst du eine E-Mail mit dem Link. Schau notfalls auch im Spam-Ordner nach.',
+    'to_start' => 'Zur Startseite',
+    'trip_link' => 'Du sollst nur bei einer Reise mitmachen? Dann öffne den Link aus der Nachricht, dafür brauchst du keine Anfrage.',
+    'closed' => 'Zurzeit gibt es hier keine neuen Zugänge.',
+    'required' => 'Zum Anlegen eigener Reisen brauchst du eine Einladung.',
+
+    'accept' => 'Einladung annehmen',
+    'accept_title' => 'Schön, dass du dabei bist',
+    'accept_text' => 'Nur noch dein Name, dann legst du die erste Reise an.',
+    'accept_account' => 'Dein Konto entsteht mit der Adresse :email. Damit meldest du dich später an, ein Passwort gibt es nicht.',
+    'accept_member' => 'Du bist als :name angemeldet. Mit der Einladung legst du künftig auch eigene Reisen an.',
+    'accepted' => 'Einladung angenommen. Jetzt kannst du Reisen anlegen.',
+    'accepted_sign_in' => 'Einladung angenommen. Du hast schon ein Konto: Melde dich mit deiner E-Mail-Adresse an.',
+    'invalid_title' => 'Diese Einladung gilt nicht mehr',
+    'invalid_text' => 'Sie ist abgelaufen oder wurde schon benutzt. Hast du sie bereits angenommen, melde dich einfach an.',
+
+    'mail' => [
+        'subject' => 'Deine Einladung zu :app',
+        'greeting' => 'Hallo :name,',
+        'intro' => 'du kannst jetzt mit :app eigene Reisen planen. Mit diesem Link geht es los:',
+        'valid' => 'Er gilt :days Tage und nur einmal.',
+        'ignore' => 'Du hast nichts angefragt? Dann ignoriere diese E-Mail.',
+    ],
+    'requested_mail' => [
+        'subject' => ':name möchte eine Einladung zu :app',
+        'intro' => ':name möchte eine Einladung zu :app.',
+        'button' => 'Anfrage ansehen',
+        'text' => 'In der Verwaltung siehst du alle Angaben und kannst einladen oder ablehnen.',
+    ],
+];

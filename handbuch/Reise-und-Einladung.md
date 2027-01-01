@@ -4,9 +4,9 @@ Eine Person legt die Reise an und verwaltet sie. Alle anderen kommen über einen
 
 ## Reise anlegen
 
-1. Auf der Startseite **Reise anlegen** wählen, Name und E-Mail-Adresse eingeben.
-2. Den 6-stelligen Code aus der E-Mail eingeben. Er gilt 15 Minuten.
-3. Name der Reise, Ort und Zeitraum eintragen. Für einen Spieleabend reicht ein Tag. Eine Reise kann höchstens 60 Tage dauern.
+1. Ein Konto holen: über **Einladung anfragen** auf der Startseite oder, wenn die Registrierung offen ist, direkt über **Reise anlegen**. Das legt der Betreiber fest, siehe [Einladungen und Registrierung](Einladungen.md).
+2. Später meldest du dich mit deiner E-Mail-Adresse und einem 6-stelligen Code an. Er gilt 15 Minuten.
+3. Unter **Meine Reisen** eine neue Reise anlegen: Name, Ort und Zeitraum eintragen. Für einen Spieleabend reicht ein Tag. Eine Reise kann höchstens 60 Tage dauern.
 
 ## Gruppe einladen
 
@@ -21,6 +21,8 @@ Unter **Mehr → Gruppe und Einladung**:
 1. Den Link öffnen, den eigenen Namen auswählen oder neu eintragen und bei Bedarf ein Paar oder eine Familie wählen.
 2. Angeben, was du nicht isst. Das lässt sich überspringen.
 3. Eine E-Mail-Adresse hinterlegen. Auch das ist freiwillig.
+
+Wer so beitritt, macht bei dieser Reise mit. Für eigene Reisen braucht es eine [Einladung](Einladungen.md), außer die Registrierung ist offen.
 
 Kinder brauchen keinen Zugang. Ihre Eltern tragen sie unter **Mehr → Gruppe** ein.
 

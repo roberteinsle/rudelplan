@@ -12,6 +12,8 @@ return [
     'saved' => 'Reise gespeichert.',
     'empty_title' => 'Noch keine Reise',
     'empty_text' => 'Leg eine Reise oder ein Treffen an und schick den Link in eure Gruppe. Wurdest du eingeladen, öffne den Link aus der Nachricht.',
+    'empty_text_guest' => 'Öffne den Link aus der Nachricht, mit der du eingeladen wurdest. Dann steht die Reise hier.',
+    'own' => 'Du möchtest selbst eine Reise anlegen?',
     'name' => 'Name der Reise',
     'name_example' => 'z. B. Dänemark oder Spieleabend',
     'location' => 'Ort',

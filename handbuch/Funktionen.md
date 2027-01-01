@@ -9,6 +9,7 @@
 | [Ernährung](Kochplan.md#ernährung) | Jede Person gibt an, wie sie sich ernährt und was sie nicht isst oder nicht verträgt. Wer kocht, sieht das im Kochplan. |
 | [Einkaufsliste](Einkaufsliste.md) | Was wird gebraucht, und wer besorgt es? |
 | [Kosten](Kosten.md) | Wer hat was bezahlt, und wer schuldet wem wie viel? |
+| [Einladungen und Registrierung](Einladungen.md) | Der Betreiber legt fest, wer ein Konto bekommt: alle, nur Eingeladene oder niemand Neues. Anfragen kommen über ein Formular. |
 | [Verwaltung](Verwaltung.md) | Für den Betreiber: Reisen und Konten im Blick, E-Mail-Versand testen, Impressum und Datenschutzerklärung erzeugen |
 
 ## Das ist geplant

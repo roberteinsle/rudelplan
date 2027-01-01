@@ -1,4 +1,11 @@
 @inject('site', 'App\Services\PublicSite')
+@inject('registration', 'App\Services\Registration')
+@php
+    $mode = $registration->mode()->value;
+    $entry = $registration->entry();
+    // While nobody new gets in, hosting it yourself is the only way
+    $main = $entry ?? ['url' => '#loslegen', 'label' => __('start.ways.host.title')];
+@endphp
 <x-layout :title="__('seo.title')" landing>
     <x-slot:head>
         @unless ($site->indexable())
@@ -24,7 +31,7 @@
     <x-slot:menu>
         <nav aria-label="{{ __('start.menu.label') }}" class="hidden md:block">
             <ul class="flex gap-2 text-sm font-semibold">
-                @foreach (['funktionen' => 'features', 'ablauf' => 'steps', 'fragen' => 'questions'] as $anchor => $label)
+                @foreach (['funktionen' => 'features', 'ablauf' => 'steps', 'loslegen' => 'ways', 'fragen' => 'questions'] as $anchor => $label)
                     <li><a href="#{{ $anchor }}" class="flex min-h-11 items-center rounded-full px-4 hover:bg-white/10">{{ __("start.menu.$label") }}</a></li>
                 @endforeach
             </ul>
@@ -39,7 +46,7 @@
                     <h1 class="text-[2.5rem] leading-[1.05] tracking-tight sm:text-6xl">{{ __('start.title') }}</h1>
                     <p class="mt-5 max-w-lg text-lg text-pretty text-white/85 sm:text-xl">{{ __('start.tagline') }}</p>
                     <div class="mt-8 flex flex-wrap items-center gap-2">
-                        <a href="{{ route('register') }}" class="button button-primary px-8 text-lg">{{ __('start.create') }}</a>
+                        <a href="{{ $main['url'] }}" class="button button-primary px-8 text-lg">{{ $main['label'] }}</a>
                         <a href="#ablauf" class="button px-4 hover:bg-white/10">{{ __('start.how') }}</a>
                     </div>
                     <ul class="mt-8 flex flex-col gap-2 text-white/85">
@@ -132,6 +139,30 @@
             </ul>
         </section>
 
+        <section id="loslegen" class="mx-auto max-w-6xl px-4 pb-20 sm:px-6 lg:pb-32">
+            <h2 class="max-w-2xl text-3xl tracking-tight sm:text-4xl lg:text-5xl">{{ __($entry ? 'start.ways.title' : 'start.ways.title_host') }}</h2>
+            <div @class(['mt-10 grid gap-4 lg:gap-6', 'md:grid-cols-2' => $entry])>
+                @if ($entry)
+                    <article class="flex flex-col items-start rounded-[2rem] bg-card px-6 py-8 sm:px-10 sm:py-10">
+                        <h3 class="text-2xl sm:text-3xl">{{ $entry['label'] }}</h3>
+                        <p class="mt-3 mb-8 max-w-md text-lg text-pretty text-muted">{{ __("start.ways.$mode.text") }}</p>
+                        <a href="{{ $entry['url'] }}" class="button button-primary mt-auto">{{ __("start.ways.$mode.button") }}</a>
+                    </article>
+                @endif
+                <article class="flex flex-col items-start rounded-[2rem] bg-card px-6 py-8 sm:px-10 sm:py-10">
+                    <h3 class="text-2xl sm:text-3xl">{{ __('start.ways.host.title') }}</h3>
+                    <p class="mt-3 mb-8 max-w-md text-lg text-pretty text-muted">{{ __('start.ways.host.text') }}</p>
+                    <div class="mt-auto flex flex-wrap gap-2">
+                        @if ($guide = $registration->guideUrl())
+                            <a href="{{ $guide }}" class="button button-secondary">{{ __('start.ways.host.guide') }}</a>
+                        @endif
+                        <a href="{{ config('app.manual_url') }}" class="button button-secondary">{{ __('start.ways.host.manual') }}</a>
+                        <a href="{{ config('app.source_url') }}" class="button button-plain">{{ __('start.ways.host.source') }}</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
         <section id="fragen" class="mx-auto max-w-3xl px-4 pb-20 sm:px-6 lg:pb-32">
             <h2 class="text-3xl tracking-tight sm:text-4xl lg:text-5xl">{{ __('start.faq.title') }}</h2>
             <div class="divided mt-8 rounded-[2rem] bg-card px-6 py-2 sm:px-8">
@@ -150,8 +181,8 @@
         <section class="on-petrol overflow-hidden bg-petrol text-white">
             <div class="mx-auto flex max-w-6xl flex-col items-center px-4 pt-20 text-center sm:px-6 lg:pt-28">
                 <h2 class="max-w-3xl text-4xl tracking-tight sm:text-5xl lg:text-6xl">{{ __('start.closing.title') }}</h2>
-                <p class="mt-4 text-lg text-pretty text-white/85">{{ __('start.closing.text') }}</p>
-                <a href="{{ route('register') }}" class="button button-primary mt-8 px-8 text-lg">{{ __('start.create') }}</a>
+                <p class="mt-4 text-lg text-pretty text-white/85">{{ __("start.closing.text.$mode") }}</p>
+                <a href="{{ $main['url'] }}" class="button button-primary mt-8 px-8 text-lg">{{ $main['label'] }}</a>
                 <p class="mt-6 text-sm text-pretty text-white/85">{{ __('start.invited') }}</p>
                 <x-wolves class="mt-14 w-full max-w-md"/>
             </div>
