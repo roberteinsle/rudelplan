@@ -53,7 +53,7 @@ class AppServiceProvider extends ServiceProvider
         ]);
         RateLimiter::for('invitation-request', fn (Request $request) => [
             Limit::perHour(10)->by('ip:'.$request->ip()),
-            Limit::perHour(3)->by('email:'.hash('sha256', $this->emailOf($request))),
+            Limit::perHour(3)->by(InvitationService::limitKey($this->emailOf($request))),
         ]);
         RateLimiter::for('login-redeem', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
 

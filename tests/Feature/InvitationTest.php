@@ -354,6 +354,36 @@ test('the operator sees requests and invites or rejects', function () {
     Mail::assertSent(InvitationMail::class, fn (InvitationMail $mail) => $mail->hasTo('max@example.com'));
 });
 
+test('the operator deletes a request, and the address can ask again at once', function () {
+    // Uses up the three requests that one address has per hour
+    foreach (range(1, 3) as $ignored) {
+        $this->post('/einladung-anfragen', requestData())->assertRedirect();
+    }
+    $this->post('/einladung-anfragen', requestData())->assertTooManyRequests();
+    $this->post(confirmPath());
+
+    adminPage()->callAction(TestAction::make('delete')->table(Invitation::sole()));
+    expect(Invitation::count())->toBe(0);
+
+    $this->post('/einladung-anfragen', requestData(['first_name' => 'Maxi']))->assertRedirect();
+    $this->post(confirmPath())->assertOk();
+    expect(Invitation::sole())->first_name->toBe('Maxi')->status->toBe(InvitationStatus::Pending);
+    Mail::assertSent(InvitationRequestedMail::class, 2);
+});
+
+test('deleting stops a link that was already sent and keeps the account', function () {
+    $sent = invitationPath();
+    adminPage()->callAction(TestAction::make('delete')->table(Invitation::sole()));
+    auth('admin')->logout();
+    $this->get($sent)->assertNotFound();
+
+    $user = User::factory()->create(['email' => 'max@example.com']);
+    $accepted = tap(Invitation::create(requestData()))->forceFill(['status' => InvitationStatus::Accepted, 'decided_at' => now()]);
+    $accepted->save();
+    adminPage()->callAction(TestAction::make('delete')->table($accepted));
+    expect(Invitation::count())->toBe(0)->and($user->fresh())->not->toBeNull();
+});
+
 test('the operator invites someone directly and sets who may register', function () {
     $page = adminPage();
 
