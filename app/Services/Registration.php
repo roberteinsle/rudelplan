@@ -27,14 +27,20 @@ class Registration
     /** First name of the operator for the question in the request form, null if none is set */
     public function operator(): ?string
     {
-        $name = $this->settings()['operator'] ?? null;
-
-        return is_string($name) && $name !== '' ? $name : null;
+        return $this->text('operator');
     }
 
-    public function save(RegistrationMode $mode, ?string $operator): void
+    /** The operator's own guide to setting up a server, linked on the start page next to the manual of the app */
+    public function guideUrl(): ?string
     {
-        Setting::updateOrCreate(['key' => self::SETTING], ['value' => ['mode' => $mode->value, 'operator' => $operator]]);
+        $url = $this->text('guide_url');
+
+        return $url !== null && preg_match('~^https://[^\s]+$~i', $url) === 1 ? $url : null;
+    }
+
+    public function save(RegistrationMode $mode, ?string $operator, ?string $guideUrl = null): void
+    {
+        Setting::updateOrCreate(['key' => self::SETTING], ['value' => ['mode' => $mode->value, 'operator' => $operator, 'guide_url' => $guideUrl]]);
     }
 
     /** People who only joined through the link of a trip take part there, but need an invitation for trips of their own */
@@ -55,6 +61,13 @@ class Registration
             RegistrationMode::Invite => ['url' => route('invitation.request'), 'label' => __('invitation.request')],
             RegistrationMode::Closed => null,
         };
+    }
+
+    private function text(string $key): ?string
+    {
+        $value = $this->settings()[$key] ?? null;
+
+        return is_string($value) && $value !== '' ? $value : null;
     }
 
     /** @return array<string, mixed> */

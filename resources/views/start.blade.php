@@ -153,6 +153,9 @@
                     <h3 class="text-2xl sm:text-3xl">{{ __('start.ways.host.title') }}</h3>
                     <p class="mt-3 mb-8 max-w-md text-lg text-pretty text-muted">{{ __('start.ways.host.text') }}</p>
                     <div class="mt-auto flex flex-wrap gap-2">
+                        @if ($guide = $registration->guideUrl())
+                            <a href="{{ $guide }}" class="button button-secondary">{{ __('start.ways.host.guide') }}</a>
+                        @endif
                         <a href="{{ config('app.manual_url') }}" class="button button-secondary">{{ __('start.ways.host.manual') }}</a>
                         <a href="{{ config('app.source_url') }}" class="button button-plain">{{ __('start.ways.host.source') }}</a>
                     </div>

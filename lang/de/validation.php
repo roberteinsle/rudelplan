@@ -25,7 +25,9 @@ return [
     'regex' => ':attribute ist ungültig.',
     'required' => 'Bitte ausfüllen: :attribute.',
     'required_if' => 'Bitte ausfüllen: :attribute.',
+    'starts_with' => ':attribute muss so beginnen: :values.',
     'string' => ':attribute ist ungültig.',
+    'url' => ':attribute ist keine vollständige Internetadresse. Sie sieht zum Beispiel so aus: https://example.com.',
 
     'attributes' => [
         'adults' => 'Erwachsene',

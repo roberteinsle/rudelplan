@@ -14,6 +14,8 @@ In der [Verwaltung](Verwaltung.md) unter **Einladungen → Registrierung einstel
 
 Bestehende Konten bleiben bei jeder Einstellung erhalten. Trage dort auch deinen Vornamen ein, dann fragt das Formular „Woher kennst du …?“. Ohne Namen heißt es „Woher kennen wir uns?“.
 
+Hast du eine eigene Anleitung für Server und Coolify, trage ihre Adresse ebenfalls dort ein. Die Startseite verlinkt sie dann unter **Selbst hosten** als **Server einrichten**, neben der Anleitung für Rudelplan.
+
 ## Anfragen bearbeiten
 
 1. Jemand füllt auf der Startseite **Einladung anfragen** aus: Vorname, Nachname, E-Mail-Adresse, freiwillig die Telefonnummer und woher ihr euch kennt.

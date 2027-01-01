@@ -285,8 +285,11 @@ test('the operator invites someone directly and sets who may register', function
     $page->callAction('invite', ['first_name' => 'Kim', 'email' => 'Kim@Example.com'])->assertNotified(__('admin.invitations.sent'));
     Mail::assertSent(InvitationMail::class, fn (InvitationMail $mail) => $mail->hasTo('kim@example.com'));
 
-    $page->callAction('registration', ['mode' => 'closed', 'operator' => 'Erika'])->assertHasNoFormErrors()->assertActionHidden('invite');
+    $page->callAction('registration', ['mode' => 'invite', 'guide_url' => 'javascript:alert(1)'])->assertHasFormErrors(['guide_url'])->call('unmountAction');
+    $page->callAction('registration', ['mode' => 'closed', 'operator' => 'Erika', 'guide_url' => 'https://example.com/server'])->assertHasNoFormErrors()->assertActionHidden('invite');
     expect(app(Registration::class)->mode())->toBe(RegistrationMode::Closed)->and(app(Registration::class)->operator())->toBe('Erika');
+    auth('admin')->logout();
+    $this->get('/')->assertSee('href="https://example.com/server"', false);
 });
 
 test('if the mail cannot be sent the request stays open', function () {

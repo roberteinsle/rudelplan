@@ -34,16 +34,17 @@ class ManageInvitations extends ManageRecords
                 ->icon(Heroicon::OutlinedCog6Tooth)
                 ->color('gray')
                 ->authorize(fn (): bool => InvitationResource::canCreate())
-                ->fillForm(fn (Registration $registration): array => ['mode' => $registration->mode()->value, 'operator' => $registration->operator()])
+                ->fillForm(fn (Registration $registration): array => ['mode' => $registration->mode()->value, 'operator' => $registration->operator(), 'guide_url' => $registration->guideUrl()])
                 ->schema([
                     Radio::make('mode')->label(__('admin.registration.mode'))->options(RegistrationMode::class)->required(),
                     TextInput::make('operator')->label(__('admin.registration.operator'))->helperText(__('admin.registration.operator_hint'))->maxLength(40),
+                    TextInput::make('guide_url')->label(__('admin.registration.guide'))->helperText(__('admin.registration.guide_hint'))->placeholder('https://')->url()->startsWith('https://')->maxLength(255),
                 ])
                 ->modalDescription(__('admin.registration.text'))
                 ->modalSubmitActionLabel(__('app.save'))
                 ->action(function (array $data, Registration $registration): void {
                     $mode = $data['mode'];
-                    $registration->save($mode instanceof RegistrationMode ? $mode : RegistrationMode::from($mode), $data['operator'] ?? null);
+                    $registration->save($mode instanceof RegistrationMode ? $mode : RegistrationMode::from($mode), $data['operator'] ?? null, $data['guide_url'] ?? null);
                     Notification::make()->success()->title(__('admin.registration.saved'))->send();
                 }),
             Action::make('invite')

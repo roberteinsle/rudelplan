@@ -92,7 +92,8 @@ return [
         'host' => [
             'title' => 'Selbst hosten',
             'text' => 'Rudelplan ist freie Software. Mit Docker und PostgreSQL läuft es auf deinem eigenen Server, und alle Daten bleiben bei dir.',
-            'manual' => 'Zur Anleitung',
+            'guide' => 'Server einrichten',
+            'manual' => 'Rudelplan installieren',
             'source' => 'Quellcode auf GitHub',
         ],
     ],

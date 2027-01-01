@@ -126,6 +126,8 @@ return [
         ],
         'operator' => 'Dein Vorname',
         'operator_hint' => 'Steht im Formular: „Woher kennst du …?“ Leer: „Woher kennen wir uns?“',
+        'guide' => 'Deine Anleitung für Server und Coolify',
+        'guide_hint' => 'Freiwillig. Die Startseite verlinkt sie unter „Selbst hosten“. Die Adresse beginnt mit https://.',
         'saved' => 'Einstellung gespeichert',
     ],
 
