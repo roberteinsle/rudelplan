@@ -26,6 +26,12 @@ Wer so beitritt, macht bei dieser Reise mit. Für eigene Reisen braucht es eine 
 
 Kinder brauchen keinen Zugang. Ihre Eltern tragen sie unter **Mehr → Gruppe** ein.
 
+Die Seiten zeigen, bei welchem Schritt du bist. Wer schon mit E-Mail-Adresse angemeldet ist, braucht nur die ersten beiden.
+
+## Neuigkeiten
+
+Die Startseite der Reise zeigt unter **Neu im Rudel**, was sich zuletzt getan hat. Was andere seit deinem letzten Besuch geändert haben, trägt die Markierung **Neu**. Beim nächsten Öffnen ist sie weg.
+
 ## Neues Handy
 
 - **Mit E-Mail-Adresse:** auf **Anmelden** tippen und den Code eingeben.

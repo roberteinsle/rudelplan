@@ -67,6 +67,23 @@
         @apply rounded-3xl bg-card p-5;
     }
 
+    /* Lies over the page, so nothing moves under the finger when it disappears */
+    .flash-status {
+        @apply fixed inset-x-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] mx-auto max-w-[40rem] md:bottom-6;
+        animation: flash-out 0.4s 5s forwards;
+    }
+
+    .flash-status:hover {
+        animation-play-state: paused;
+    }
+
+    @keyframes flash-out {
+        to {
+            opacity: 0;
+            visibility: hidden;
+        }
+    }
+
     .button {
         @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-2 text-center font-semibold aria-busy:opacity-60;
     }

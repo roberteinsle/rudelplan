@@ -57,9 +57,12 @@ class TripController extends Controller
 
     public function show(Trip $trip, TripModuleRegistry $modules, ActivityLog $log): View
     {
+        $activities = $log->latest($trip, $this->me());
+
         return view('trips.show', [
             'cards' => array_filter(array_map(fn ($module) => $module->startCard($trip, $this->me()), $modules->all())),
-            'activities' => $log->latest($trip),
+            'activities' => $activities,
+            'newIds' => $log->markSeen($activities, $this->me()),
         ]);
     }
 

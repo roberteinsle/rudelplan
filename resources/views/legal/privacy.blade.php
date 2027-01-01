@@ -82,7 +82,7 @@ Anmeldecodes und E-Mails zu Einladungen verschicken wir über den E-Mail-Server 
 
 ## 8. Reisen und Treffen
 
-Zu einer Reise speichern wir Name, Ort und Zeitraum, die Namen der Teilnehmenden, wer als Paar oder Familie zusammengehört, welche Kinder mitkommen, dazu Kochplan, Einkaufsliste, Ausgaben und Zahlungen. Ein Änderungsprotokoll hält fest, wer wann was geändert hat. Zahlungen führt die App nicht aus, sie rechnet nur aus, wer wem wie viel zahlt.
+Zu einer Reise speichern wir Name, Ort und Zeitraum, die Namen der Teilnehmenden, wer als Paar oder Familie zusammengehört, welche Kinder mitkommen, dazu Kochplan, Einkaufsliste, Ausgaben und Zahlungen. Ein Änderungsprotokoll hält fest, wer wann was geändert hat. Damit die App dir Neues markieren kann, merkt sie sich, bis zu welcher Änderung du die Neuigkeiten schon gesehen hast. Zahlungen führt die App nicht aus, sie rechnet nur aus, wer wem wie viel zahlt.
 
 Diese Daten sehen alle in der jeweiligen Reise. Wer den Einladungslink hat, sieht Name, Ort und Zeitraum der Reise sowie Namen aus der Gruppe und kann beitreten. Rechtsgrundlage ist die Bereitstellung der App (Art. 6 Abs. 1 lit. b DSGVO).
 

@@ -2,6 +2,7 @@
 
 return [
     'title' => 'Neu im Rudel',
+    'new' => 'Neu',
     'someone' => 'Jemand',
     'types' => [
         'trip_created' => ':name hat die Reise angelegt',
