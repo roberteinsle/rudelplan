@@ -86,6 +86,12 @@
     {{ $footer }}
 
     <div id="announcer" role="status" class="sr-only"></div>
-    <template id="offline-message"><x-flash type="error">{{ __('app.offline') }}</x-flash></template>
+    <template id="offline-message">
+        <x-flash type="error">
+            {{ __('app.offline') }}
+            <x-slot:action><button type="button" data-retry class="on-petrol -ml-3 flex min-h-11 items-center rounded-full px-3 underline hover:bg-white/15">{{ __('app.retry') }}</button></x-slot:action>
+        </x-flash>
+    </template>
+    <div class="page-progress" aria-hidden="true"></div>
 </body>
 </html>
