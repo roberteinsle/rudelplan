@@ -196,5 +196,5 @@ test('errors can be closed, success needs no button', function () {
     $this->actingAs($user)->withSession(['error' => null, 'status' => 'Fertig'])->get('/reisen')
         ->assertSee('flash-status', false)
         // The template for a lost connection is an error, too
-        ->assertSeeInOrder(['Fertig', 'id="offline-message"', 'data-flash-close'], false);
+        ->assertSeeInOrder(['Fertig', 'id="offline-message"', 'data-retry', 'data-flash-close'], false);
 });

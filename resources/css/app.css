@@ -88,6 +88,93 @@
         @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-2 text-center font-semibold aria-busy:opacity-60;
     }
 
+    /* Waiting: a ring turns in the button. It takes the place of the icon, or of the words if they do not change. */
+    .button[aria-busy='true']::before {
+        content: '';
+        @apply size-5 shrink-0 rounded-full border-2 border-current border-t-transparent;
+        animation: turn 0.8s linear infinite;
+    }
+
+    .button[aria-busy='true'] > svg {
+        @apply hidden;
+    }
+
+    .button[aria-busy='true']:not(:has([data-label])) {
+        @apply relative;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .button[aria-busy='true']:not(:has([data-label]))::before {
+        @apply absolute inset-0 m-auto;
+    }
+
+    .button[aria-busy='true']:not(:has([data-label])) > svg {
+        @apply invisible block;
+    }
+
+    [role='checkbox'][aria-busy='true'] > span {
+        /* Wins over the utilities in the page */
+        @apply rounded-full! border-petrol! border-t-transparent! bg-transparent!;
+        animation: turn 0.8s linear infinite;
+    }
+
+    [role='checkbox'][aria-busy='true'] svg {
+        @apply hidden;
+    }
+
+    @keyframes turn {
+        to {
+            rotate: 1turn;
+        }
+    }
+
+    /* Next page takes longer than 0.4 seconds: a bar runs along the top. Ends by itself if someone stops loading. */
+    .page-progress {
+        @apply pointer-events-none fixed inset-x-0 top-0 z-50 h-1 origin-left bg-petrol opacity-0;
+    }
+
+    html:has([data-landing]) .page-progress {
+        @apply bg-sun;
+    }
+
+    [data-leaving] .page-progress {
+        animation: page-progress 1.4s ease-in-out 0.4s 40;
+    }
+
+    @keyframes page-progress {
+        from {
+            opacity: 1;
+            transform: translateX(-100%);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(100%);
+        }
+    }
+
+    /* Less motion: fade slowly instead of turning and running */
+    @media (prefers-reduced-motion: reduce) {
+        .button[aria-busy='true']::before,
+        [role='checkbox'][aria-busy='true'] > span {
+            animation: waiting 1.6s ease-in-out infinite alternate;
+        }
+
+        [data-leaving] .page-progress {
+            animation: waiting 1.6s ease-in-out 0.4s 40 alternate;
+        }
+    }
+
+    @keyframes waiting {
+        from {
+            opacity: 1;
+        }
+
+        to {
+            opacity: 0.4;
+        }
+    }
+
     .button-primary {
         @apply bg-sun text-ink hover:brightness-95;
     }

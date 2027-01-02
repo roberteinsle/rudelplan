@@ -31,5 +31,6 @@ return [
     'undo' => 'Rückgängig',
     'cancel' => 'Abbrechen',
     'close' => 'Schließen',
+    'retry' => 'Erneut versuchen',
     'offline' => 'Keine Verbindung. Die Änderung ist nicht gespeichert.',
 ];

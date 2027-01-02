@@ -25,6 +25,14 @@
 - Erfolg: Petrol, unten über der Navigation, blendet nach 5 Sekunden aus. Die Meldung liegt über der Seite, damit beim Verschwinden nichts verrutscht. Was danach noch wichtig ist, gehört zusätzlich in die Seite.
 - Fehler: Rot, oben, bleibt stehen, bis jemand ihn schließt oder weitermacht.
 
+## Ladezustände
+
+- Knöpfe zeigen sofort einen Ladekreis und, wo Platz ist, einen Text wie „Wird gespeichert …“. Sie sind so lange gesperrt. Beim Abhaken wird das Kästchen selbst zum Ladekreis.
+- Dauert ein Seitenwechsel länger als 0,4 Sekunden, läuft oben ein schmaler Balken. Er nennt keinen Prozentwert, weil niemand weiß, wie lange es noch dauert.
+- Ohne Verbindung bietet die Fehlermeldung **Erneut versuchen** an, die Eingaben bleiben stehen.
+- Keine grauen Platzhalter und keine Ladeseite beim Start: Die Seiten kommen fertig vom Server, beides würde nur flackern oder aufhalten.
+- Bei reduzierter Bewegung blenden Ladekreis und Balken langsam, statt sich zu drehen oder zu laufen.
+
 ## App-Icon
 
 Drei Wölfe als Rudel, der vordere in Sonnengelb auf Petrol. Vorlage ist `public/favicon.svg`; daraus entstehen `public/favicon.ico`, `public/apple-touch-icon.png` (180 × 180, ohne runde Ecken) und das Zeichen in `.github/social-preview.png` und `public/og-image.png` (Vorschaubild für geteilte Links). Wer das Icon ändert, erneuert alle fünf und erhöht `?v=` in `resources/views/components/layout.blade.php`, damit Browser und Cloudflare das neue Bild laden. Die neue Adresse erst aufrufen, wenn die neue Version läuft, sonst bleibt dort das alte Bild im Cache.

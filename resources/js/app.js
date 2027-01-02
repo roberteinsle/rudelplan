@@ -1,4 +1,4 @@
-// Everything works without this file except the confirmation dialogs and closing an error; it only makes things quicker.
+// Everything works without this file except the confirmation dialogs and the buttons in an error; it only makes things quicker.
 
 const announcer = () => document.getElementById('announcer');
 
@@ -31,11 +31,15 @@ const swap = (html, focusId) => {
     return true;
 };
 
-const showOffline = () => {
+// What the button "try again" in the message sends once more
+let unsent = null;
+
+const showOffline = (form, submitter) => {
+    unsent = { form, submitter };
     const template = document.getElementById('offline-message');
     document.querySelector('[data-flash]')?.remove();
     document.querySelector('main').prepend(template.content.cloneNode(true));
-    announcer().textContent = template.content.textContent.trim();
+    announcer().textContent = template.content.querySelector('[data-flash]').textContent.replace(/\s+/g, ' ').trim();
 };
 
 const sendInBackground = async (form, submitter) => {
@@ -50,7 +54,7 @@ const sendInBackground = async (form, submitter) => {
         html = await response.text();
     } catch {
         setBusy(form, submitter, false);
-        showOffline();
+        showOffline(form, submitter);
         return;
     }
     // Signed out or refused: load the page again to show where things stand
@@ -77,7 +81,9 @@ document.addEventListener('submit', (event) => {
 
 // The browser may restore a page with its buttons still busy
 window.addEventListener('pageshow', (event) => {
-    if (event.persisted) document.querySelectorAll('form[data-sending]').forEach((form) => setBusy(form, null, false));
+    if (!event.persisted) return;
+    document.documentElement.removeAttribute('data-leaving');
+    document.querySelectorAll('form[data-sending]').forEach((form) => setBusy(form, null, false));
 });
 
 document.addEventListener('click', async (event) => {
@@ -93,6 +99,15 @@ document.addEventListener('click', async (event) => {
         return;
     }
 
+    const retry = event.target.closest('[data-retry]');
+    if (retry && unsent) {
+        const { form, submitter } = unsent;
+        retry.closest('[data-flash]').remove();
+        submitter?.focus({ preventScroll: true });
+        form.requestSubmit(submitter);
+        return;
+    }
+
     const copy = event.target.closest('[data-copy]');
     if (copy) {
         const input = document.getElementById(copy.dataset.copy);
@@ -105,6 +120,16 @@ document.addEventListener('click', async (event) => {
             input.select();
         }
     }
+});
+
+// On the way to another page: app.css shows a bar if that takes longer
+document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href]');
+    if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if ((link.target && link.target !== '_self') || link.hasAttribute('download') || !link.protocol.startsWith('http')) return;
+    const samePage = link.pathname === location.pathname && link.search === location.search && link.origin === location.origin;
+    if (samePage && link.hash) return;
+    document.documentElement.setAttribute('data-leaving', '');
 });
 
 // Back in the app: show what the others have changed in the meantime
